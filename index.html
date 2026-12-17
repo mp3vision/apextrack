@@ -52,7 +52,6 @@
       color: var(--text-main);
     }
 
-    /* Allow normal typing and selection inside form fields */
     input, textarea, select {
       user-select: text;
       -webkit-user-select: text;
@@ -80,7 +79,6 @@
       height: 100%;
     }
 
-    /* Matte Broadcast Panels */
     .surface-panel {
       background: var(--panel-bg);
       backdrop-filter: blur(10px);
@@ -112,13 +110,13 @@
       color: #ffffff;
     }
 
-    /* Toolbar / Action Buttons (single-line only — never used on multi-line roster cards) */
     .tool-btn {
-      min-height: 38px;
+      min-height: 36px;
       background: linear-gradient(180deg, rgba(32, 43, 62, 0.92) 0%, rgba(17, 24, 36, 0.95) 100%);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
       border-radius: 4px;
+      white-space: nowrap;
       transition: transform 90ms ease-out, filter 110ms ease-out, border-color 110ms ease-out;
     }
     .tool-btn:hover { filter: brightness(1.12); border-color: rgba(255, 255, 255, 0.34); }
@@ -130,12 +128,12 @@
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 4px 16px rgba(240, 84, 35, 0.36);
       border-radius: 4px;
+      white-space: nowrap;
       transition: transform 90ms ease-out, filter 110ms ease-out;
     }
     .primary-btn:hover { filter: brightness(1.08); }
     .primary-btn:active { transform: translateY(1px) scale(0.98); }
 
-    /* Bulletproof Athlete Grid & Cards (zero clipping across Safari/Chrome/Android/iPadOS) */
     #athlete-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -207,7 +205,6 @@
       color: #94a3b8;
     }
 
-    /* Event Cards */
     .event-card {
       display: block;
       width: 100%;
@@ -229,7 +226,6 @@
       color: #ffffff;
     }
 
-    /* Weather & Track Surface Cards */
     .option-card {
       display: block;
       width: 100%;
@@ -254,7 +250,6 @@
       color: #64748b;
     }
 
-    /* Sprint Controls */
     #sprint-controls, .tap-btn, .action-btn {
       touch-action: none;
       -webkit-touch-callout: none;
@@ -288,19 +283,18 @@
       box-shadow: 0 2px 0 #713f12, 0 3px 8px rgba(0, 0, 0, 0.35);
     }
 
-    /* Safe-Area & Dynamic Top-HUD Spacing */
     .hud-header-safe {
-      top: max(0.625rem, env(safe-area-inset-top));
-      left: max(0.625rem, env(safe-area-inset-left));
-      right: max(0.625rem, env(safe-area-inset-right));
+      top: max(0.5rem, env(safe-area-inset-top));
+      left: max(0.5rem, env(safe-area-inset-left));
+      right: max(0.5rem, env(safe-area-inset-right));
     }
     .hud-safe-left {
       top: var(--hud-top-offset);
-      left: max(0.625rem, env(safe-area-inset-left));
+      left: max(0.5rem, env(safe-area-inset-left));
     }
     .hud-safe-right {
       top: var(--hud-top-offset);
-      right: max(0.625rem, env(safe-area-inset-right));
+      right: max(0.5rem, env(safe-area-inset-right));
     }
     .hud-footer-safe {
       bottom: max(0.75rem, env(safe-area-inset-bottom));
@@ -308,7 +302,6 @@
       padding-right: env(safe-area-inset-right);
     }
 
-    /* Wasted Disqualification Overlay */
     body.wasted-active #canvas-container {
       filter: grayscale(100%) contrast(1.42) brightness(0.62);
     }
@@ -389,72 +382,69 @@
   </div>
 
   <!-- In-Game Top Broadcast HUD -->
-  <header id="hud-header" class="fixed hud-header-safe z-20 flex flex-wrap items-start justify-between gap-2 pointer-events-none opacity-0 transition-opacity duration-300">
-    <!-- Left: Event & Athlete -->
-    <div class="surface-panel px-3 py-2 flex items-center gap-2.5 pointer-events-auto" style="border-left: 3px solid #f05423;">
+  <header id="hud-header" class="fixed hud-header-safe z-20 flex flex-wrap items-start justify-between gap-1.5 sm:gap-2 pointer-events-none opacity-0 transition-opacity duration-300 max-w-full">
+    <div class="surface-panel px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-2.5 pointer-events-auto max-w-full" style="border-left: 3px solid #f05423;">
       <div id="venue-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></div>
       <div class="min-w-0">
-        <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
           <span id="hud-event-name" class="font-display italic font-extrabold text-lg sm:text-xl tracking-wide text-white leading-none">100M</span>
           <span id="hud-venue-tag" class="text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-rose-500/20 text-rose-200 border border-rose-400/30">Outdoor 400m</span>
           <span id="hud-mode-tag" class="text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-amber-500/20 text-amber-300 border border-amber-400/35">Solo</span>
         </div>
-        <div id="hud-athlete-label" class="text-[11px] text-slate-300 font-medium truncate max-w-[200px] sm:max-w-[280px] mt-0.5">
+        <div id="hud-athlete-label" class="text-[11px] text-slate-300 font-medium truncate max-w-[180px] sm:max-w-[270px] mt-0.5">
           Player 1 (Matthew Boling) &bull; Lane 4
         </div>
       </div>
     </div>
 
-    <!-- Center: Clock & Live Splits -->
-    <div class="surface-panel px-3.5 py-1.5 flex items-center gap-3 sm:gap-4 pointer-events-auto">
+    <div class="surface-panel px-2.5 sm:px-3.5 py-1.5 flex items-center gap-2.5 sm:gap-4 pointer-events-auto">
       <div class="text-center">
         <div class="text-[9px] font-mono-num uppercase tracking-wider text-slate-400 font-bold">Time</div>
-        <div id="hud-timer" class="font-display italic font-extrabold text-2xl sm:text-3xl text-amber-400 leading-none">0.00</div>
+        <div id="hud-timer" class="font-display italic font-extrabold text-xl sm:text-3xl text-amber-400 leading-none">0.00</div>
       </div>
-      <div class="h-7 w-px bg-white/10"></div>
+      <div class="h-6 sm:h-7 w-px bg-white/10"></div>
       <div class="text-center">
         <div class="text-[9px] font-mono-num uppercase tracking-wider text-slate-400 font-bold">Dist</div>
         <div id="hud-dist" class="font-mono-num text-xs sm:text-sm font-bold text-slate-100 leading-none">0.0m</div>
       </div>
-      <div class="h-7 w-px bg-white/10 hidden sm:block"></div>
+      <div class="h-6 sm:h-7 w-px bg-white/10 hidden sm:block"></div>
       <div class="text-center hidden sm:block">
         <div class="text-[9px] font-mono-num uppercase tracking-wider text-slate-400 font-bold">Speed</div>
         <div id="hud-speed" class="font-mono-num text-xs sm:text-sm font-bold text-emerald-300 leading-none">0.0 m/s</div>
       </div>
-      <div class="h-7 w-px bg-white/10 hidden md:block"></div>
+      <div class="h-6 sm:h-7 w-px bg-white/10 hidden md:block"></div>
       <div class="text-center hidden md:block">
         <div class="text-[9px] font-mono-num uppercase tracking-wider text-slate-400 font-bold">Wind</div>
         <div id="hud-wind" class="font-mono-num text-xs font-bold text-sky-300 leading-none">+0.6 m/s</div>
       </div>
-      <div class="h-7 w-px bg-white/10 hidden lg:block"></div>
+      <div class="h-6 sm:h-7 w-px bg-white/10 hidden lg:block"></div>
       <div class="hidden lg:flex flex-col min-w-[96px]">
         <div class="flex justify-between text-[8px] font-mono-num uppercase text-slate-400 font-bold mb-1">
           <span>Field</span>
-          <span id="hud-pr-tag" class="text-amber-300">PB --</span>
+          <span id="hud-pr-tag" class="text-amber-300 normal-case">PB --</span>
         </div>
         <div id="hud-radar-bar" class="relative w-full h-2 bg-slate-900 rounded-full overflow-hidden border border-white/10"></div>
       </div>
     </div>
 
-    <!-- Right: Compact SVG Controls -->
-    <div class="flex flex-wrap items-center justify-end gap-1.5 pointer-events-auto">
-      <div class="surface-panel px-2.5 py-2 text-xs font-extrabold text-amber-300 flex items-center gap-1.5" title="Credits">
+    <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-1.5 pointer-events-auto max-w-full">
+      <div class="surface-panel px-2 sm:px-2.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-extrabold text-amber-300 flex items-center gap-1 sm:gap-1.5" title="Credits">
         <span class="w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center">C</span>
         <span id="hud-credits-val" class="font-mono-num">250</span>
       </div>
-      <button id="btn-weather" type="button" class="surface-panel tool-btn px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5" title="Change Weather">
+      <button id="btn-weather" type="button" class="surface-panel tool-btn px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1 sm:gap-1.5" title="Change Weather">
         <svg id="weather-icon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m12.73-12.73-1.41 1.41"/></svg>
         <span id="weather-label" class="hidden sm:inline">Day</span>
       </button>
-      <button id="btn-camera" type="button" class="surface-panel tool-btn px-2.5 py-1.5 text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5" title="Switch Camera">
+      <button id="btn-camera" type="button" class="surface-panel tool-btn px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1 sm:gap-1.5" title="Switch Camera">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>
         <span id="cam-label" class="hidden sm:inline">Chase</span>
       </button>
-      <button id="btn-sound" type="button" class="surface-panel tool-btn w-10 py-1.5 text-xs font-bold text-slate-200 hover:text-white flex items-center justify-center" title="Toggle Sound" aria-label="Toggle Sound">
+      <button id="btn-sound" type="button" class="surface-panel tool-btn w-9 sm:w-10 py-1.5 text-xs font-bold text-slate-200 hover:text-white flex items-center justify-center" title="Toggle Sound" aria-label="Toggle Sound">
         <svg id="sound-icon-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         <svg id="sound-icon-off" class="w-4 h-4 hidden text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
       </button>
-      <button id="btn-home" type="button" class="primary-btn px-3 py-1.5 text-xs font-extrabold text-white flex items-center gap-1.5" style="min-height: 38px;" title="Home">
+      <button id="btn-home" type="button" class="primary-btn px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-white flex items-center gap-1 sm:gap-1.5" style="min-height: 36px;" title="Home">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span class="hidden sm:inline">Home</span>
       </button>
@@ -462,7 +452,7 @@
   </header>
 
   <!-- Left Telemetry Panel -->
-  <aside id="telemetry-hud" class="fixed hud-safe-left z-10 w-44 sm:w-52 surface-panel p-3 space-y-2 pointer-events-none opacity-0 transition-opacity duration-300" style="border-left: 3px solid #f05423;">
+  <aside id="telemetry-hud" class="fixed hud-safe-left z-10 w-40 sm:w-52 surface-panel p-2.5 sm:p-3 space-y-2 pointer-events-none opacity-0 transition-opacity duration-300" style="border-left: 3px solid #f05423;">
     <div class="flex items-center justify-between gap-1">
       <span id="p1-telem-title" class="text-[10px] font-bold uppercase tracking-wider text-amber-300 truncate">Player 1</span>
       <span id="hud-pos" class="font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-[2px] bg-white/10 text-white shrink-0">1/8</span>
@@ -504,7 +494,7 @@
   </aside>
 
   <!-- Right Telemetry Panel (Online Opponent) -->
-  <aside id="p2-telemetry-hud" class="hidden fixed hud-safe-right z-10 w-44 sm:w-52 surface-panel p-3 space-y-2 pointer-events-none" style="border-right: 3px solid #38bdf8;">
+  <aside id="p2-telemetry-hud" class="hidden fixed hud-safe-right z-10 w-40 sm:w-52 surface-panel p-2.5 sm:p-3 space-y-2 pointer-events-none" style="border-right: 3px solid #38bdf8;">
     <div class="flex items-center justify-between gap-1">
       <span id="p2-telem-title" class="text-[10px] font-bold uppercase tracking-wider text-sky-300 truncate">Opponent</span>
       <span id="p2-hud-pos" class="font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-[2px] bg-sky-500/20 text-sky-200 shrink-0">2/8</span>
@@ -530,26 +520,26 @@
   </div>
 
   <!-- Toast Message -->
-  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden surface-panel px-4 py-2 text-xs sm:text-sm font-bold text-white border border-amber-400/50 shadow-2xl"></div>
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden surface-panel px-4 py-2 text-xs sm:text-sm font-bold text-white border border-amber-400/50 shadow-2xl max-w-[92vw] text-center"></div>
 
   <!-- Bottom Sprint Controls -->
   <footer id="hud-footer" class="fixed hud-footer-safe left-0 right-0 z-20 flex flex-col items-center gap-2 pointer-events-none opacity-0 transition-opacity duration-300">
-    <div id="block-prompt" class="surface-panel px-4 py-1.5 text-xs font-semibold text-amber-300 text-center mx-3">
+    <div id="block-prompt" class="surface-panel px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-amber-300 text-center mx-3 max-w-[94vw]">
       Hold Left + Right (or A + D) to get in the blocks
     </div>
 
-    <div id="sprint-controls" class="w-full flex items-center justify-between gap-2.5 sm:gap-3.5 px-4 sm:px-7 pointer-events-auto">
-      <button id="tap-left" type="button" class="tap-btn w-[28%] sm:w-[24%] max-w-[235px] min-w-[104px] py-4 sm:py-5 text-base sm:text-xl font-display italic font-black text-white tracking-wider flex flex-col items-center justify-center shrink-0">
+    <div id="sprint-controls" class="w-full max-w-[1280px] flex items-center justify-between gap-2 sm:gap-3.5 px-2.5 sm:px-6 pointer-events-auto">
+      <button id="tap-left" type="button" class="tap-btn w-[29%] sm:w-[24%] max-w-[235px] min-w-[88px] py-3.5 sm:py-5 px-2 text-sm sm:text-xl font-display italic font-black text-white tracking-wider flex flex-col items-center justify-center shrink-0">
         <span>LEFT STEP</span>
         <span class="text-[9px] font-mono-num text-slate-400 font-normal not-italic mt-0.5">A / Left</span>
       </button>
 
-      <button id="btn-action" type="button" class="action-btn flex-1 py-4 sm:py-5 px-4 text-base sm:text-xl font-display italic font-black text-slate-950 tracking-wider flex flex-col items-center justify-center">
-        <span id="action-label">FINISH DIP</span>
+      <button id="btn-action" type="button" class="action-btn flex-1 min-w-0 py-3.5 sm:py-5 px-2 sm:px-4 text-sm sm:text-xl font-display italic font-black text-slate-950 tracking-wider flex flex-col items-center justify-center">
+        <span id="action-label" class="truncate max-w-full">FINISH DIP</span>
         <span class="text-[9px] font-mono-num text-slate-900/80 font-bold not-italic mt-0.5">Space</span>
       </button>
 
-      <button id="tap-right" type="button" class="tap-btn w-[28%] sm:w-[24%] max-w-[235px] min-w-[104px] py-4 sm:py-5 text-base sm:text-xl font-display italic font-black text-white tracking-wider flex flex-col items-center justify-center shrink-0">
+      <button id="tap-right" type="button" class="tap-btn w-[29%] sm:w-[24%] max-w-[235px] min-w-[88px] py-3.5 sm:py-5 px-2 text-sm sm:text-xl font-display italic font-black text-white tracking-wider flex flex-col items-center justify-center shrink-0">
         <span>RIGHT STEP</span>
         <span class="text-[9px] font-mono-num text-slate-400 font-normal not-italic mt-0.5">D / Right</span>
       </button>
@@ -632,7 +622,7 @@
     </div>
   </div>
 
-  <!-- DEDICATED SUBMENU MODAL (opened only from Home Screen buttons) -->
+  <!-- DEDICATED SUBMENU MODAL -->
   <div id="setup-modal" class="fixed inset-0 z-40 hidden bg-[#0a0e14]/88 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5">
     <div class="surface-panel w-full max-w-[1100px] max-h-[92dvh] flex flex-col overflow-hidden" style="border-top: 2px solid #f05423;">
       <div class="px-4 sm:px-5 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-slate-900/80 shrink-0">
@@ -780,7 +770,6 @@
       <!-- PANEL C: ATHLETES & SCOUTING -->
       <div id="panel-athletes" class="hidden flex-1 min-h-0 overflow-y-auto p-4 sm:p-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <!-- Left: Roster Grid -->
           <div class="lg:col-span-7 space-y-3 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-300">
@@ -798,13 +787,11 @@
               </div>
             </div>
 
-            <!-- Relay leg switcher (shown only when a relay event is active) -->
             <div id="relay-pick-bar" class="hidden rounded-[3px] bg-amber-500/10 border border-amber-400/30 p-2.5 space-y-1.5">
               <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Pick Relay Leg</div>
               <div id="relay-pick-slots" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <!-- Selected Athlete Stats -->
             <div id="athlete-inspector" class="rounded-[4px] bg-slate-950/90 border border-white/12 p-3 grid grid-cols-4 gap-2 text-center">
               <div>
                 <div class="text-[9px] font-mono-num uppercase text-slate-400">60m / 100m</div>
@@ -824,11 +811,9 @@
               </div>
             </div>
 
-            <!-- Pure CSS grid with generous bottom padding — zero clipping -->
             <div id="athlete-list"></div>
           </div>
 
-          <!-- Right: Unlock Athletes -->
           <div class="lg:col-span-5 rounded-[4px] bg-slate-900/95 border border-amber-400/30 p-4 flex flex-col gap-3 min-w-0">
             <div>
               <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400">
@@ -966,7 +951,7 @@
         <button id="btn-res-home" type="button" class="tool-btn px-4 py-2 text-xs font-bold text-slate-200 hover:text-white">
           Home
         </button>
-        <button id="btn-res-rematch" type="button" class="primary-btn px-5 py-2 text-xs font-extrabold text-white uppercase" style="min-height: 38px;">
+        <button id="btn-res-rematch" type="button" class="primary-btn px-5 py-2 text-xs font-extrabold text-white uppercase" style="min-height: 36px;">
           Run Again
         </button>
       </div>
@@ -1224,7 +1209,11 @@
   try {
     const saved = JSON.parse(localStorage.getItem('apex_track_stats_v1') || 'null');
     if (saved && typeof saved === 'object') {
-      playerStats = { ...playerStats, ...saved, bestTimes: (saved.bestTimes && typeof saved.bestTimes === 'object') ? saved.bestTimes : {} };
+      playerStats = {
+        ...playerStats,
+        ...saved,
+        bestTimes: (saved.bestTimes && typeof saved.bestTimes === 'object') ? saved.bestTimes : {}
+      };
     }
   } catch {}
   function savePlayerStats() {
@@ -1332,10 +1321,380 @@
   };
 
   // ============================================================================
-  // 5. TRACK GEOMETRY & 3D STADIUMS
+  // 5. TRACK GEOMETRY, TEXTURES, 3D STADIUMS & ANIMATED HUMAN SPECTATORS
   // ============================================================================
   const OUTDOOR_TRACK = { centerX: 0, centerZ: 0, straight: 84.39, innerR: 36.50, lanes: 8, laneWidth: 1.22, chuteExtra: 28.0 };
   const INDOOR_TRACK  = { centerX: 205, centerZ: 0, straight: 45.34, innerR: 17.20, lanes: 6, laneWidth: 1.00, maxBankDeg: 11.5, maxBankRad: (11.5 * Math.PI) / 180 };
+
+  const CAM_MODES = ['Chase', 'Broadcast', 'First-Person', 'Drone', 'Free Orbit'];
+  let camModeIdx = 0;
+  let orbitYaw = -0.65;
+  let orbitPitch = 0.38;
+  let orbitDist = 68;
+  let orbitTarget = null;
+  let isDragging = false;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+
+  const trackSurfaceMaterials = [];
+  let activeTrackTexPair = null;
+  const floodlightBeams = [];
+  const stadiumFlags = [];
+
+  let scene = null, camera = null, renderer = null;
+  let sunLight = null, hemiLight = null, indoorKeyLight = null, indoorLight1 = null, indoorLight2 = null;
+  let skyMesh = null, skyCanvas = null, skyCtx = null, skyTex = null;
+  let cauldronFlameMesh = null;
+  let rainPoints = null;
+  let ledRibbonTex = null;
+  let ledRibbonCanvas = null;
+  let jumboTex = null;
+  let jumboCanvas = null;
+
+  let runnersGroup = null;
+  let hurdlesGroup = null;
+  let exchangeMarkersGroup = null;
+  let blocksGroup = null;
+  let markingsGroup = null;
+  let cutsceneGroup = null;
+
+  // Animated Instanced Human Spectators (separate systems for outdoor vs indoor)
+  let outdoorCrowdSys = null;
+  let indoorCrowdSys = null;
+  let crowdExcitement = 0.45;
+  let crowdShockTimer = 0;
+
+  // Reusable zero-allocation math helpers for spectator animation
+  const _cDummy = () => new THREE.Object3D();
+  let _crowdRootObj = null;
+  let _crowdPartObj = null;
+  let _crowdMatRoot = null;
+  let _crowdMatLocal = null;
+  let _crowdMatFinal = null;
+
+  // Everyday muted, earthy, pastel, and neutral casual shirt colors clearly distinct from athletes' bold racing kits
+  const SPECTATOR_SHIRT_PALETTE = [
+    0x9ca3af, // heather grey
+    0xd6ccc2, // warm oatmeal
+    0xb08968, // camel tan
+    0x8d99ae, // dusty slate
+    0x90a998, // muted sage
+    0xc9a0a0, // dusty rose
+    0x9f8ba8, // soft lavender
+    0x7f675b, // mocha brown
+    0xd4b996, // sand khaki
+    0x6b7c85, // washed steel
+    0xc5896e, // terracotta peach
+    0x7b8f6e, // olive moss
+    0x8b6b7a, // muted plum
+    0xe5dfd5, // linen cream
+    0x6d7f91, // faded denim
+    0xa89f91, // warm stone
+    0x7a928d, // dusty seafoam
+    0xb89c8a, // taupe blush
+    0x857f74, // driftwood grey
+    0xab9782  // wheat beige
+  ];
+  const SPECTATOR_PANTS_PALETTE = [0x2d3748, 0x3f4756, 0x3b3532, 0x4b5563, 0x4a4239, 0x525d6e, 0x57534e];
+  const SPECTATOR_SKIN_PALETTE  = [0xf3cfb6, 0xe0ac69, 0xc68642, 0x8d5524, 0x6f401a, 0x4f2d14, 0xd8b295];
+  const SPECTATOR_HAIR_PALETTE  = [0x1c1715, 0x32221a, 0x5c3c24, 0x8b5e34, 0xc8a165, 0x7a7f86, 0x6b4f4b, 0x4b5563];
+
+  function createSpectatorGeometries() {
+    // Organic rounded human torso with soft T-shirt shoulders (no boxy cubes!)
+    const torsoPts = [
+      new THREE.Vector2(0.001, 0.00),
+      new THREE.Vector2(0.160, 0.02),
+      new THREE.Vector2(0.175, 0.14),
+      new THREE.Vector2(0.196, 0.34),
+      new THREE.Vector2(0.228, 0.45),
+      new THREE.Vector2(0.190, 0.52),
+      new THREE.Vector2(0.088, 0.55),
+      new THREE.Vector2(0.001, 0.55)
+    ];
+    const torsoGeo = new THREE.LatheGeometry(torsoPts, 10);
+    torsoGeo.scale(1.06, 1.0, 0.66);
+    torsoGeo.computeVertexNormals();
+
+    // Rounded seated lower body / legs base anchored on seat/riser
+    const legsGeo = new THREE.CylinderGeometry(0.172, 0.145, 0.40, 8);
+    legsGeo.scale(1.08, 1.0, 1.15);
+    legsGeo.translate(0, 0.20, 0.06);
+    legsGeo.computeVertexNormals();
+
+    // Sculpted human head
+    const headGeo = new THREE.SphereGeometry(0.128, 10, 8);
+    headGeo.scale(0.95, 1.08, 0.96);
+
+    // Hair / casual cap dome
+    const hairGeo = new THREE.SphereGeometry(0.135, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.56);
+    hairGeo.scale(0.98, 1.04, 1.02);
+    hairGeo.translate(0, 0.014, -0.010);
+
+    // Rounded short-sleeve arm pivoted at the shoulder (y=0 -> hangs down to y=-0.46)
+    const armPts = [
+      new THREE.Vector2(0.001,  0.03),
+      new THREE.Vector2(0.056,  0.01),
+      new THREE.Vector2(0.050, -0.11),
+      new THREE.Vector2(0.044, -0.24),
+      new THREE.Vector2(0.036, -0.39),
+      new THREE.Vector2(0.044, -0.44),
+      new THREE.Vector2(0.001, -0.47)
+    ];
+    const armGeo = new THREE.LatheGeometry(armPts, 8);
+    armGeo.computeVertexNormals();
+
+    // Tiny T-shirt sleeve cuff matching shirt color at shoulder
+    const sleeveGeo = new THREE.CylinderGeometry(0.058, 0.052, 0.15, 8);
+    sleeveGeo.translate(0, -0.05, 0);
+
+    return { torsoGeo, legsGeo, headGeo, hairGeo, armGeo, sleeveGeo };
+  }
+
+  let sharedCrowdGeos = null;
+
+  function buildHumanCrowdSystem(parent, specs) {
+    if (!specs.length) return null;
+    if (!sharedCrowdGeos) sharedCrowdGeos = createSpectatorGeometries();
+    if (!_crowdRootObj) {
+      _crowdRootObj = _cDummy();
+      _crowdPartObj = _cDummy();
+      _crowdMatRoot = new THREE.Matrix4();
+      _crowdMatLocal = new THREE.Matrix4();
+      _crowdMatFinal = new THREE.Matrix4();
+    }
+
+    const n = specs.length;
+    const matCloth = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.84, metalness: 0.03 });
+    const matPants = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.02 });
+    const matSkin  = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.62, metalness: 0.02 });
+    const matHair  = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.90, metalness: 0.02 });
+
+    const meshes = {
+      torso:   new THREE.InstancedMesh(sharedCrowdGeos.torsoGeo,  matCloth, n),
+      legs:    new THREE.InstancedMesh(sharedCrowdGeos.legsGeo,   matPants, n),
+      head:    new THREE.InstancedMesh(sharedCrowdGeos.headGeo,   matSkin,  n),
+      hair:    new THREE.InstancedMesh(sharedCrowdGeos.hairGeo,   matHair,  n),
+      armL:    new THREE.InstancedMesh(sharedCrowdGeos.armGeo,    matSkin,  n),
+      armR:    new THREE.InstancedMesh(sharedCrowdGeos.armGeo,    matSkin,  n),
+      sleeveL: new THREE.InstancedMesh(sharedCrowdGeos.sleeveGeo, matCloth, n),
+      sleeveR: new THREE.InstancedMesh(sharedCrowdGeos.sleeveGeo, matCloth, n)
+    };
+
+    const col = new THREE.Color();
+    const actors = specs.map((sp, i) => {
+      // Deterministic hash for variety in clothing, skin, hair, height & animation style
+      const h = Math.abs(Math.sin(i * 12.9898 + sp.x * 0.7 + sp.z * 1.1) * 43758.5453);
+      const shirtHex = SPECTATOR_SHIRT_PALETTE[(i * 7 + Math.floor(h * 19)) % SPECTATOR_SHIRT_PALETTE.length];
+      const pantsHex = SPECTATOR_PANTS_PALETTE[(i * 3 + Math.floor(h * 11)) % SPECTATOR_PANTS_PALETTE.length];
+      const skinHex  = SPECTATOR_SKIN_PALETTE[(i * 5 + Math.floor(h * 13)) % SPECTATOR_SKIN_PALETTE.length];
+      const hairHex  = SPECTATOR_HAIR_PALETTE[(i * 11 + Math.floor(h * 17)) % SPECTATOR_HAIR_PALETTE.length];
+
+      col.setHex(shirtHex);
+      meshes.torso.setColorAt(i, col);
+      meshes.sleeveL.setColorAt(i, col);
+      meshes.sleeveR.setColorAt(i, col);
+
+      col.setHex(pantsHex);
+      meshes.legs.setColorAt(i, col);
+
+      col.setHex(skinHex);
+      meshes.head.setColorAt(i, col);
+      meshes.armL.setColorAt(i, col);
+      meshes.armR.setColorAt(i, col);
+
+      col.setHex(hairHex);
+      meshes.hair.setColorAt(i, col);
+
+      return {
+        x: sp.x,
+        y: sp.y,
+        z: sp.z,
+        ry: sp.ry,
+        scale: 0.90 + (h % 1) * 0.22,
+        phase: (i * 1.37) + (h % 6.283),
+        speed: 3.6 + ((i * 17) % 10) * 0.28,
+        // 6 distinct cheering styles
+        style: i % 6,
+        azimuth: Math.atan2(sp.z, sp.x)
+      };
+    });
+
+    Object.values(meshes).forEach(m => {
+      m.frustumCulled = false;
+      m.instanceMatrix.needsUpdate = true;
+      if (m.instanceColor) m.instanceColor.needsUpdate = true;
+      parent.add(m);
+    });
+
+    return { meshes, actors };
+  }
+
+  function updateCrowdSystem(sys, timeSec, energy, isShock) {
+    if (!sys || !_crowdRootObj) return;
+    const { meshes, actors } = sys;
+    const waveAngle = (timeSec * 1.15) % (Math.PI * 2) - Math.PI;
+
+    for (let i = 0; i < actors.length; i++) {
+      const a = actors[i];
+      const sc = a.scale;
+      const t = timeSec * a.speed + a.phase;
+
+      // Rolling stadium wave trigger around the oval
+      let angDiff = Math.abs(a.azimuth - waveAngle);
+      if (angDiff > Math.PI) angDiff = Math.PI * 2 - angDiff;
+      const wavePulse = Math.max(0, 1 - angDiff / 0.52);
+      const waveLift = wavePulse * wavePulse * (0.20 + energy * 0.22);
+
+      let bounceY = waveLift;
+      let torsoTiltX = 0;
+      let torsoTurnY = 0;
+      let headNodX = 0;
+      let headTurnY = 0;
+
+      // Left arm (+X) and Right arm (-X) shoulder rotations (local +Z faces the track)
+      let lArmRx = -0.35, lArmRz = -0.14;
+      let rArmRx = -0.35, rArmRz =  0.14;
+
+      if (isShock) {
+        // False-start startled reaction: hands raised to head leaning back slightly
+        torsoTiltX = -0.08 + Math.sin(t * 2.2) * 0.04;
+        lArmRx = -2.45; lArmRz = -0.58;
+        rArmRx = -2.45; rArmRz =  0.58;
+        headNodX = -0.12;
+      } else if (a.style === 0) {
+        // Double-arm cheering pump
+        const pump = 0.5 + 0.5 * Math.sin(t);
+        const eff = 0.28 + energy * 0.72;
+        bounceY += pump * 0.075 * eff;
+        torsoTiltX = 0.08 * eff + pump * 0.06;
+        lArmRx = -0.55 - (1.8 + pump * 0.78) * eff;
+        rArmRx = -0.55 - (1.8 + pump * 0.78) * eff;
+        lArmRz = -0.22 - pump * 0.14;
+        rArmRz =  0.22 + pump * 0.14;
+        headNodX = -0.12 * pump * eff;
+      } else if (a.style === 1) {
+        // Single-arm overhead wave
+        const eff = 0.35 + energy * 0.65;
+        const w = Math.sin(t * 1.18);
+        torsoTurnY = w * 0.08 * eff;
+        rArmRx = -2.72 * eff - 0.3 * (1 - eff);
+        rArmRz = 0.18 + w * 0.36 * eff;
+        lArmRx = -0.32 + Math.sin(t * 0.5) * 0.08;
+        lArmRz = -0.16;
+        headTurnY = -w * 0.10;
+      } else if (a.style === 2) {
+        // Rhythmic forward clapping
+        const eff = 0.25 + energy * 0.75;
+        const clap = 0.5 + 0.5 * Math.sin(t * 2.1);
+        torsoTiltX = 0.10 * eff;
+        lArmRx = -1.18 - 0.14 * eff;
+        rArmRx = -1.18 - 0.14 * eff;
+        lArmRz = -0.18 - (0.34 * clap) * eff;
+        rArmRz =  0.18 + (0.34 * clap) * eff;
+        headNodX = clap * 0.08 * eff;
+      } else if (a.style === 3) {
+        // Standing V-cheer (joins the stadium wave dramatically)
+        const rise = Math.max(wavePulse, energy > 0.72 ? (0.55 + 0.45 * Math.sin(t * 0.8)) : 0.12);
+        bounceY += rise * 0.22;
+        torsoTiltX = 0.04 * rise;
+        lArmRx = -0.40 - 2.38 * rise;
+        rArmRx = -0.40 - 2.38 * rise;
+        lArmRz = -0.12 - 0.36 * rise;
+        rArmRz =  0.12 + 0.36 * rise;
+        headNodX = -0.16 * rise;
+      } else if (a.style === 4) {
+        // Alternating fist pumps
+        const eff = 0.30 + energy * 0.70;
+        const pL = 0.5 + 0.5 * Math.sin(t * 1.25);
+        const pR = 0.5 + 0.5 * Math.sin(t * 1.25 + Math.PI);
+        torsoTurnY = (pL - pR) * 0.12 * eff;
+        lArmRx = -0.60 - (1.55 + pL * 0.90) * eff;
+        rArmRx = -0.60 - (1.55 + pR * 0.90) * eff;
+        lArmRz = -0.20;
+        rArmRz =  0.20;
+        bounceY += Math.abs(pL - pR) * 0.05 * eff;
+      } else {
+        // Relaxed fan: gentle sway, tracks runners, occasional clap at peak hype
+        const sway = Math.sin(t * 0.65);
+        torsoTurnY = sway * 0.14;
+        headTurnY = Math.sin(t * 0.5) * 0.22;
+        if (energy > 0.65 || wavePulse > 0.35) {
+          const lift = Math.max(wavePulse, (energy - 0.65) * 2.4);
+          lArmRx = -0.45 - 1.95 * lift;
+          rArmRx = -0.45 - 1.95 * lift;
+          lArmRz = -0.28 * lift;
+          rArmRz =  0.28 * lift;
+        }
+      }
+
+      // Root transform anchored cleanly on top of the stadium seat/riser
+      _crowdRootObj.position.set(a.x, a.y, a.z);
+      _crowdRootObj.rotation.set(0, a.ry, 0);
+      _crowdRootObj.scale.set(sc, sc, sc);
+      _crowdRootObj.updateMatrix();
+      _crowdMatRoot.copy(_crowdRootObj.matrix);
+
+      // 1. Legs (stretch vertically slightly when standing during a stadium wave so feet stay grounded)
+      _crowdPartObj.position.set(0, 0, 0);
+      _crowdPartObj.rotation.set(0, 0, 0);
+      _crowdPartObj.scale.set(1, 1 + bounceY * 1.65, 1);
+      _crowdPartObj.updateMatrix();
+      _crowdMatFinal.multiplyMatrices(_crowdMatRoot, _crowdPartObj.matrix);
+      meshes.legs.setMatrixAt(i, _crowdMatFinal);
+
+      // 2. Torso (sits cleanly on legs at y=0.33 + bounceY)
+      const torsoBaseY = 0.33 + bounceY;
+      _crowdPartObj.position.set(0, torsoBaseY, 0);
+      _crowdPartObj.rotation.order = 'YXZ';
+      _crowdPartObj.rotation.set(torsoTiltX, torsoTurnY, 0);
+      _crowdPartObj.scale.set(1, 1, 1);
+      _crowdPartObj.updateMatrix();
+      _crowdMatLocal.copy(_crowdPartObj.matrix);
+      _crowdMatFinal.multiplyMatrices(_crowdMatRoot, _crowdMatLocal);
+      meshes.torso.setMatrixAt(i, _crowdMatFinal);
+
+      // Store torso world matrix in _crowdMatLocal so head, hair, sleeves & arms follow torso tilt/turn cleanly!
+      _crowdMatLocal.copy(_crowdMatFinal);
+
+      // 3. Head + Hair (attached to top of torso)
+      _crowdPartObj.position.set(0, 0.67, 0);
+      _crowdPartObj.rotation.set(headNodX, headTurnY, 0);
+      _crowdPartObj.scale.set(1, 1, 1);
+      _crowdPartObj.updateMatrix();
+      _crowdMatFinal.multiplyMatrices(_crowdMatLocal, _crowdPartObj.matrix);
+      meshes.head.setMatrixAt(i, _crowdMatFinal);
+      meshes.hair.setMatrixAt(i, _crowdMatFinal);
+
+      // 4. Left Arm + Sleeve (pivot at left shoulder: +0.23, 0.45, 0)
+      _crowdPartObj.position.set(0.23, 0.45, 0);
+      _crowdPartObj.rotation.order = 'ZYX';
+      _crowdPartObj.rotation.set(lArmRx, 0, lArmRz);
+      _crowdPartObj.scale.set(1, 1, 1);
+      _crowdPartObj.updateMatrix();
+      _crowdMatFinal.multiplyMatrices(_crowdMatLocal, _crowdPartObj.matrix);
+      meshes.armL.setMatrixAt(i, _crowdMatFinal);
+      meshes.sleeveL.setMatrixAt(i, _crowdMatFinal);
+
+      // 5. Right Arm + Sleeve (pivot at right shoulder: -0.23, 0.45, 0)
+      _crowdPartObj.position.set(-0.23, 0.45, 0);
+      _crowdPartObj.rotation.order = 'ZYX';
+      _crowdPartObj.rotation.set(rArmRx, 0, rArmRz);
+      _crowdPartObj.scale.set(1, 1, 1);
+      _crowdPartObj.updateMatrix();
+      _crowdMatFinal.multiplyMatrices(_crowdMatLocal, _crowdPartObj.matrix);
+      meshes.armR.setMatrixAt(i, _crowdMatFinal);
+      meshes.sleeveR.setMatrixAt(i, _crowdMatFinal);
+    }
+
+    meshes.legs.instanceMatrix.needsUpdate = true;
+    meshes.torso.instanceMatrix.needsUpdate = true;
+    meshes.head.instanceMatrix.needsUpdate = true;
+    meshes.hair.instanceMatrix.needsUpdate = true;
+    meshes.armL.instanceMatrix.needsUpdate = true;
+    meshes.armR.instanceMatrix.needsUpdate = true;
+    meshes.sleeveL.instanceMatrix.needsUpdate = true;
+    meshes.sleeveR.instanceMatrix.needsUpdate = true;
+  }
 
   function smootherStep01(t) {
     const x = Math.max(0, Math.min(1, t));
@@ -1417,24 +1776,6 @@
     return { x, y, z, heading, bankAngle, onCurve, curveEase };
   }
 
-  let scene, camera, renderer;
-  let sunLight, hemiLight, indoorKeyLight, indoorLight1, indoorLight2;
-  let skyMesh, skyCanvas, skyCtx, skyTex;
-  let cauldronFlameMesh = null;
-  let rainPoints = null;
-  let ledRibbonTex = null;
-  const stadiumFlags = [];
-  const floodlightBeams = [];
-  const trackSurfaceMaterials = [];
-  let activeTrackTexPair = null;
-
-  let runnersGroup, hurdlesGroup, exchangeMarkersGroup, blocksGroup, markingsGroup, cutsceneGroup;
-  const CAM_MODES = ['Chase', 'Broadcast', 'First-Person', 'Drone', 'Free Orbit'];
-  let camModeIdx = 0;
-  let orbitYaw = -0.65, orbitPitch = 0.38, orbitDist = 68;
-  let orbitTarget = new THREE.Vector3(0, 2, 20);
-  let isDragging = false, lastPointerX = 0, lastPointerY = 0;
-
   function createMondoTrackTextures(baseHex, speckleDark, speckleLight) {
     const size = 256;
     const mapCanvas = document.createElement('canvas');
@@ -1450,7 +1791,7 @@
     bCtx.fillStyle = '#808080';
     bCtx.fillRect(0, 0, size, size);
 
-    for (let i = 0; i < 2600; i++) {
+    for (let i = 0; i < 2400; i++) {
       const x = (i * 97 + (i % 13) * 19) % size;
       const y = (i * 53 + (i % 17) * 23) % size;
       const isDark = i % 3 !== 0;
@@ -1462,11 +1803,18 @@
 
     const map = new THREE.CanvasTexture(mapCanvas);
     map.wrapS = THREE.RepeatWrapping; map.wrapT = THREE.RepeatWrapping;
-    map.repeat.set(36, 4); map.encoding = THREE.sRGBEncoding;
+    map.repeat.set(36, 4);
+    map.encoding = THREE.sRGBEncoding;
 
     const bumpMap = new THREE.CanvasTexture(bumpCanvas);
     bumpMap.wrapS = THREE.RepeatWrapping; bumpMap.wrapT = THREE.RepeatWrapping;
     bumpMap.repeat.set(36, 4);
+
+    if (renderer && renderer.capabilities) {
+      const aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      map.anisotropy = aniso;
+      bumpMap.anisotropy = aniso;
+    }
     return { map, bumpMap };
   }
 
@@ -1474,6 +1822,7 @@
     const cos = TRACK_COSMETICS.find(c => c.id === cosId) || TRACK_COSMETICS[0];
     playerStats.cosmetic = cos.id;
     savePlayerStats();
+
     const oldPair = activeTrackTexPair;
     activeTrackTexPair = createMondoTrackTextures(cos.baseHex, cos.speckleDark, cos.speckleLight);
     for (const mat of trackSurfaceMaterials) {
@@ -1504,36 +1853,80 @@
     }
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(8, 5); tex.encoding = THREE.sRGBEncoding;
+    tex.repeat.set(8, 5);
+    tex.encoding = THREE.sRGBEncoding;
     return tex;
+  }
+
+  function drawLedRibbonCanvas(c) {
+    const W = c.width, H = c.height;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#0b1220';
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#f05423';
+    ctx.fillRect(0, 0, W, 10);
+    ctx.fillRect(0, H - 10, W, 10);
+
+    const items = ['APEX TRACK 3D', 'CHAMPIONSHIP STADIUM', 'TRACK & FIELD'];
+    let fontSize = 62;
+    const minSlotPad = 160;
+    ctx.font = `italic 900 ${fontSize}px "Barlow Condensed", Impact, "Arial Black", sans-serif`;
+    let textSum = items.reduce((acc, s) => acc + ctx.measureText(s).width, 0);
+    const maxTextSum = W - items.length * minSlotPad;
+    if (textSum > maxTextSum) {
+      fontSize = Math.max(26, Math.floor(fontSize * (maxTextSum / textSum)));
+      ctx.font = `italic 900 ${fontSize}px "Barlow Condensed", Impact, "Arial Black", sans-serif`;
+      textSum = items.reduce((acc, s) => acc + ctx.measureText(s).width, 0);
+    }
+
+    const slotW = (W - textSum) / items.length;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+
+    let x = slotW * 0.5;
+    const cy = H * 0.5 + 3;
+    for (let i = 0; i < items.length; i++) {
+      const label = items[i];
+      const tw = ctx.measureText(label).width;
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(label, x, cy);
+      x += tw;
+
+      const dotX = ((x + slotW * 0.5) % W + W) % W;
+      ctx.fillStyle = '#f05423';
+      ctx.beginPath();
+      ctx.arc(dotX, cy - 2, 7, 0, Math.PI * 2);
+      ctx.fill();
+      if (dotX < 14) {
+        ctx.beginPath();
+        ctx.arc(dotX + W, cy - 2, 7, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (dotX > W - 14) {
+        ctx.beginPath();
+        ctx.arc(dotX - W, cy - 2, 7, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      x += slotW;
+    }
   }
 
   function createLedRibbonTexture() {
     const c = document.createElement('canvas');
-    c.width = 1024; c.height = 128;
-    const ctx = c.getContext('2d');
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, 1024, 128);
-    ctx.fillStyle = '#f05423';
-    ctx.fillRect(0, 0, 1024, 10);
-    ctx.fillRect(0, 118, 1024, 10);
-
-    ctx.font = 'italic 900 56px "Barlow Condensed", Impact, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillText('APEX TRACK 3D   •   CHAMPIONSHIP STADIUM   •   TRACK & FIELD', 512, 66);
+    c.width = 2048; c.height = 128;
+    drawLedRibbonCanvas(c);
+    ledRibbonCanvas = c;
 
     const tex = new THREE.CanvasTexture(c);
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.ClampToEdgeWrapping;
     tex.encoding = THREE.sRGBEncoding;
+    if (renderer && renderer.capabilities) {
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    }
     return tex;
   }
 
-  function createJumbotronTexture() {
-    const c = document.createElement('canvas');
-    c.width = 512; c.height = 256;
+  function drawJumbotronCanvas(c) {
     const ctx = c.getContext('2d');
     const grad = ctx.createLinearGradient(0, 0, 512, 256);
     grad.addColorStop(0, '#0b1324');
@@ -1548,21 +1941,38 @@
     ctx.fillStyle = '#ffffff';
     ctx.font = 'italic 900 66px "Barlow Condensed", Impact, sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('APEX TRACK 3D', 52, 92);
+    ctx.fillText('APEX TRACK 3D', 52, 92, 430);
 
     ctx.fillStyle = '#fbbf24';
     ctx.font = '700 24px "JetBrains Mono", monospace';
-    ctx.fillText('TRACK & FIELD', 52, 128);
+    ctx.fillText(activeEvent ? `${activeEvent.name.toUpperCase()} • ${activeEvent.isIndoor ? 'INDOOR' : 'OUTDOOR'}` : 'TRACK & FIELD', 52, 128, 430);
 
     ctx.fillStyle = 'rgba(255,255,255,0.08)';
     ctx.fillRect(28, 156, 456, 72);
     ctx.fillStyle = '#38bdf8';
     ctx.font = '800 26px "JetBrains Mono", monospace';
-    ctx.fillText('400M OUTDOOR • 200M INDOOR', 46, 200);
+    ctx.fillText('400M OUTDOOR • 200M INDOOR', 46, 200, 420);
+  }
+
+  function createJumbotronTexture() {
+    const c = document.createElement('canvas');
+    c.width = 512; c.height = 256;
+    drawJumbotronCanvas(c);
+    jumboCanvas = c;
 
     const tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
+    if (renderer && renderer.capabilities) {
+      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    }
     return tex;
+  }
+
+  function refreshJumbotronText() {
+    if (jumboCanvas && jumboTex) {
+      drawJumbotronCanvas(jumboCanvas);
+      jumboTex.needsUpdate = true;
+    }
   }
 
   function createLaneNumberDecal(laneNumber) {
@@ -1587,7 +1997,6 @@
     });
   }
 
-  // Upward-facing track geometry (true +Y normals for crisp lighting & shadows)
   function createOvalTrackMesh(cfg, isBanked, trackTexPair) {
     const halfS = cfg.straight / 2;
     const totalWidth = cfg.lanes * cfg.laneWidth;
@@ -1629,7 +2038,6 @@
       uvs.push(uCoord, 1);
     }
 
-    // Winding (a, b, c, b, d, c) => (+Z) x (+X) = +Y upward normal
     for (let i = 0; i < N; i++) {
       const a = i * 2, b = i * 2 + 1;
       const c = (i + 1) * 2, d = (i + 1) * 2 + 1;
@@ -1705,7 +2113,6 @@
     return pts;
   }
 
-  // Properly outward-wound 360-degree oval ring band (inner riser faces track, top faces up, outer faces out, optional underside for roof)
   function buildContinuousRingBand(halfStraight, rInner, rOuter, yBottom, yTop, mat, segCurve = 56, addUnderside = false) {
     const innerPts = createStadiumRingPoints(halfStraight, rInner, 20, segCurve);
     const outerPts = createStadiumRingPoints(halfStraight, rOuter, 20, segCurve);
@@ -1716,23 +2123,19 @@
     for (let i = 0; i <= N; i++) {
       const pIn = innerPts[i % N];
       const pOut = outerPts[i % N];
-      positions.push(pIn.x, yBottom, pIn.z);   // 0: inner bottom
-      positions.push(pIn.x, yTop, pIn.z);      // 1: inner top
-      positions.push(pOut.x, yTop, pOut.z);    // 2: outer top
-      positions.push(pOut.x, yBottom, pOut.z); // 3: outer bottom
+      positions.push(pIn.x, yBottom, pIn.z);
+      positions.push(pIn.x, yTop, pIn.z);
+      positions.push(pOut.x, yTop, pOut.z);
+      positions.push(pOut.x, yBottom, pOut.z);
     }
 
     for (let i = 0; i < N; i++) {
       const b = i * 4;
       const n = (i + 1) * 4;
-      // Inner riser (normal faces inward toward the track)
       indices.push(b + 0, b + 1, n + 0, b + 1, n + 1, n + 0);
-      // Top tread (normal faces +Y upward)
       indices.push(b + 1, b + 2, n + 1, b + 2, n + 2, n + 1);
-      // Outer riser (normal faces outward away from track)
       indices.push(b + 2, b + 3, n + 2, b + 3, n + 3, n + 2);
       if (addUnderside) {
-        // Bottom cap (normal faces -Y downward, visible from inside bowl looking up at roof)
         indices.push(b + 3, b + 0, n + 3, b + 0, n + 0, n + 3);
       }
     }
@@ -1747,29 +2150,34 @@
     return mesh;
   }
 
-  // Dedicated UV-mapped inner wall for scrolling stadium LED banner
   function buildLedRibbonWall(halfStraight, radius, height, mat, segCurve = 64) {
     const pts = createStadiumRingPoints(halfStraight, radius, 24, segCurve);
     const N = pts.length;
     const positions = [];
     const uvs = [];
     const indices = [];
-    let arcLen = 0;
+
+    let totalArc = 0;
+    const arcAt = [0];
+    for (let i = 1; i <= N; i++) {
+      const p = pts[i % N];
+      const prev = pts[i - 1];
+      totalArc += Math.hypot(p.x - prev.x, p.z - prev.z);
+      arcAt.push(totalArc);
+    }
+
+    const tileWidthMeters = height * 16;
+    const repeatCount = Math.max(1, Math.round(totalArc / tileWidthMeters));
 
     for (let i = 0; i <= N; i++) {
       const p = pts[i % N];
-      if (i > 0) {
-        const prev = pts[i - 1];
-        arcLen += Math.hypot(p.x - prev.x, p.z - prev.z);
-      }
-      const u = arcLen / 28.0;
+      const u = ((totalArc - arcAt[i]) / totalArc) * repeatCount;
       positions.push(p.x, 0.0, p.z);
       uvs.push(u, 0);
       positions.push(p.x, height, p.z);
       uvs.push(u, 1);
     }
 
-    // Inner-facing normal pointing toward the track center
     for (let i = 0; i < N; i++) {
       const b = i * 2;
       const n = (i + 1) * 2;
@@ -1865,7 +2273,6 @@
     const apronMat = new THREE.MeshStandardMaterial({ color: 0x9aa5b4, roughness: 0.82 });
     group.add(buildContinuousRingBand(hs, ir, cfg.innerR - 0.04, -0.02, 0.018, apronMat, 56));
 
-    // Infield pitch lines
     const pitchLineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.78 });
     group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([
       new THREE.Vector3(-42, 0.02, -26), new THREE.Vector3(42, 0.02, -26),
@@ -1882,7 +2289,7 @@
     }
     group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(centerCirclePts), pitchLineMat));
 
-    // Field Event Venues: High Jump
+    // High Jump
     const hjMat = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.72, 4.0), new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.75 }));
     hjMat.position.set(22, 0.36, 18); hjMat.castShadow = true; hjMat.receiveShadow = true;
     const hjTopPad = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.14, 3.8), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.65 }));
@@ -1922,7 +2329,7 @@
     sandPit.position.set(-14, 0.04, 28); sandPit.receiveShadow = true;
     group.add(ljRunway, ljTakeoff, pitNorth, pitSouth, sandPit);
 
-    // Discus Cage (fixed pole-to-pole panel midpoints)
+    // Discus Cage
     const cageCenterX = -32, cageCenterZ = 12, cageRadius = 3.6;
     const throwCircle = new THREE.Mesh(new THREE.RingGeometry(0.08, 1.35, 24), new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, side: THREE.DoubleSide }));
     throwCircle.rotation.x = -Math.PI / 2;
@@ -1948,12 +2355,11 @@
       }
     }
 
-    // Widened apron (7.8m clearance so even the entire 110mH chute stays strictly inside the bowl)
     const rTrackOuter = cfg.innerR + chuteW;
     const rWallInner = rTrackOuter + 7.8;
     group.add(buildContinuousRingBand(hs, rTrackOuter, rWallInner, -0.02, 0.015, apronMat, 56));
 
-    // UV-mapped Scrolling Perimeter LED Ribbon Wall
+    // Scrolling Perimeter LED Ribbon Wall
     ledRibbonTex = createLedRibbonTexture();
     const ledWallMat = new THREE.MeshStandardMaterial({
       map: ledRibbonTex, emissiveMap: ledRibbonTex, emissive: new THREE.Color(0xffffff),
@@ -1962,15 +2368,14 @@
     group.add(buildContinuousRingBand(hs, rWallInner, rWallInner + 0.55, 0.0, 1.25, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }), 64));
     group.add(buildLedRibbonWall(hs, rWallInner - 0.04, 1.22, ledWallMat, 64));
 
-    // 13 Tiered Seating Risers + Instanced Olympic Bucket Seats
+    // 13 Tiered Seating Risers + Uniform Empty Seats + Animated Human Spectators!
     const concreteMat = new THREE.MeshStandardMaterial({ color: 0x6b7685, roughness: 0.85 });
-    const riserMat = new THREE.MeshStandardMaterial({ color: 0x1e2b3d, roughness: 0.78 });
+    const riserMat = new THREE.MeshStandardMaterial({ color: 0x202d40, roughness: 0.80 });
     const numTiers = 13;
     const tierDepth = 1.65;
     const tierHeight = 0.88;
-    const seatTransforms = [];
-    const seatColors = [];
-    const seatPalette = [0x1d4ed8, 0x1e3a8a, 0x0284c7, 0xf05423, 0xfacc15, 0xf8fafc];
+    const crowdSpecs = [];
+    const emptySeatSpecs = [];
 
     for (let t = 0; t < numTiers; t++) {
       const rInTier = rWallInner + 0.55 + t * tierDepth;
@@ -1978,35 +2383,51 @@
       const yTop = 1.25 + (t + 1) * tierHeight;
       group.add(buildContinuousRingBand(hs, rInTier, rOutTier, 0.0, yTop, t % 2 === 0 ? concreteMat : riserMat, 56));
 
-      const ringPts = createStadiumRingPoints(hs, rInTier + tierDepth * 0.52, 34, 72);
+      // Place stadium seats & animated human spectators evenly along the oval tiers
+      const straightCount = t < 6 ? 20 : 14;
+      const curveCount = t < 6 ? 34 : 24;
+      const ringPts = createStadiumRingPoints(hs, rInTier + tierDepth * 0.52, straightCount, curveCount);
       for (let i = 0; i < ringPts.length; i++) {
-        if ((i + t) % 2 === 0) continue;
         const p = ringPts[i];
-        seatTransforms.push({ x: p.x, y: yTop + 0.16, z: p.z, ry: Math.atan2(-p.nx, -p.nz) });
-        seatColors.push(seatPalette[Math.floor((t * 0.7 + i * 0.18)) % seatPalette.length]);
+        const ry = Math.atan2(-p.nx, -p.nz);
+        const seed = Math.abs(Math.sin(t * 91.7 + i * 37.3) * 43758.5453) % 1;
+
+        // Higher occupancy along lower & middle tiers facing the track straight
+        const fillChance = t <= 6 ? 0.58 : t <= 10 ? 0.42 : 0.28;
+        if (seed < fillChance && crowdSpecs.length < 520) {
+          crowdSpecs.push({
+            x: p.x + (seed - 0.25) * 0.25,
+            y: yTop,
+            z: p.z + ((seed * 17) % 1 - 0.5) * 0.16,
+            ry
+          });
+        } else {
+          emptySeatSpecs.push({ x: p.x, y: yTop + 0.09, z: p.z, ry });
+        }
       }
     }
 
-    if (seatTransforms.length > 0) {
-      const seatGeo = new THREE.BoxGeometry(0.58, 0.34, 0.48);
-      const seatMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.08 });
-      const instSeats = new THREE.InstancedMesh(seatGeo, seatMat, seatTransforms.length);
+    // Muted, uniform dark-slate molded seats so they clearly read as empty seats rather than colorful squares
+    if (emptySeatSpecs.length > 0) {
+      const seatGeo = new THREE.BoxGeometry(0.48, 0.18, 0.36);
+      const seatMat = new THREE.MeshStandardMaterial({ color: 0x263549, roughness: 0.72, metalness: 0.06 });
+      const instSeats = new THREE.InstancedMesh(seatGeo, seatMat, emptySeatSpecs.length);
       const dummy = new THREE.Object3D();
-      const col = new THREE.Color();
-      seatTransforms.forEach((st, idx) => {
+      emptySeatSpecs.forEach((st, idx) => {
         dummy.position.set(st.x, st.y, st.z);
-        dummy.rotation.y = st.ry;
+        dummy.rotation.set(0, st.ry, 0);
         dummy.updateMatrix();
         instSeats.setMatrixAt(idx, dummy.matrix);
-        col.setHex(seatColors[idx]);
-        instSeats.setColorAt(idx, col);
       });
+      instSeats.frustumCulled = false;
       instSeats.instanceMatrix.needsUpdate = true;
-      if (instSeats.instanceColor) instSeats.instanceColor.needsUpdate = true;
       group.add(instSeats);
     }
 
-    // Outer Facade, Support Columns, Radial Trusses & Cantilevered Roof Canopy (with underside cap)
+    // Build Articulated Animated Human Spectators
+    outdoorCrowdSys = buildHumanCrowdSystem(group, crowdSpecs);
+
+    // Outer Facade, Support Columns, Radial Trusses & Cantilevered Roof Canopy
     const rBowlOuter = rWallInner + 0.55 + numTiers * tierDepth;
     const bowlTopY = 1.25 + numTiers * tierHeight;
     const roofY = bowlTopY + 5.6;
@@ -2043,7 +2464,6 @@
       group.add(rib);
     });
 
-    // Rim Flags
     const flagColors = [0xf05423, 0x1d4ed8, 0xfacc15, 0x16a34a, 0xe11d48, 0x0284c7, 0xffffff, 0xf59e0b];
     const flagRingPts = createStadiumRingPoints(hs, rRoofOuter - 0.4, 8, 12);
     flagRingPts.forEach((p, idx) => {
@@ -2062,7 +2482,6 @@
       stadiumFlags.push({ mesh: flag, baseY: flag.rotation.y, phase: idx * 0.65 });
     });
 
-    // Press Box
     const pressBox = new THREE.Mesh(new THREE.BoxGeometry(34, 3.6, 4.4), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.25, metalness: 0.72 }));
     pressBox.position.set(16, bowlTopY + 1.9, -(rBowlOuter - 1.6));
     pressBox.castShadow = true;
@@ -2071,18 +2490,17 @@
     pressBox.add(pressGlass);
     group.add(pressBox);
 
-    // East Curve Jumbotron
     const jumboGroup = new THREE.Group();
     jumboGroup.position.set(hs + rBowlOuter + 2.5, bowlTopY + 5.2, 0);
     jumboGroup.rotation.y = -Math.PI / 2;
     const jumboFrame = new THREE.Mesh(new THREE.BoxGeometry(19.5, 10.2, 1.4), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.45, metalness: 0.6 }));
     jumboFrame.castShadow = true;
-    const jumboScreen = new THREE.Mesh(new THREE.PlaneGeometry(18.2, 9.0), new THREE.MeshBasicMaterial({ map: createJumbotronTexture() }));
+    jumboTex = createJumbotronTexture();
+    const jumboScreen = new THREE.Mesh(new THREE.PlaneGeometry(18.2, 9.0), new THREE.MeshBasicMaterial({ map: jumboTex }));
     jumboScreen.position.z = 0.72;
     jumboGroup.add(jumboFrame, jumboScreen);
     group.add(jumboGroup);
 
-    // Cauldron
     const cauldronX = hs + rBowlOuter + 4.5, cauldronZ = -22;
     const cauldronBase = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 2.4, 15.5, 16), postMat);
     cauldronBase.position.set(cauldronX, 7.75, cauldronZ); cauldronBase.castShadow = true;
@@ -2092,7 +2510,6 @@
     cauldronFlameMesh.position.set(cauldronX, 18.8, cauldronZ);
     group.add(cauldronBase, cauldronBowl, cauldronFlameMesh);
 
-    // Floodlight Masts
     const mastMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.65, roughness: 0.35 });
     const lampMat = new THREE.MeshBasicMaterial({ color: 0xfff8e7 });
     const mastDist = rBowlOuter + 7.0;
@@ -2129,7 +2546,6 @@
 
     group.add(createOvalTrackMesh(cfg, true, mondoTex));
 
-    // Banking wooden skirt under outer edges of curved turns
     const woodTrimMat = new THREE.MeshStandardMaterial({ color: 0x3b3026, roughness: 0.78 });
     for (const dir of [1, -1]) {
       for (let i = 0; i <= 36; i++) {
@@ -2144,7 +2560,6 @@
       }
     }
 
-    // Infield floor
     const ir = cfg.innerR - 0.25;
     const infieldShape = new THREE.Shape();
     infieldShape.moveTo(-halfS, ir);
@@ -2158,7 +2573,6 @@
     infield.receiveShadow = true;
     group.add(infield);
 
-    // 60m straightaway
     const straight60W = 8 * 1.10;
     const s60Mat = new THREE.MeshStandardMaterial({ map: mondoTex.map, bumpMap: mondoTex.bumpMap, bumpScale: 0.015, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1 });
     trackSurfaceMaterials.push(s60Mat);
@@ -2191,13 +2605,13 @@
     fOvalLine.position.set(ovalFinishX, 0.055, ovalFinishZ);
     group.add(fOvalLine);
 
-    // Arena walls, arches, stands & skylight roof
     const arenaLength = 114, arenaRadius = 40;
     const wallMat = new THREE.MeshStandardMaterial({ color: 0x1a2434, roughness: 0.82, side: THREE.DoubleSide });
     const archMat = new THREE.MeshStandardMaterial({ color: 0x9aa8b8, metalness: 0.55, roughness: 0.38 });
     const roofPanelMat = new THREE.MeshStandardMaterial({ color: 0x131c2b, roughness: 0.62, side: THREE.DoubleSide });
     const skylightMat = new THREE.MeshBasicMaterial({ color: 0x8ca6c2, side: THREE.DoubleSide });
 
+    const indoorCrowdSpecs = [];
     for (const side of [-1, 1]) {
       const sideWall = new THREE.Mesh(new THREE.BoxGeometry(arenaLength, 15.5, 0.9), wallMat);
       sideWall.position.set(cfg.centerX, 7.75, cfg.centerZ + side * arenaRadius);
@@ -2206,6 +2620,7 @@
       for (let tier = 0; tier < 6; tier++) {
         const zOff = cfg.centerZ + side * (rOut + 4.2 + tier * 1.9);
         const yOff = 0.85 + tier * 1.05;
+        const benchTopY = yOff + 0.525;
         const bench = new THREE.Mesh(
           new THREE.BoxGeometry(96, 1.05, 1.85),
           new THREE.MeshStandardMaterial({ color: tier % 2 === 0 ? 0x263244 : 0x1e293b, roughness: 0.85 })
@@ -2213,8 +2628,24 @@
         bench.position.set(cfg.centerX, yOff, zOff);
         bench.receiveShadow = true;
         group.add(bench);
+
+        // Populate animated human spectators along the indoor grandstands
+        for (let x = cfg.centerX - 42; x <= cfg.centerX + 42; x += 6.2) {
+          const jitter = Math.sin(tier * 13.7 + x * 0.43);
+          if (jitter > -0.35 && indoorCrowdSpecs.length < 180) {
+            indoorCrowdSpecs.push({
+              x: x + jitter * 0.9,
+              y: benchTopY,
+              z: zOff - side * 0.25,
+              ry: side > 0 ? Math.PI : 0
+            });
+          }
+        }
       }
     }
+
+    indoorCrowdSys = buildHumanCrowdSystem(group, indoorCrowdSpecs);
+
     for (const endDir of [-1, 1]) {
       const endWall = new THREE.Mesh(new THREE.BoxGeometry(0.9, 26, arenaRadius * 2), wallMat);
       endWall.position.set(cfg.centerX + endDir * (arenaLength / 2), 13.0, cfg.centerZ);
@@ -2387,10 +2818,18 @@
 
   function initThreeWorld() {
     const container = document.getElementById('canvas-container');
+    if (typeof THREE === 'undefined' || !container) {
+      if (container) {
+        container.innerHTML = `<div class="w-full h-full flex items-center justify-center p-6 text-center bg-slate-950 text-slate-200"><div class="max-w-md surface-panel p-6"><div class="text-base font-bold text-amber-400">3D Graphics Unavailable</div><p class="text-xs text-slate-300 mt-1">Could not load Three.js. Check your connection and reload.</p></div></div>`;
+      }
+      return;
+    }
+
     scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0xc8d4e0, 0.00072);
+    orbitTarget = new THREE.Vector3(0, 2, 20);
 
-    camera = new THREE.PerspectiveCamera(48, container.clientWidth / container.clientHeight, 0.2, 1300);
+    camera = new THREE.PerspectiveCamera(48, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.2, 1300);
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     } catch {
@@ -2496,10 +2935,31 @@
         document.getElementById('cam-label').textContent = CAM_MODES[camModeIdx];
       }
     });
+    dom.addEventListener('touchstart', (e) => {
+      if (e.touches.length === 1) {
+        isDragging = true;
+        lastPointerX = e.touches[0].clientX;
+        lastPointerY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    dom.addEventListener('touchend', () => { isDragging = false; }, { passive: true });
+    dom.addEventListener('touchmove', (e) => {
+      if (!isDragging || gameMode === 'HOME' || e.touches.length !== 1) return;
+      const dx = e.touches[0].clientX - lastPointerX;
+      const dy = e.touches[0].clientY - lastPointerY;
+      lastPointerX = e.touches[0].clientX; lastPointerY = e.touches[0].clientY;
+      orbitYaw -= dx * 0.006;
+      orbitPitch = Math.max(0.08, Math.min(1.42, orbitPitch + dy * 0.005));
+      if (camModeIdx !== 4 && Math.abs(dx) + Math.abs(dy) > 4) {
+        camModeIdx = 4;
+        document.getElementById('cam-label').textContent = CAM_MODES[camModeIdx];
+      }
+    }, { passive: true });
+
     dom.addEventListener('wheel', (e) => { orbitDist = Math.max(10, Math.min(230, orbitDist + e.deltaY * 0.06)); }, { passive: true });
     window.addEventListener('resize', () => {
       if (!camera || !renderer || !container) return;
-      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.aspect = Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight);
       camera.updateProjectionMatrix();
       renderer.setSize(container.clientWidth, container.clientHeight);
       syncHudLayoutOffsets();
@@ -2507,44 +2967,263 @@
   }
 
   // ============================================================================
-  // 6. ARTICULATED 3D RUNNER MODEL
+  // 6. ARTICULATED 3D RUNNER MODEL & DIVERSE NATIONAL SINGLETS (22 COUNTRIES, 10 PATTERNS)
   // ============================================================================
   const NATIONAL_KITS = {
-    JAM: { base: '#eab308', sidePanel: '#15803d', trim: '#111827', shorts: '#111827', shortsStripe: '#eab308', text: '#111827' },
-    USA: { base: '#1d4ed8', sidePanel: '#dc2626', trim: '#ffffff', shorts: '#1e3a8a', shortsStripe: '#dc2626', text: '#ffffff' },
-    GBR: { base: '#1e3a8a', sidePanel: '#dc2626', trim: '#ffffff', shorts: '#1e3a8a', shortsStripe: '#ffffff', text: '#ffffff' },
-    CAN: { base: '#dc2626', sidePanel: '#111827', trim: '#ffffff', shorts: '#111827', shortsStripe: '#dc2626', text: '#ffffff' },
-    RSA: { base: '#15803d', sidePanel: '#eab308', trim: '#111827', shorts: '#15803d', shortsStripe: '#eab308', text: '#ffffff' },
-    NGR: { base: '#16a34a', sidePanel: '#ffffff', trim: '#15803d', shorts: '#15803d', shortsStripe: '#ffffff', text: '#ffffff' },
-    KEN: { base: '#b91c1c', sidePanel: '#111827', trim: '#15803d', shorts: '#111827', shortsStripe: '#b91c1c', text: '#ffffff' },
-    BOT: { base: '#0284c7', sidePanel: '#111827', trim: '#ffffff', shorts: '#111827', shortsStripe: '#38bdf8', text: '#ffffff' },
-    AUS: { base: '#15803d', sidePanel: '#facc15', trim: '#ffffff', shorts: '#15803d', shortsStripe: '#facc15', text: '#facc15' },
-    CHN: { base: '#dc2626', sidePanel: '#facc15', trim: '#facc15', shorts: '#dc2626', shortsStripe: '#facc15', text: '#facc15' }
+    JAM: { base: '#eab308', sidePanel: '#15803d', accent: '#111827', trim: '#111827', shorts: '#111827', shortsStripe: '#eab308', text: '#111827' },
+    USA: { base: '#1d4ed8', sidePanel: '#dc2626', accent: '#f8fafc', trim: '#f8fafc', shorts: '#1e3a8a', shortsStripe: '#dc2626', text: '#f8fafc' },
+    GBR: { base: '#1e3a8a', sidePanel: '#dc2626', accent: '#f8fafc', trim: '#f8fafc', shorts: '#1e3a8a', shortsStripe: '#dc2626', text: '#f8fafc' },
+    CAN: { base: '#dc2626', sidePanel: '#111827', accent: '#f8fafc', trim: '#f8fafc', shorts: '#111827', shortsStripe: '#dc2626', text: '#f8fafc' },
+    RSA: { base: '#15803d', sidePanel: '#eab308', accent: '#111827', trim: '#dc2626', shorts: '#14532d', shortsStripe: '#eab308', text: '#f8fafc' },
+    NGR: { base: '#16a34a', sidePanel: '#f8fafc', accent: '#14532d', trim: '#14532d', shorts: '#14532d', shortsStripe: '#f8fafc', text: '#f8fafc' },
+    KEN: { base: '#b91c1c', sidePanel: '#111827', accent: '#15803d', trim: '#f8fafc', shorts: '#111827', shortsStripe: '#b91c1c', text: '#f8fafc' },
+    BOT: { base: '#0284c7', sidePanel: '#111827', accent: '#f8fafc', trim: '#f8fafc', shorts: '#111827', shortsStripe: '#38bdf8', text: '#f8fafc' },
+    AUS: { base: '#15803d', sidePanel: '#facc15', accent: '#f8fafc', trim: '#facc15', shorts: '#15803d', shortsStripe: '#facc15', text: '#facc15' },
+    CHN: { base: '#dc2626', sidePanel: '#facc15', accent: '#991b1b', trim: '#facc15', shorts: '#991b1b', shortsStripe: '#facc15', text: '#facc15' },
+    ITA: { base: '#0284c7', sidePanel: '#f8fafc', accent: '#16a34a', trim: '#dc2626', shorts: '#0369a1', shortsStripe: '#f8fafc', text: '#f8fafc' },
+    FRA: { base: '#1d4ed8', sidePanel: '#f8fafc', accent: '#dc2626', trim: '#dc2626', shorts: '#1e3a8a', shortsStripe: '#f8fafc', text: '#f8fafc' },
+    GHA: { base: '#eab308', sidePanel: '#dc2626', accent: '#15803d', trim: '#111827', shorts: '#111827', shortsStripe: '#eab308', text: '#111827' },
+    CAY: { base: '#0369a1', sidePanel: '#dc2626', accent: '#f8fafc', trim: '#facc15', shorts: '#0c4a6e', shortsStripe: '#dc2626', text: '#f8fafc' },
+    THA: { base: '#1e40af', sidePanel: '#dc2626', accent: '#f8fafc', trim: '#f8fafc', shorts: '#111827', shortsStripe: '#dc2626', text: '#f8fafc' },
+    BAH: { base: '#06b6d4', sidePanel: '#facc15', accent: '#111827', trim: '#111827', shorts: '#111827', shortsStripe: '#06b6d4', text: '#111827' },
+    TTO: { base: '#dc2626', sidePanel: '#111827', accent: '#f8fafc', trim: '#f8fafc', shorts: '#111827', shortsStripe: '#dc2626', text: '#f8fafc' },
+    CMR: { base: '#15803d', sidePanel: '#dc2626', accent: '#facc15', trim: '#facc15', shorts: '#15803d', shortsStripe: '#facc15', text: '#facc15' },
+    BRA: { base: '#facc15', sidePanel: '#16a34a', accent: '#1d4ed8', trim: '#1d4ed8', shorts: '#1d4ed8', shortsStripe: '#facc15', text: '#14532d' },
+    COL: { base: '#facc15', sidePanel: '#1d4ed8', accent: '#dc2626', trim: '#1d4ed8', shorts: '#1d4ed8', shortsStripe: '#dc2626', text: '#1e3a8a' },
+    GRN: { base: '#16a34a', sidePanel: '#facc15', accent: '#dc2626', trim: '#dc2626', shorts: '#111827', shortsStripe: '#facc15', text: '#f8fafc' },
+    NOR: { base: '#b91c1c', sidePanel: '#1e3a8a', accent: '#f8fafc', trim: '#f8fafc', shorts: '#1e3a8a', shortsStripe: '#f8fafc', text: '#f8fafc' }
   };
 
   function getNationalKitStyle(country, fallbackHex = '#1d4ed8') {
-    return NATIONAL_KITS[country] || { base: fallbackHex || '#1d4ed8', sidePanel: '#f8fafc', trim: '#0f172a', shorts: '#0f172a', shortsStripe: fallbackHex || '#38bdf8', text: '#ffffff' };
+    return NATIONAL_KITS[country] || {
+      base: fallbackHex || '#1d4ed8', sidePanel: '#f8fafc', accent: '#111827',
+      trim: '#0f172a', shorts: '#0f172a', shortsStripe: fallbackHex || '#38bdf8', text: '#ffffff'
+    };
   }
 
+  // Computes an individual runner's unique singlet colorway & pattern index so even teammates look diverse
+  function getAthleteKitConfig(athlete) {
+    const baseKit = getNationalKitStyle(athlete.country, athlete.color);
+    const patternIdx = (athlete.id * 7 + athlete.country.charCodeAt(0) * 3) % 10;
+    const variantIdx = athlete.id % 4;
+
+    // 4 distinct colorway rotations per nation: home, alternate swap, dark/accent, bright/white trim
+    let c1 = baseKit.base;
+    let c2 = baseKit.sidePanel;
+    let c3 = baseKit.accent || baseKit.trim;
+    let shorts = baseKit.shorts;
+    let shortsStripe = baseKit.shortsStripe;
+
+    if (variantIdx === 1) {
+      c1 = baseKit.sidePanel;
+      c2 = baseKit.base;
+      c3 = baseKit.trim;
+      shortsStripe = baseKit.base;
+    } else if (variantIdx === 2) {
+      c1 = baseKit.accent || baseKit.base;
+      c2 = baseKit.base;
+      c3 = baseKit.sidePanel;
+      shorts = baseKit.base;
+      shortsStripe = baseKit.sidePanel;
+    } else if (variantIdx === 3) {
+      c1 = baseKit.base;
+      c2 = baseKit.trim;
+      c3 = baseKit.sidePanel;
+      shorts = '#111827';
+      shortsStripe = baseKit.sidePanel;
+    }
+
+    return { base: c1, sidePanel: c2, accent: c3, trim: baseKit.trim, shorts, shortsStripe, text: baseKit.text, patternIdx };
+  }
+
+  // 10 diverse running singlet graphic layouts visible on BOTH front (x=64) and back (x=192)
   function createNationalJerseyTexture(athlete, skinHex) {
-    const kit = getNationalKitStyle(athlete.country, athlete.color);
+    const kit = getAthleteKitConfig(athlete);
+    const { base, sidePanel, accent, trim, patternIdx } = kit;
     const c = document.createElement('canvas');
     c.width = 256; c.height = 256;
     const ctx = c.getContext('2d');
-    ctx.fillStyle = kit.base; ctx.fillRect(0, 0, 256, 256);
-    ctx.fillStyle = kit.sidePanel;
-    ctx.fillRect(0, 0, 24, 256); ctx.fillRect(116, 0, 24, 256); ctx.fillRect(232, 0, 24, 256);
-    ctx.fillStyle = kit.trim;
-    ctx.fillRect(24, 0, 5, 256); ctx.fillRect(111, 0, 5, 256); ctx.fillRect(140, 0, 5, 256); ctx.fillRect(227, 0, 5, 256);
+
+    // Base fill
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, 256, 256);
+
+    if (patternIdx === 0) {
+      // 0: Classic vertical side panels with double piping
+      ctx.fillStyle = sidePanel;
+      ctx.fillRect(0, 0, 18, 256);
+      ctx.fillRect(238, 0, 18, 256);
+      ctx.fillRect(110, 0, 36, 256);
+      ctx.fillStyle = trim;
+      ctx.fillRect(18, 0, 5, 256);
+      ctx.fillRect(233, 0, 5, 256);
+      ctx.fillRect(105, 0, 5, 256);
+      ctx.fillRect(146, 0, 5, 256);
+    } else if (patternIdx === 1) {
+      // 1: Bold athletic V-chevron front & back
+      for (const cx of [64, 192]) {
+        ctx.fillStyle = sidePanel;
+        ctx.beginPath();
+        ctx.moveTo(cx - 56, 48);
+        ctx.lineTo(cx, 128);
+        ctx.lineTo(cx + 56, 48);
+        ctx.lineTo(cx + 56, 86);
+        ctx.lineTo(cx, 168);
+        ctx.lineTo(cx - 56, 86);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.moveTo(cx - 56, 86);
+        ctx.lineTo(cx, 168);
+        ctx.lineTo(cx + 56, 86);
+        ctx.lineTo(cx + 56, 102);
+        ctx.lineTo(cx, 186);
+        ctx.lineTo(cx - 56, 102);
+        ctx.closePath();
+        ctx.fill();
+      }
+    } else if (patternIdx === 2) {
+      // 2: Sweeping diagonal national sash
+      ctx.fillStyle = sidePanel;
+      ctx.beginPath();
+      ctx.moveTo(0, 196); ctx.lineTo(128, 36); ctx.lineTo(128, 92); ctx.lineTo(0, 248); ctx.closePath();
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(128, 196); ctx.lineTo(256, 36); ctx.lineTo(256, 92); ctx.lineTo(128, 248); ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = accent;
+      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(0, 196); ctx.lineTo(128, 36); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(128, 196); ctx.lineTo(256, 36); ctx.stroke();
+    } else if (patternIdx === 3) {
+      // 3: Olympic horizontal chest hoops
+      ctx.fillStyle = sidePanel;
+      ctx.fillRect(0, 62, 256, 40);
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, 102, 256, 14);
+      ctx.fillStyle = trim;
+      ctx.fillRect(0, 56, 256, 6);
+      ctx.fillRect(0, 116, 256, 6);
+      ctx.fillStyle = sidePanel;
+      ctx.fillRect(0, 198, 256, 18);
+    } else if (patternIdx === 4) {
+      // 4: Vertical fade gradient + speed micro-stripe texture
+      const grad = ctx.createLinearGradient(0, 0, 0, 256);
+      grad.addColorStop(0.0, base);
+      grad.addColorStop(0.55, base);
+      grad.addColorStop(0.88, sidePanel);
+      grad.addColorStop(1.0, accent);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      for (let gx = 8; gx < 256; gx += 16) {
+        ctx.fillRect(gx, 140, 3, 116);
+      }
+    } else if (patternIdx === 5) {
+      // 5: Contrasting color-block shoulder yoke + lower hem band
+      ctx.fillStyle = sidePanel;
+      ctx.fillRect(0, 0, 256, 86);
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, 86, 256, 10);
+      ctx.fillRect(0, 224, 256, 32);
+      ctx.fillStyle = trim;
+      ctx.fillRect(0, 96, 256, 4);
+    } else if (patternIdx === 6) {
+      // 6: Track racing pinstripes
+      ctx.fillStyle = sidePanel;
+      for (let x = 6; x < 256; x += 14) {
+        ctx.fillRect(x, 0, 4, 256);
+      }
+      ctx.fillStyle = accent;
+      ctx.fillRect(54, 0, 20, 256);
+      ctx.fillRect(182, 0, 20, 256);
+    } else if (patternIdx === 7) {
+      // 7: Bold asymmetric split half-and-half
+      ctx.fillStyle = sidePanel;
+      ctx.fillRect(64, 0, 64, 256);
+      ctx.fillRect(192, 0, 64, 256);
+      ctx.fillStyle = accent;
+      ctx.fillRect(61, 0, 6, 256);
+      ctx.fillRect(189, 0, 6, 256);
+      ctx.fillStyle = trim;
+      ctx.fillRect(125, 0, 6, 256);
+      ctx.fillRect(0, 0, 3, 256);
+      ctx.fillRect(253, 0, 3, 256);
+    } else if (patternIdx === 8) {
+      // 8: Rising dynamic speed rays from waist
+      for (const cx of [64, 192]) {
+        ctx.fillStyle = sidePanel;
+        ctx.beginPath();
+        ctx.moveTo(cx - 58, 256); ctx.lineTo(cx - 10, 60); ctx.lineTo(cx + 12, 60); ctx.lineTo(cx - 22, 256);
+        ctx.closePath(); ctx.fill();
+
+        ctx.fillStyle = accent;
+        ctx.beginPath();
+        ctx.moveTo(cx + 18, 256); ctx.lineTo(cx + 50, 74); ctx.lineTo(cx + 62, 74); ctx.lineTo(cx + 42, 256);
+        ctx.closePath(); ctx.fill();
+      }
+    } else {
+      // 9: Center racing stripe flanked by double trims
+      for (const cx of [64, 192]) {
+        ctx.fillStyle = sidePanel;
+        ctx.fillRect(cx - 20, 0, 40, 256);
+        ctx.fillStyle = accent;
+        ctx.fillRect(cx - 28, 0, 5, 256);
+        ctx.fillRect(cx + 23, 0, 5, 256);
+        ctx.fillStyle = trim;
+        ctx.fillRect(cx - 36, 0, 3, 256);
+        ctx.fillRect(cx + 33, 0, 3, 256);
+      }
+    }
+
+    // Contrasting singlet collar & neck trim (front & back)
+    ctx.strokeStyle = trim;
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.arc(64, 4, 24, 0, Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(192, 4, 24, 0, Math.PI); ctx.stroke();
+
+    // Subtle fabric hem seam
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillRect(0, 248, 256, 8);
+
+    // Armhole skin cutouts at left (-Z: x=128) and right (+Z: x=0/256)
     ctx.fillStyle = skinHex;
-    ctx.beginPath(); ctx.arc(64, 16, 22, 0, Math.PI); ctx.fill();
-    ctx.beginPath(); ctx.arc(192, 16, 22, 0, Math.PI); ctx.fill();
-    ctx.fillStyle = kit.text; ctx.font = '900 22px Inter, Arial, sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(athlete.country, 64, 82);
-    ctx.fillStyle = '#ffffff'; ctx.fillRect(40, 114, 48, 34);
-    ctx.fillStyle = '#0f172a'; ctx.font = '800 18px JetBrains Mono, monospace';
-    ctx.fillText(String(100 + athlete.id), 64, 132);
+    ctx.beginPath(); ctx.arc(0, 18, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(256, 18, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(128, 18, 22, 0, Math.PI * 2); ctx.fill();
+    // Armhole trim rings
+    ctx.strokeStyle = trim;
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 18, 22, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(256, 18, 22, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(128, 18, 22, 0, Math.PI * 2); ctx.stroke();
+
+    // Crisp Front (x=64) & Back (x=192) country code (with outline for guaranteed readability on any stripe) & race bib
+    const bibText = String(100 + athlete.id);
+    for (const cx of [64, 192]) {
+      ctx.font = '900 22px Inter, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = 'rgba(9, 13, 22, 0.85)';
+      ctx.strokeText(athlete.country, cx, 78, 56);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillText(athlete.country, cx, 78, 56);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(cx - 22, 110, 44, 30);
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cx - 22, 110, 44, 30);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.font = '800 17px "JetBrains Mono", monospace';
+      ctx.fillText(bibText, cx, 126, 38);
+    }
+
     const tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     return { texture: tex, kit };
@@ -2574,11 +3253,12 @@
     const textW = Math.ceil(ctx.measureText(label).width);
     const boxW = Math.min(352, textW + 28);
     const boxH = 38;
+    const maxTextW = boxW - 18;
     ctx.fillStyle = prefix ? 'rgba(240, 84, 35, 0.88)' : 'rgba(0, 0, 0, 0.58)';
     ctx.fillRect((c.width - boxW) / 2, (c.height - boxH) / 2, boxW, boxH);
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = '#0f172a'; ctx.fillText(label, c.width / 2 + 2, c.height / 2 + 2);
-    ctx.fillStyle = '#ffffff'; ctx.fillText(label, c.width / 2, c.height / 2);
+    ctx.fillStyle = '#0f172a'; ctx.fillText(label, c.width / 2 + 2, c.height / 2 + 2, maxTextW);
+    ctx.fillStyle = '#ffffff'; ctx.fillText(label, c.width / 2, c.height / 2, maxTextW);
     const tex = new THREE.CanvasTexture(c);
     tex.minFilter = THREE.LinearFilter;
     const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: true, depthWrite: false }));
@@ -2610,7 +3290,7 @@
       shortMat = new THREE.MeshStandardMaterial({ color: jerseyTexData.kit.shorts, roughness: 0.58 });
       trimMat = new THREE.MeshStandardMaterial({ color: jerseyTexData.kit.shortsStripe, roughness: 0.45 });
       shoeMat = new THREE.MeshStandardMaterial({
-        color: isPlayer ? 0xf05423 : (athlete.id % 3 === 0 ? 0xef4444 : athlete.id % 3 === 1 ? 0x38bdf8 : 0xf8fafc),
+        color: isPlayer ? 0xf05423 : (athlete.id % 4 === 0 ? 0xef4444 : athlete.id % 4 === 1 ? 0x38bdf8 : athlete.id % 4 === 2 ? 0xfacc15 : 0xf8fafc),
         roughness: 0.34, metalness: 0.16
       });
     }
@@ -2637,7 +3317,6 @@
       new THREE.Vector2(0.176, 0.31), new THREE.Vector2(0.194, 0.43), new THREE.Vector2(0.145, 0.48), new THREE.Vector2(0.001, 0.48)
     ];
     const torsoGeo = new THREE.LatheGeometry(torsoPts, 18);
-    torsoGeo.rotateY(Math.PI / 2);
     torsoGeo.computeVertexNormals();
     const torso = new THREE.Mesh(torsoGeo, jerseyMat);
     torso.scale.set(0.76, 1, 1.24); torso.castShadow = true;
@@ -2692,8 +3371,8 @@
     function buildArm(zOffset, withBaton) {
       const shoulder = new THREE.Group();
       shoulder.position.set(0, 0.43, zOffset);
-      const delt = new THREE.Mesh(new THREE.SphereGeometry(0.060, 12, 12), skinMat);
-      delt.scale.set(1.05, 1.12, 0.98);
+      const delt = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 12), skinMat);
+      delt.scale.set(1.05, 1.10, 0.98);
       shoulder.add(delt);
       const upper = new THREE.Mesh(upperArmGeo, skinMat);
       upper.castShadow = true;
@@ -2701,7 +3380,7 @@
 
       const elbow = new THREE.Group();
       elbow.position.y = -0.27;
-      elbow.add(new THREE.Mesh(new THREE.SphereGeometry(0.042, 10, 10), skinMat));
+      elbow.add(new THREE.Mesh(new THREE.SphereGeometry(0.040, 10, 10), skinMat));
       const fore = new THREE.Mesh(foreArmGeo, skinMat);
       fore.castShadow = true;
       elbow.add(fore);
@@ -2740,14 +3419,14 @@
 
       const knee = new THREE.Group();
       knee.position.y = -0.44;
-      knee.add(new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 12), skinMat));
+      knee.add(new THREE.Mesh(new THREE.SphereGeometry(0.049, 12, 12), skinMat));
       const calf = new THREE.Mesh(calfGeo, skinMat);
       calf.castShadow = true;
       knee.add(calf);
 
       const ankle = new THREE.Group();
       ankle.position.y = -0.41;
-      ankle.add(new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), skinMat));
+      ankle.add(new THREE.Mesh(new THREE.SphereGeometry(0.034, 8, 8), skinMat));
 
       const shoeUpper = new THREE.Mesh(new THREE.BoxGeometry(0.245, 0.068, 0.096), shoeMat);
       shoeUpper.position.set(0.058, -0.036, 0); shoeUpper.castShadow = true;
@@ -2941,11 +3620,11 @@
   }
 
   function clearDynamicObjects() {
-    while (runnersGroup.children.length) runnersGroup.remove(runnersGroup.children[0]);
-    while (hurdlesGroup.children.length) hurdlesGroup.remove(hurdlesGroup.children[0]);
-    while (exchangeMarkersGroup.children.length) exchangeMarkersGroup.remove(exchangeMarkersGroup.children[0]);
-    while (blocksGroup.children.length) blocksGroup.remove(blocksGroup.children[0]);
-    while (cutsceneGroup.children.length) cutsceneGroup.remove(cutsceneGroup.children[0]);
+    if (runnersGroup) while (runnersGroup.children.length) runnersGroup.remove(runnersGroup.children[0]);
+    if (hurdlesGroup) while (hurdlesGroup.children.length) hurdlesGroup.remove(hurdlesGroup.children[0]);
+    if (exchangeMarkersGroup) while (exchangeMarkersGroup.children.length) exchangeMarkersGroup.remove(exchangeMarkersGroup.children[0]);
+    if (blocksGroup) while (blocksGroup.children.length) blocksGroup.remove(blocksGroup.children[0]);
+    if (cutsceneGroup) while (cutsceneGroup.children.length) cutsceneGroup.remove(cutsceneGroup.children[0]);
     falseStartCutscene = null;
     blockBurstParticles = [];
   }
@@ -2979,7 +3658,7 @@
   }
 
   function spawnOutgoingReceiver(r) {
-    if (!r || !activeEvent.isRelay || r.currentLeg >= activeEvent.legs) return;
+    if (!r || !runnersGroup || !activeEvent.isRelay || r.currentLeg >= activeEvent.legs) return;
     if (r.receiverMesh) { runnersGroup.remove(r.receiverMesh); r.receiverMesh = null; }
     const nextAth = getNextLegAthlete(r);
     if (!nextAth) return;
@@ -3033,6 +3712,7 @@
     clearTimeout(falseStartBarTimer);
     cleanupFalseStartOverlay();
     applyVenueLighting(activeEvent.isIndoor);
+    refreshJumbotronText();
 
     if (camera) {
       camera.fov = 52;
@@ -3044,6 +3724,7 @@
     gunStartedSyncedMs = 0;
     scheduledGunSyncedMs = 0;
     statePhaseTime = 0;
+    crowdShockTimer = 0;
     tapTimestamps = [];
     currentCps = 0;
     peakCps = 0;
@@ -3056,6 +3737,11 @@
     holdState.L = false; holdState.R = false;
     document.getElementById('tap-left').classList.remove('pressed');
     document.getElementById('tap-right').classList.remove('pressed');
+
+    if (!runnersGroup || !blocksGroup || !hurdlesGroup || !exchangeMarkersGroup) {
+      updateHudStatic();
+      return;
+    }
 
     currentWind = activeEvent.isIndoor ? 0.0 : Number((-1.2 + Math.random() * 3.1).toFixed(1));
     document.getElementById('hud-wind').textContent = activeEvent.isIndoor ? 'Indoor' : `${currentWind >= 0 ? '+' : ''}${currentWind.toFixed(1)} m/s`;
@@ -3203,6 +3889,7 @@
   }
 
   function updateBlockBurstParticles(dt) {
+    if (!cutsceneGroup) return;
     for (let i = blockBurstParticles.length - 1; i >= 0; i--) {
       const item = blockBurstParticles[i];
       item.life += dt;
@@ -3272,12 +3959,14 @@
 
   function triggerFalseStart(offenderRunner = null, fromNetwork = false, reportedEarlySec = null) {
     if (raceState === 'FALSE_START') return;
+    const offender = offenderRunner || playerRunner;
+    if (!offender || !cutsceneGroup) return;
+
     clearTimeout(startMarksTimer);
     clearTimeout(startGunTimer);
     clearTimeout(falseStartTimer);
     clearTimeout(falseStartBarTimer);
 
-    const offender = offenderRunner || playerRunner;
     const rawEarly = reportedEarlySec !== null
       ? Number(reportedEarlySec)
       : (scheduledGunSyncedMs > 0 ? Math.max(0.004, (scheduledGunSyncedMs - getSyncedNow()) / 1000) : 0.085);
@@ -3288,7 +3977,10 @@
     }
 
     raceState = 'FALSE_START';
+    crowdShockTimer = 2.8;
     holdState.L = false; holdState.R = false;
+    document.getElementById('tap-left').classList.remove('pressed');
+    document.getElementById('tap-right').classList.remove('pressed');
     document.getElementById('race-banner').classList.add('hidden');
     document.getElementById('block-prompt').classList.add('hidden');
     AudioFX.playCue('C2');
@@ -3353,6 +4045,7 @@
       pu.body.position.y = 0.94 + Math.abs(walkS) * 0.025;
       pu.body.rotation.z = -0.24;
       pu.headGroup.rotation.x = -0.38;
+      pu.headGroup.rotation.y = 0;
       pu.leftLeg.rotation.z = walkS * 0.42; pu.leftKnee.rotation.z = -Math.max(0.1, 0.32 - walkS * 0.28);
       pu.rightLeg.rotation.z = -walkS * 0.42; pu.rightKnee.rotation.z = -Math.max(0.1, 0.32 + walkS * 0.28);
       pu.leftArm.rotation.set(-0.08, 0, 0.25); pu.leftElbow.rotation.z = 0.45;
@@ -3409,7 +4102,7 @@
   }
 
   function handleSprintPress(side) {
-    if (gameMode === 'HOME' || !document.getElementById('setup-modal').classList.contains('hidden')) return;
+    if (gameMode === 'HOME' || !playerRunner || !document.getElementById('setup-modal').classList.contains('hidden')) return;
     if (!document.getElementById('results-modal').classList.contains('hidden')) return;
     if (raceState === 'FALSE_START' || raceState === 'REPLAY') return;
 
@@ -3422,7 +4115,7 @@
       return;
     }
     if (raceState === 'MARKS' || raceState === 'SET') return;
-    if (raceState === 'RUNNING' && playerRunner && playerRunner.finishTime === null) registerStrideStep(side);
+    if (raceState === 'RUNNING' && playerRunner.finishTime === null) registerStrideStep(side);
   }
 
   function handleSprintRelease(side) {
@@ -3450,6 +4143,7 @@
   }
 
   function registerStrideStep(side) {
+    if (!playerRunner) return;
     if (playerRunner.reactionTime === null) {
       playerRunner.reactionTime = Math.max(0.001, raceTime);
       playerRunner.timeSinceStart = 0;
@@ -3468,7 +4162,7 @@
 
   function advanceRelayLeg(r, isPerfect, isLate = false) {
     r.batonPassedThisZone = true;
-    if (r.receiverMesh) {
+    if (r.receiverMesh && runnersGroup) {
       r.dist = Math.max(r.dist, r.receiverDist);
       runnersGroup.remove(r.receiverMesh);
       r.receiverMesh = null;
@@ -3585,6 +4279,20 @@
     statePhaseTime += dt;
     const nowMs = performance.now();
 
+    if (crowdShockTimer > 0) crowdShockTimer = Math.max(0, crowdShockTimer - dt);
+
+    // Compute dynamic crowd excitement level tied to the race phase
+    let targetExcitement = 0.44;
+    if (raceState === 'MARKS') targetExcitement = 0.25;
+    else if (raceState === 'SET') targetExcitement = 0.08;
+    else if (raceState === 'RUNNING' && playerRunner) {
+      const pct = Math.min(1, playerRunner.dist / Math.max(1, activeEvent.distance));
+      targetExcitement = 0.65 + pct * 0.35;
+    } else if (raceState === 'FINISHED' || raceState === 'REPLAY') {
+      targetExcitement = 1.0;
+    }
+    crowdExcitement += (targetExcitement - crowdExcitement) * Math.min(1, dt * 3.0);
+
     if (cauldronFlameMesh) {
       cauldronFlameMesh.scale.set(
         1 + Math.sin(nowMs * 0.015) * 0.14,
@@ -3633,8 +4341,7 @@
         }
         if (frameIdx >= replayBuffer.length - 1) {
           raceState = 'FINISHED';
-          camera.fov = 52;
-          camera.updateProjectionMatrix();
+          if (camera) { camera.fov = 52; camera.updateProjectionMatrix(); }
           document.getElementById('replay-banner').classList.add('hidden');
           document.getElementById('results-modal').classList.remove('hidden');
         }
@@ -3893,12 +4600,15 @@
     u.body.position.y = 0.99 - driveBlend * 0.12 + Math.abs(c) * 0.028 * amp;
     u.body.rotation.z = torsoPitch;
     u.chest.rotation.y = -s * 0.115;
-    u.headGroup.rotation.z = -torsoPitch * 0.78;
+    u.headGroup.rotation.set(0, 0, -torsoPitch * 0.78);
 
     if (r.jumpY > 0.12) {
       u.body.rotation.z = -0.44;
+      u.chest.rotation.y = 0;
       u.leftLeg.rotation.z = 1.32; u.leftKnee.rotation.z = -0.18;
       u.rightLeg.rotation.z = -0.55; u.rightKnee.rotation.z = -1.42;
+      u.leftArm.rotation.set(-0.10, 0, -0.65); u.leftElbow.rotation.z = 1.15;
+      u.rightArm.rotation.set(0.10, 0, 1.25); u.rightElbow.rotation.z = 0.45;
       return;
     }
 
@@ -3948,13 +4658,13 @@
         const cx = INDOOR_TRACK.centerX, cz = INDOOR_TRACK.centerZ;
         const targetCamPos = new THREE.Vector3(cx + 34 + Math.sin(t) * 4.5, 12.4 + Math.cos(t * 0.8) * 0.8, cz + 26 + Math.cos(t) * 3.0);
         const targetLookPos = new THREE.Vector3(cx - 8, 1.8, cz - 2);
-        if (snapHome) { camera.position.copy(targetCamPos); cameraSmoothLook = targetLookPos.clone(); }
+        if (snapHome || !cameraSmoothLook) { camera.position.copy(targetCamPos); cameraSmoothLook = targetLookPos.clone(); }
         else { camera.position.lerp(targetCamPos, 0.06); cameraSmoothLook.lerp(targetLookPos, 0.06); }
         camera.lookAt(cameraSmoothLook);
       } else {
         const targetCamPos = new THREE.Vector3(38 + Math.sin(t) * 9.0, 15.0 + Math.cos(t * 0.7) * 1.1, 41 + Math.cos(t) * 4.5);
         const targetLookPos = new THREE.Vector3(-4, 2.2, -3);
-        if (snapHome) { camera.position.copy(targetCamPos); cameraSmoothLook = targetLookPos.clone(); }
+        if (snapHome || !cameraSmoothLook) { camera.position.copy(targetCamPos); cameraSmoothLook = targetLookPos.clone(); }
         else { camera.position.lerp(targetCamPos, 0.06); cameraSmoothLook.lerp(targetLookPos, 0.06); }
         camera.lookAt(cameraSmoothLook);
       }
@@ -4021,6 +4731,7 @@
       desiredPos.set(tf.x - fwdX * 14, droneY, tf.z - fwdZ * 14);
       desiredLook.set(tf.x + fwdX * 6, cameraSmoothY + 0.8, tf.z + fwdZ * 6);
     } else {
+      if (!orbitTarget) orbitTarget = new THREE.Vector3();
       orbitTarget.set(tf.x, cameraSmoothY + 1.4, tf.z);
       desiredPos.set(
         orbitTarget.x + Math.cos(orbitYaw) * Math.cos(orbitPitch) * orbitDist,
@@ -4201,7 +4912,7 @@
         if (msg.athleteId) onlineState.remoteAthleteId = msg.athleteId;
         if (!onlineState.isHost && msg.eventId) {
           const ev = EVENTS.find(e => e.id === msg.eventId);
-          if (ev) activeEvent = ev;
+          if (ev) { activeEvent = ev; refreshJumbotronText(); }
           if (msg.weatherId) applyStadiumWeather(msg.weatherId);
           if (msg.compLevel) activeCompLevel = msg.compLevel;
         }
@@ -4217,11 +4928,11 @@
           updateRunnerJerseyKit(player2Runner.mesh, player2Runner.athlete, msg.name);
         }
       } else if (msg.type === 'EVENT_UPDATE') {
-        if (msg.eventId) { const ev = EVENTS.find(e => e.id === msg.eventId); if (ev) activeEvent = ev; }
+        if (msg.eventId) { const ev = EVENTS.find(e => e.id === msg.eventId); if (ev) { activeEvent = ev; refreshJumbotronText(); } }
         if (msg.compLevel) activeCompLevel = Number(msg.compLevel);
         updateHomeScreenUI();
       } else if (msg.type === 'LAUNCH_RACE') {
-        if (msg.eventId) { const ev = EVENTS.find(e => e.id === msg.eventId); if (ev) activeEvent = ev; }
+        if (msg.eventId) { const ev = EVENTS.find(e => e.id === msg.eventId); if (ev) { activeEvent = ev; refreshJumbotronText(); } }
         if (msg.compLevel) activeCompLevel = Number(msg.compLevel);
         if (msg.weatherId) applyStadiumWeather(msg.weatherId);
         if (msg.hostAthleteId) onlineState.remoteAthleteId = msg.hostAthleteId;
@@ -4399,6 +5110,7 @@
   function finishRace() {
     if (raceState === 'FINISHED') return;
     raceState = 'FINISHED';
+    if (camera) { camera.fov = 52; camera.updateProjectionMatrix(); }
 
     for (const r of runners) {
       if (r.finishTime === null) {
@@ -4601,6 +5313,7 @@
       activeEvent = found;
       if (activeRelaySlotIdx >= (activeEvent.legs || 4)) activeRelaySlotIdx = 0;
       applyVenueLighting(activeEvent.isIndoor);
+      refreshJumbotronText();
       renderEventGrid();
       renderRelayLineupPanel();
       updateHomeScreenUI();
@@ -4709,13 +5422,13 @@
     container.innerHTML = list.map(a => {
       const unlocked = isAthleteUnlocked(a);
       const isSelected = a.id === activeId;
-      const kit = getNationalKitStyle(a.country, a.color);
+      const kit = getAthleteKitConfig(a);
       const cls = isSelected ? 'athlete-card is-selected' : unlocked ? 'athlete-card' : 'athlete-card is-locked';
       return `
         <div role="button" tabindex="0" data-ath-id="${a.id}" class="${cls}">
           <div class="athlete-card-top">
             <div style="display:flex;align-items:center;gap:6px;min-width:0;">
-              <span style="width:10px;height:10px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,0.4);background:linear-gradient(135deg, ${kit.base} 55%, ${kit.sidePanel} 55%);"></span>
+              <span style="width:12px;height:12px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,0.45);background:linear-gradient(135deg, ${kit.base} 38%, ${kit.sidePanel} 38% 72%, ${kit.accent} 72%);"></span>
               <span class="text-[10px] font-mono-num font-bold text-slate-300">${a.country}</span>
             </div>
             <span class="text-[10px] font-mono-num font-bold shrink-0 ${unlocked ? 'text-emerald-400' : 'text-slate-500'}">${unlocked ? 'READY' : 'LOCKED'}</span>
@@ -4778,17 +5491,23 @@
     renderAthleteList();
     AudioFX.playCue(count === 5 ? 'C6' : 'A5');
 
-    document.getElementById('gacha-results-grid').innerHTML = pulls.map((p, idx) => `
-      <div style="animation-delay:${idx * 55}ms" class="scout-card-anim bg-slate-950/90 border border-amber-400/40 rounded-[4px] px-3 py-2.5 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <span class="text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] ${p.isNew ? 'bg-emerald-400 text-slate-950' : 'bg-white/10 text-amber-300'}">
-            ${p.isNew ? 'NEW' : '+80 CREDITS'}
-          </span>
-          <div class="text-xs font-bold text-white leading-snug mt-1">${p.athlete.name} (${p.athlete.country})</div>
+    document.getElementById('gacha-results-grid').innerHTML = pulls.map((p, idx) => {
+      const kit = getAthleteKitConfig(p.athlete);
+      return `
+        <div style="animation-delay:${idx * 55}ms" class="scout-card-anim bg-slate-950/90 border border-amber-400/40 rounded-[4px] px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex items-center gap-2.5">
+            <span style="width:14px;height:14px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,0.45);background:linear-gradient(135deg, ${kit.base} 38%, ${kit.sidePanel} 38% 72%, ${kit.accent} 72%);"></span>
+            <div class="min-w-0">
+              <span class="text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] ${p.isNew ? 'bg-emerald-400 text-slate-950' : 'bg-white/10 text-amber-300'}">
+                ${p.isNew ? 'NEW' : '+80 CREDITS'}
+              </span>
+              <div class="text-xs font-bold text-white leading-snug mt-1">${p.athlete.name} (${p.athlete.country})</div>
+            </div>
+          </div>
+          <button type="button" data-equip-id="${p.athlete.id}" class="tool-btn px-3 py-1 text-[11px] font-bold text-white shrink-0">Use</button>
         </div>
-        <button type="button" data-equip-id="${p.athlete.id}" class="tool-btn px-3 py-1 text-[11px] font-bold text-white shrink-0">Use</button>
-      </div>
-    `).join('');
+      `;
+    }).join('');
 
     document.querySelectorAll('[data-equip-id]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -4931,6 +5650,7 @@
       if (ev) {
         activeEvent = ev;
         applyVenueLighting(activeEvent.isIndoor);
+        refreshJumbotronText();
         updateHomeScreenUI();
         if (playMode === 'ONLINE' && onlineState.connected) {
           sendOnlineReliable({ type: 'EVENT_UPDATE', eventId: activeEvent.id, compLevel: activeCompLevel });
@@ -5049,11 +5769,20 @@
     lastFrameTime = now;
 
     if (ledRibbonTex) {
-      ledRibbonTex.offset.x = (ledRibbonTex.offset.x + dt * 0.12) % 1;
+      ledRibbonTex.offset.x = (ledRibbonTex.offset.x + dt * 0.06) % 1;
     }
     for (let i = 0; i < stadiumFlags.length; i++) {
       const f = stadiumFlags[i];
       f.mesh.rotation.y = f.baseY + Math.sin(now * 0.0045 + f.phase) * 0.18;
+    }
+
+    // Animate only the active stadium's human spectators for smooth 60fps performance
+    const isCrowdShock = crowdShockTimer > 0;
+    const tSec = now * 0.001;
+    if (activeEvent.isIndoor) {
+      updateCrowdSystem(indoorCrowdSys, tSec, crowdExcitement, isCrowdShock);
+    } else {
+      updateCrowdSystem(outdoorCrowdSys, tSec, crowdExcitement, isCrowdShock);
     }
 
     updateSimulation(dt);
@@ -5076,6 +5805,16 @@
     updateHomeScreenUI();
     focusCameraOnPlayer(true);
     animate();
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (ledRibbonCanvas && ledRibbonTex) {
+          drawLedRibbonCanvas(ledRibbonCanvas);
+          ledRibbonTex.needsUpdate = true;
+        }
+        refreshJumbotronText();
+      }).catch(() => {});
+    }
   };
 })();
 </script>

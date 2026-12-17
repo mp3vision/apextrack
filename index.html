@@ -89,27 +89,34 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
     }
 
+    /* Subtle text-legibility fade on the left edge with NO box or grey border */
     .home-backdrop-fade {
-      background: linear-gradient(95deg, rgba(9, 13, 20, 0.56) 0%, rgba(9, 13, 20, 0.16) 44%, rgba(9, 13, 20, 0.0) 72%);
+      background: linear-gradient(95deg, rgba(8, 12, 20, 0.54) 0%, rgba(8, 12, 20, 0.24) 36%, rgba(8, 12, 20, 0.0) 64%);
     }
 
-    /* Clean rounded action & menu buttons */
+    .home-text-shadow {
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Clean rounded action & menu buttons floating directly over the 3D stadium */
     .home-tile-btn {
-      background: rgba(21, 30, 46, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 16px;
+      background: rgba(16, 24, 38, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
       padding: 13px 14px;
       text-align: left;
       cursor: pointer;
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
       transition: transform 100ms ease-out, border-color 140ms ease, background-color 140ms ease;
     }
     .home-tile-btn:hover {
-      background: rgba(31, 44, 66, 0.94);
-      transform: translateY(-1px);
+      background: rgba(27, 39, 58, 0.92);
+      transform: translateY(-1.5px);
     }
     .home-tile-btn:active {
       transform: translateY(1px) scale(0.98);
@@ -131,14 +138,14 @@
     .primary-btn {
       min-height: 46px;
       background: linear-gradient(180deg, #f46233 0%, #cf3e12 100%);
-      border: 1px solid rgba(255, 255, 255, 0.26);
-      box-shadow: 0 6px 18px rgba(240, 84, 35, 0.38);
-      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 24px rgba(240, 84, 35, 0.44);
+      border-radius: 18px;
       white-space: nowrap;
       cursor: pointer;
       transition: transform 90ms ease-out, filter 110ms ease-out, box-shadow 110ms ease-out;
     }
-    .primary-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .primary-btn:hover { filter: brightness(1.07); transform: translateY(-1.5px); }
     .primary-btn:active { transform: translateY(1px) scale(0.98); }
 
     #athlete-list {
@@ -254,10 +261,51 @@
       color: #64748b;
     }
 
+    /* Smooth pill slider for Difficulty selection */
+    #comp-seg-strip {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: #020617;
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #comp-seg-strip.is-dragging {
+      cursor: grabbing;
+    }
+    #comp-seg-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc((100% - 8px) / 5);
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #f46233 0%, #cf3e12 100%);
+      box-shadow: 0 3px 12px rgba(240, 84, 35, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      pointer-events: none;
+      transform: translateX(400%);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    #comp-seg-strip.is-dragging #comp-seg-thumb {
+      transition: none;
+    }
     .comp-seg-btn {
-      cursor: pointer;
-      border-radius: 9px;
-      transition: background-color 120ms ease, color 120ms ease, transform 80ms ease;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+      padding: 9px 2px;
+      border: 0;
+      background: transparent;
+      border-radius: 9999px;
+      cursor: inherit;
+      white-space: nowrap;
+      transition: color 140ms ease, transform 90ms ease;
     }
     .comp-seg-btn:active { transform: scale(0.96); }
 
@@ -355,6 +403,15 @@
     }
     .scout-card-anim { animation: cardPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 
+    /* Crisp Slit-Scan Photo Finish PIP Card (Top-Left in Replay) */
+    #photo-finish-pip {
+      background: rgba(11, 16, 26, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.45); border-radius: 99px; }
     ::-webkit-scrollbar-thumb { background: rgba(240, 84, 35, 0.55); border-radius: 99px; }
@@ -383,20 +440,37 @@
     </div>
   </div>
 
+  <!-- Top-Left Authentic Slit-Scan Photo Finish Snapshot (Shown in Replay) -->
+  <div id="photo-finish-pip" class="fixed top-3 left-3 z-40 hidden w-[264px] sm:w-[348px] md:w-[392px] pointer-events-none">
+    <div class="px-3 py-1.5 bg-slate-950/95 border-b border-white/15 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+        <span class="text-[10px] font-mono-num font-black uppercase tracking-wider text-white">Photo Finish</span>
+      </div>
+      <span id="pf-wind-chip" class="text-[10px] font-mono-num font-bold text-amber-300">1000 FPS &bull; +0.6 m/s</span>
+    </div>
+    <div class="p-1.5 bg-slate-950">
+      <canvas id="photo-finish-canvas" width="380" height="176" class="w-full h-auto block rounded-lg"></canvas>
+    </div>
+  </div>
+
   <!-- Photo-Finish Replay Banner -->
-  <div id="replay-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-30 hidden pointer-events-none surface-panel rounded-full px-5 py-2 flex flex-col sm:flex-row items-center gap-2 border-amber-400/60 text-center">
+  <div id="replay-banner" class="fixed top-3 right-3 sm:top-4 sm:right-auto sm:left-1/2 sm:-translate-x-1/2 z-40 hidden surface-panel rounded-full px-4 py-2 flex flex-wrap items-center justify-center gap-2 border-amber-400/60 text-center">
     <div class="flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-      <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Photo Finish Replay (0.13x)</span>
+      <span class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">Slow-Mo Replay</span>
     </div>
     <span id="replay-leader-badge" class="font-mono-num text-[11px] font-bold text-white bg-white/10 px-2.5 py-0.5 rounded-full">
       Finish Line Cam
     </span>
+    <button id="btn-skip-replay" type="button" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer">
+      Skip
+    </button>
   </div>
 
   <!-- In-Game Top Broadcast HUD -->
   <header id="hud-header" class="fixed hud-header-safe z-20 flex flex-wrap items-start justify-between gap-1.5 sm:gap-2 pointer-events-none opacity-0 transition-opacity duration-300 max-w-full">
-    <div class="surface-panel rounded-2xl px-3 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-2.5 pointer-events-auto max-w-full">
+    <div id="hud-left-card" class="surface-panel rounded-2xl px-3 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-2.5 pointer-events-none max-w-full">
       <div id="venue-dot" class="w-2.5 h-2.5 rounded-full bg-[#f05423] shrink-0"></div>
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
@@ -410,7 +484,7 @@
       </div>
     </div>
 
-    <div class="surface-panel rounded-2xl px-3 sm:px-4 py-1.5 flex items-center gap-2.5 sm:gap-4 pointer-events-auto">
+    <div id="hud-center-card" class="surface-panel rounded-2xl px-3 sm:px-4 py-1.5 flex items-center gap-2.5 sm:gap-4 pointer-events-none">
       <div class="text-center">
         <div class="text-[9px] font-mono-num uppercase tracking-wider text-slate-400 font-bold">Time</div>
         <div id="hud-timer" class="font-display italic font-extrabold text-xl sm:text-3xl text-amber-400 leading-none">0.00</div>
@@ -440,15 +514,11 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-end gap-1.5 pointer-events-auto max-w-full">
+    <div id="hud-right-tools" class="flex flex-wrap items-center justify-end gap-1.5 pointer-events-none max-w-full">
       <div class="surface-panel rounded-xl px-2.5 py-2 text-[11px] sm:text-xs font-extrabold text-amber-300 flex items-center gap-1.5" title="Credits">
         <span class="w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center">C</span>
         <span id="hud-credits-val" class="font-mono-num">250</span>
       </div>
-      <button id="btn-weather" type="button" class="tool-btn px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5" title="Change Weather">
-        <svg id="weather-icon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m12.73-12.73-1.41 1.41"/></svg>
-        <span id="weather-label" class="hidden sm:inline">Day</span>
-      </button>
       <button id="btn-camera" type="button" class="tool-btn px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5" title="Switch Camera">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>
         <span id="cam-label" class="hidden sm:inline">Chase</span>
@@ -541,7 +611,7 @@
       Hold Left + Right (or A + D) to get in the blocks
     </div>
 
-    <div id="sprint-controls" class="w-full max-w-[1280px] flex items-center justify-between gap-2.5 sm:gap-3.5 px-2.5 sm:px-6 pointer-events-auto">
+    <div id="sprint-controls" class="w-full max-w-[1280px] flex items-center justify-between gap-2.5 sm:gap-3.5 px-2.5 sm:px-6 pointer-events-none">
       <button id="tap-left" type="button" class="tap-btn w-[29%] sm:w-[24%] max-w-[235px] min-w-[88px] py-3.5 sm:py-5 px-2 text-sm sm:text-xl font-display italic font-black text-white tracking-wider flex flex-col items-center justify-center shrink-0">
         <span>LEFT STEP</span>
         <span class="text-[9px] font-mono-num text-slate-400 font-normal not-italic mt-0.5">A / Left</span>
@@ -559,26 +629,16 @@
     </div>
   </footer>
 
-  <!-- COMPACT, ROUNDED, BALANCED MAIN HOME SCREEN (NO WEATHER, NO DEAD BLANKS) -->
-  <div id="title-overlay" class="fixed inset-0 z-30 home-backdrop-fade flex items-center justify-center sm:justify-start p-4 sm:p-8 lg:p-12 overflow-y-auto transition-opacity duration-300">
-    <div class="surface-panel rounded-3xl w-full max-w-[390px] p-5 sm:p-6 flex flex-col gap-4 border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.55)] my-auto">
-      <!-- Brand Header -->
-      <div class="flex flex-col gap-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/8 border border-white/12 text-[10px] font-bold uppercase tracking-wider text-slate-200">
-            <span class="w-2 h-2 rounded-full bg-[#f05423]"></span>
-            <span id="home-venue-status">Olympic Stadium</span>
-          </div>
-          <span id="home-diff-pill" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-bold uppercase tracking-wider text-amber-300">
-            Legend
-          </span>
-        </div>
-
-        <h1 class="font-display italic font-black text-5xl sm:text-[56px] tracking-tight leading-[0.88] text-white uppercase mt-0.5">
-          APEX TRACK 3D
+  <!-- BORDERLESS FLOATING MAIN HOME SCREEN (No grey panel container, no weather button) -->
+  <div id="title-overlay" class="fixed inset-0 z-30 home-backdrop-fade flex items-center justify-center sm:justify-start p-5 sm:p-10 lg:p-14 overflow-y-auto transition-opacity duration-300">
+    <div class="w-full max-w-[380px] flex flex-col gap-4 my-auto">
+      <!-- Brand Header floating directly over the 3D stadium -->
+      <div class="flex flex-col gap-1.5">
+        <h1 class="home-text-shadow font-display italic font-black text-6xl sm:text-[66px] tracking-tight leading-[0.86] text-white uppercase">
+          APEX<br class="hidden sm:block" /> TRACK 3D
         </h1>
 
-        <p id="home-active-summary" class="text-xs sm:text-[13px] text-slate-300 font-medium leading-snug">
+        <p id="home-active-summary" class="home-text-shadow text-xs sm:text-sm text-slate-100 font-semibold leading-snug mt-0.5">
           100m &bull; Matthew Boling (USA)
         </p>
       </div>
@@ -589,25 +649,25 @@
           <div class="font-display italic font-black text-2xl tracking-wide uppercase leading-none text-white">PLAY RACE</div>
           <div id="home-play-sub" class="text-[11px] font-semibold text-white/90 mt-1">100m &bull; Outdoor 400m</div>
         </div>
-        <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+        <span class="w-10 h-10 rounded-full bg-white/22 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
         </span>
       </button>
 
-      <!-- Spacious Rounded 2x2 Navigation Grid -->
+      <!-- Rounded 2x2 Floating Menu Grid -->
       <div class="grid grid-cols-2 gap-3">
-        <button id="btn-home-events" type="button" class="home-tile-btn hover:border-[#f05423]/70">
-          <span class="w-8 h-8 rounded-xl bg-[#f05423]/20 text-[#ff8259] flex items-center justify-center shrink-0 mt-0.5">
+        <button id="btn-home-events" type="button" class="home-tile-btn hover:border-[#f05423]/80">
+          <span class="w-8 h-8 rounded-xl bg-[#f05423]/25 text-[#ff8963] flex items-center justify-center shrink-0 mt-0.5">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
           </span>
           <div class="min-w-0">
             <div class="font-display italic font-extrabold text-lg uppercase leading-none text-white">Events</div>
-            <div id="home-events-sub" class="text-[11px] text-slate-400 mt-1 leading-tight">16 races &amp; tiers</div>
+            <div id="home-events-sub" class="text-[11px] text-slate-300 mt-1 leading-tight">16 races &amp; tiers</div>
           </div>
         </button>
 
-        <button id="btn-home-online" type="button" class="home-tile-btn hover:border-emerald-400/70">
-          <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+        <button id="btn-home-online" type="button" class="home-tile-btn hover:border-emerald-400/80">
+          <span class="w-8 h-8 rounded-xl bg-emerald-500/25 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </span>
           <div class="min-w-0">
@@ -616,48 +676,50 @@
           </div>
         </button>
 
-        <button id="btn-home-athletes" type="button" class="home-tile-btn hover:border-sky-400/70">
-          <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
+        <button id="btn-home-athletes" type="button" class="home-tile-btn hover:border-sky-400/80">
+          <span class="w-8 h-8 rounded-xl bg-sky-500/25 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
           </span>
           <div class="min-w-0">
             <div class="font-display italic font-extrabold text-lg uppercase leading-none text-white">Athletes</div>
-            <div id="home-athletes-sub" class="text-[11px] text-slate-400 mt-1 leading-tight">4 / 98 unlocked</div>
+            <div id="home-athletes-sub" class="text-[11px] text-slate-300 mt-1 leading-tight">4 / 98 unlocked</div>
           </div>
         </button>
 
-        <button id="btn-home-settings" type="button" class="home-tile-btn hover:border-white/40">
-          <span class="w-8 h-8 rounded-xl bg-slate-500/25 text-slate-200 flex items-center justify-center shrink-0 mt-0.5">
+        <button id="btn-home-settings" type="button" class="home-tile-btn hover:border-white/50">
+          <span class="w-8 h-8 rounded-xl bg-slate-500/30 text-slate-100 flex items-center justify-center shrink-0 mt-0.5">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
           </span>
           <div class="min-w-0">
             <div class="font-display italic font-extrabold text-lg uppercase leading-none text-white">Settings</div>
-            <div class="text-[11px] text-slate-400 mt-1 leading-tight">Weather &amp; track</div>
+            <div class="text-[11px] text-slate-300 mt-1 leading-tight">Weather &amp; track</div>
           </div>
         </button>
       </div>
 
-      <!-- Integrated Compact Career Stats Strip -->
-      <div class="rounded-2xl bg-slate-950/68 border border-white/10 grid grid-cols-3 divide-x divide-white/10 py-2.5 px-1 text-center">
-        <div class="px-1.5">
-          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Best Time</div>
-          <div id="home-best-record" class="font-display italic font-bold text-xl text-amber-300 leading-tight mt-0.5">&mdash;</div>
+      <!-- Borderless Floating Career Stats Row -->
+      <div class="flex items-center gap-5 sm:gap-6 pt-2 border-t border-white/25">
+        <div>
+          <div class="home-text-shadow text-[9px] font-bold uppercase tracking-wider text-slate-200">Best Time</div>
+          <div id="home-best-record" class="home-text-shadow font-display italic font-extrabold text-2xl text-amber-300 leading-tight mt-0.5">&mdash;</div>
         </div>
-        <div class="px-1.5">
-          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Top Speed</div>
-          <div id="home-best-speed" class="font-display italic font-bold text-xl text-white leading-tight mt-0.5">0.0 m/s</div>
+        <div class="w-px h-7 bg-white/25"></div>
+        <div>
+          <div class="home-text-shadow text-[9px] font-bold uppercase tracking-wider text-slate-200">Top Speed</div>
+          <div id="home-best-speed" class="home-text-shadow font-display italic font-extrabold text-2xl text-white leading-tight mt-0.5">0.0 m/s</div>
         </div>
-        <div class="px-1.5">
-          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Credits</div>
-          <div id="home-credits-val" class="font-display italic font-bold text-xl text-[#ff7b52] leading-tight mt-0.5">250</div>
+        <div class="w-px h-7 bg-white/25"></div>
+        <div>
+          <div class="home-text-shadow text-[9px] font-bold uppercase tracking-wider text-slate-200">Credits</div>
+          <div id="home-credits-val" class="home-text-shadow font-display italic font-extrabold text-2xl text-[#ff8963] leading-tight mt-0.5">250</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- DEDICATED SUBMENU MODAL (Compact Fit — No Excessive Blank Areas) -->
-  <div id="setup-modal" class="fixed inset-0 z-40 hidden bg-[#0a0e14]/84 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5">
-    <div id="setup-dialog" class="surface-panel rounded-3xl w-full max-w-[1000px] max-h-[90dvh] flex flex-col overflow-hidden border border-white/15">
+  <!-- DEDICATED SUBMENU MODAL (Closed by tapping the blurred outer margins or pressing Esc) -->
+  <div id="setup-modal" class="fixed inset-0 z-40 hidden bg-[#0a0e14]/82 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8 cursor-pointer">
+    <div id="setup-dialog" class="surface-panel rounded-3xl w-full max-w-[980px] max-h-[84dvh] flex flex-col overflow-hidden border border-white/15 cursor-default">
       <div class="px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between gap-2 bg-slate-900/85 shrink-0">
         <div>
           <div id="setup-modal-kicker" class="text-[10px] font-bold uppercase tracking-wider text-[#ff7b52]">Track Events</div>
@@ -669,9 +731,6 @@
             <span class="w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center">C</span>
             <span id="modal-credits-val" class="font-mono-num text-xs font-extrabold text-amber-300">250</span>
           </div>
-          <button id="close-setup" type="button" class="tool-btn rounded-xl px-3.5 py-1.5 text-xs font-bold text-white flex items-center gap-1">
-            <span>&larr; Back</span>
-          </button>
         </div>
       </div>
 
@@ -690,30 +749,25 @@
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Difficulty</h3>
             <span id="comp-level-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
-              Legend &bull; Olympics
+              Olympic Final
             </span>
           </div>
-          <div id="comp-seg-strip" role="radiogroup" aria-label="Difficulty"
-               class="grid grid-cols-5 gap-1 p-1 rounded-xl border border-white/15 bg-slate-950 select-none">
-            <button type="button" data-lvl="1" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
-              <span class="text-[9px] font-mono-num opacity-80">EASY</span>
-              <span class="text-[11px] font-bold leading-tight">Local</span>
+          <div id="comp-seg-strip" role="radiogroup" aria-label="Difficulty">
+            <div id="comp-seg-thumb" aria-hidden="true"></div>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-lvl="1" class="comp-seg-btn text-center flex items-center justify-center text-[10px] sm:text-xs font-semibold text-slate-300 hover:text-white">
+              Local
             </button>
-            <button type="button" data-lvl="2" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
-              <span class="text-[9px] font-mono-num opacity-80">MEDIUM</span>
-              <span class="text-[11px] font-bold leading-tight">Trials</span>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-lvl="2" class="comp-seg-btn text-center flex items-center justify-center text-[10px] sm:text-xs font-semibold text-slate-300 hover:text-white">
+              Trials
             </button>
-            <button type="button" data-lvl="3" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
-              <span class="text-[9px] font-mono-num opacity-80">HARD</span>
-              <span class="text-[11px] font-bold leading-tight">Diamond</span>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-lvl="3" class="comp-seg-btn text-center flex items-center justify-center text-[10px] sm:text-xs font-semibold text-slate-300 hover:text-white">
+              Diamond
             </button>
-            <button type="button" data-lvl="4" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
-              <span class="text-[9px] font-mono-num opacity-80">PRO</span>
-              <span class="text-[11px] font-bold leading-tight">Worlds</span>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-lvl="4" class="comp-seg-btn text-center flex items-center justify-center text-[10px] sm:text-xs font-semibold text-slate-300 hover:text-white">
+              Worlds
             </button>
-            <button type="button" data-lvl="5" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
-              <span class="text-[9px] font-mono-num opacity-80">LEGEND</span>
-              <span class="text-[11px] font-bold leading-tight">Olympics</span>
+            <button type="button" role="radio" aria-checked="true" tabindex="0" data-lvl="5" class="comp-seg-btn text-center flex items-center justify-center text-[10px] sm:text-xs font-extrabold text-white">
+              Olympics
             </button>
           </div>
           <div id="comp-level-desc" class="text-xs text-slate-400">
@@ -803,7 +857,7 @@
         </div>
       </div>
 
-      <!-- PANEL C: ATHLETES & SCOUTING (Balanced Side-by-Side) -->
+      <!-- PANEL C: ATHLETES & SCOUTING -->
       <div id="panel-athletes" class="hidden overflow-y-auto p-4 sm:p-5">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:items-stretch">
           <div class="lg:col-span-7 flex flex-col gap-3 min-w-0">
@@ -945,11 +999,14 @@
         </button>
       </div>
     </div>
+    <div class="mt-2.5 text-[11px] font-semibold tracking-wide text-slate-400 pointer-events-none select-none">
+      Tap outside window to return
+    </div>
   </div>
 
-  <!-- RESULTS MODAL -->
-  <div id="results-modal" class="fixed inset-0 z-40 hidden bg-slate-950/78 backdrop-blur-md flex items-center justify-center p-3">
-    <div class="surface-panel rounded-3xl w-full max-w-2xl overflow-hidden border border-white/15">
+  <!-- RESULTS MODAL (Tap outer margins to close to Home) -->
+  <div id="results-modal" class="fixed inset-0 z-40 hidden bg-slate-950/78 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8 cursor-pointer">
+    <div id="results-dialog" class="surface-panel rounded-3xl w-full max-w-2xl overflow-hidden border border-white/15 cursor-default">
       <div class="px-5 py-4 border-b border-white/10 bg-slate-900/85 flex items-center justify-between gap-2">
         <div>
           <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Race Results</div>
@@ -999,13 +1056,13 @@
         <button id="btn-res-replay" type="button" class="tool-btn rounded-xl px-3.5 py-2 text-xs font-bold border-sky-400/50 text-sky-200">
           Photo Finish Replay
         </button>
-        <button id="btn-res-home" type="button" class="tool-btn rounded-xl px-4 py-2 text-xs font-bold text-slate-200 hover:text-white">
-          Home
-        </button>
         <button id="btn-res-rematch" type="button" class="primary-btn rounded-xl px-5 py-2 text-xs font-extrabold text-white uppercase" style="min-height: 38px;">
           Run Again
         </button>
       </div>
+    </div>
+    <div class="mt-2.5 text-[11px] font-semibold tracking-wide text-slate-400 pointer-events-none select-none">
+      Tap outside window for Home
     </div>
   </div>
 
@@ -1036,11 +1093,11 @@
   ];
 
   const COMPETITION_LEVELS = [
-    { level: 1, diff: 'Easy',   short: 'Local',    name: 'Local Meet',          poolStartPct: 0.55, poolEndPct: 1.00, minMult: 1.016, maxMult: 1.030, rewardMult: 1.00, desc: 'Club and local runners. Rewards 1.0x credits.' },
-    { level: 2, diff: 'Medium', short: 'Trials',   name: 'National Trials',     poolStartPct: 0.35, poolEndPct: 0.80, minMult: 1.009, maxMult: 1.020, rewardMult: 1.25, desc: 'National qualifiers. Rewards 1.25x credits.' },
-    { level: 3, diff: 'Hard',   short: 'Diamond',  name: 'Diamond League',      poolStartPct: 0.16, poolEndPct: 0.58, minMult: 1.003, maxMult: 1.012, rewardMult: 1.50, desc: 'Pro circuit field. Rewards 1.5x credits.' },
-    { level: 4, diff: 'Pro',    short: 'Worlds',   name: 'World Championships', poolStartPct: 0.05, poolEndPct: 0.32, minMult: 0.999, maxMult: 1.007, rewardMult: 1.80, desc: 'Top 22 finalists. Rewards 1.8x credits.' },
-    { level: 5, diff: 'Legend', short: 'Olympics', name: 'Olympic Final',       poolStartPct: 0.00, poolEndPct: 0.16, minMult: 0.996, maxMult: 1.004, rewardMult: 2.20, desc: 'Top 12 all-time sprinters. Rewards 2.2x credits.' }
+    { level: 1, short: 'Local',    name: 'Local Meet',          poolStartPct: 0.55, poolEndPct: 1.00, minMult: 1.016, maxMult: 1.030, rewardMult: 1.00, desc: 'Club and local runners. Rewards 1.0x credits.' },
+    { level: 2, short: 'Trials',   name: 'National Trials',     poolStartPct: 0.35, poolEndPct: 0.80, minMult: 1.009, maxMult: 1.020, rewardMult: 1.25, desc: 'National qualifiers. Rewards 1.25x credits.' },
+    { level: 3, short: 'Diamond',  name: 'Diamond League',      poolStartPct: 0.16, poolEndPct: 0.58, minMult: 1.003, maxMult: 1.012, rewardMult: 1.50, desc: 'Pro circuit field. Rewards 1.5x credits.' },
+    { level: 4, short: 'Worlds',   name: 'World Championships', poolStartPct: 0.05, poolEndPct: 0.32, minMult: 0.999, maxMult: 1.007, rewardMult: 1.80, desc: 'Top 22 finalists. Rewards 1.8x credits.' },
+    { level: 5, short: 'Olympics', name: 'Olympic Final',       poolStartPct: 0.00, poolEndPct: 0.16, minMult: 0.996, maxMult: 1.004, rewardMult: 2.20, desc: 'Top 12 all-time sprinters. Rewards 2.2x credits.' }
   ];
   let activeCompLevel = 5;
 
@@ -1372,7 +1429,7 @@
   };
 
   // ============================================================================
-  // 5. TRACK GEOMETRY, TEXTURES, 3D STADIUMS, OCCLUSION & HUMAN SPECTATORS
+  // 5. TRACK GEOMETRY, TEXTURES, FINISH COMPLEX, LIVE BOARDS & OCCLUSION
   // ============================================================================
   const OUTDOOR_TRACK = { centerX: 0, centerZ: 0, straight: 84.39, innerR: 36.50, lanes: 8, laneWidth: 1.22, chuteExtra: 28.0 };
   const INDOOR_TRACK  = { centerX: 205, centerZ: 0, straight: 45.34, innerR: 17.20, lanes: 6, laneWidth: 1.00, maxBankDeg: 11.5, maxBankRad: (11.5 * Math.PI) / 180 };
@@ -1392,11 +1449,17 @@
   const floodlightBeams = [];
   const stadiumFlags = [];
 
-  // Camera occlusion registry (temporarily hides blocking posts, columns, walls, roofs & trees)
+  // Finish-line complexes (snapping tape, spinning anemometer wind meter, digital wind board & instant leaderboard screen)
+  const finishComplexes = { outdoor: null, indoor60: null, indoorOval: null };
+  let activeFinishComplex = null;
+  let finishTapeBroken = false;
+  let finishTapeAnim = 0;
+  let lastLeaderboardUpdateMs = 0;
+
+  // Camera occlusion registry (temporarily hides blocking posts, columns, walls, roofs, tiers & trees)
   const occludableMeshes = [];
   let occlGhostMat = null;
   let occlRaycaster = null;
-  const _occlDir = () => new THREE.Vector3();
   let _rOrigin = null;
   let _rTarget = null;
   let _rVec = null;
@@ -1429,9 +1492,9 @@
   function updateCameraOcclusion(dt) {
     if (!camera || !occlRaycaster || !occlGhostMat || !occludableMeshes.length) return;
     if (!_rOrigin) {
-      _rOrigin = _occlDir();
-      _rTarget = _occlDir();
-      _rVec = _occlDir();
+      _rOrigin = new THREE.Vector3();
+      _rTarget = new THREE.Vector3();
+      _rVec = new THREE.Vector3();
     }
 
     const hitSet = new Set();
@@ -1440,15 +1503,13 @@
     if (gameMode === 'HOME') {
       if (cameraSmoothLook) targetPoints.push(cameraSmoothLook.clone());
     } else if (raceState === 'REPLAY') {
+      for (let i = 0; i < runners.length; i++) {
+        const p = runners[i].mesh.position;
+        targetPoints.push(new THREE.Vector3(p.x, p.y + 1.05, p.z));
+      }
       const midLane = (activeEvent.lanes - 1) * 0.5;
       const finMid = getTrackTransform(activeEvent, midLane, activeEvent.distance);
-      const fin0 = getTrackTransform(activeEvent, 0, activeEvent.distance);
-      const finN = getTrackTransform(activeEvent, activeEvent.lanes - 1, activeEvent.distance);
-      targetPoints.push(
-        new THREE.Vector3(finMid.x, finMid.y + 1.1, finMid.z),
-        new THREE.Vector3(fin0.x, fin0.y + 1.0, fin0.z),
-        new THREE.Vector3(finN.x, finN.y + 1.0, finN.z)
-      );
+      targetPoints.push(new THREE.Vector3(finMid.x, finMid.y + 1.1, finMid.z));
     } else if (raceState === 'FALSE_START' && falseStartCutscene) {
       const p = falseStartCutscene.offender.mesh.position;
       targetPoints.push(new THREE.Vector3(p.x, p.y + 1.1, p.z));
@@ -1459,6 +1520,7 @@
         new THREE.Vector3(p.x, p.y + 1.72, p.z),
         new THREE.Vector3(p.x, p.y + 0.45, p.z)
       );
+      if (cameraSmoothLook) targetPoints.push(cameraSmoothLook.clone());
     }
 
     _rOrigin.copy(camera.position);
@@ -1467,10 +1529,10 @@
       _rTarget.copy(targetPoints[t]);
       _rVec.subVectors(_rTarget, _rOrigin);
       const dist = _rVec.length();
-      if (dist < 0.8) continue;
+      if (dist < 0.7) continue;
       _rVec.normalize();
 
-      // Forward ray: camera -> target (catches outer faces & solid posts/columns)
+      // Forward ray: camera -> target (catches outer faces & solid columns/posts/signs)
       occlRaycaster.set(_rOrigin, _rVec);
       occlRaycaster.near = 0.05;
       occlRaycaster.far = Math.max(0.1, dist - 0.45);
@@ -1486,11 +1548,10 @@
       for (let h = 0; h < hitsRev.length; h++) hitSet.add(hitsRev[h].object);
     }
 
-    // Apply with smooth hysteresis so edges never flicker
     for (let i = 0; i < occludableMeshes.length; i++) {
       const m = occludableMeshes[i];
       if (hitSet.has(m)) {
-        m.userData.occlHold = 0.26;
+        m.userData.occlHold = 0.28;
         if (!m.userData.occlHidden) {
           m.material = occlGhostMat;
           m.userData.occlHidden = true;
@@ -1656,10 +1717,15 @@
     if (!sys || !_crowdRootObj) return;
     const { meshes, actors } = sys;
     const waveAngle = (timeSec * 1.15) % (Math.PI * 2) - Math.PI;
+    const camX = camera ? camera.position.x : 9999;
+    const camY = camera ? camera.position.y : 9999;
+    const camZ = camera ? camera.position.z : 9999;
 
     for (let i = 0; i < actors.length; i++) {
       const a = actors[i];
-      const sc = a.scale;
+      const dCam = Math.hypot(a.x - camX, a.y + 0.6 - camY, a.z - camZ);
+      // Temporarily scale down any spectator directly intersecting the camera lens
+      const sc = dCam < 3.6 ? 0.0001 : a.scale;
       const t = timeSec * a.speed + a.phase;
 
       let angDiff = Math.abs(a.azimuth - waveAngle);
@@ -1960,6 +2026,22 @@
     return tex;
   }
 
+  function createCheckeredTexture(cols = 2, rows = 28) {
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 512;
+    const ctx = c.getContext('2d');
+    const cw = c.width / cols, ch = c.height / rows;
+    for (let r = 0; r < rows; r++) {
+      for (let col = 0; col < cols; col++) {
+        ctx.fillStyle = (r + col) % 2 === 0 ? '#ffffff' : '#0f172a';
+        ctx.fillRect(col * cw, r * ch, cw, ch);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
   function drawLedRibbonCanvas(c) {
     const W = c.width, H = c.height;
     const ctx = c.getContext('2d');
@@ -2064,6 +2146,346 @@
       drawJumbotronCanvas(jumboCanvas);
       jumboTex.needsUpdate = true;
     }
+  }
+
+  // ============================================================================
+  // 5B. CHAMPIONSHIP FINISH-LINE COMPLEX: CHECKERS, TAPE, WIND METER & LIVE 3D RANKING BOARD
+  // ============================================================================
+  function buildFinishComplex(parent, finishX, zStart, zEnd, boardPos, boardRotY, windPos, windRotY, isIndoorVenue) {
+    const group = new THREE.Group();
+    const spanW = Math.abs(zEnd - zStart);
+    const zMid = (zStart + zEnd) * 0.5;
+    const postMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.72, roughness: 0.25 });
+    const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.55, roughness: 0.40 });
+    const orangeMat = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.35, metalness: 0.2 });
+
+    // 1. High-contrast painted championship finish line + black outer border + subtle checkered strip
+    const backStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.54, spanW), new THREE.MeshBasicMaterial({ color: 0x0b111c }));
+    backStrip.rotation.x = -Math.PI / 2;
+    backStrip.position.set(finishX, 0.049, zMid);
+
+    const whiteStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.24, spanW), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    whiteStrip.rotation.x = -Math.PI / 2;
+    whiteStrip.position.set(finishX, 0.055, zMid);
+
+    const checkTex = createCheckeredTexture(2, 24);
+    const checkStrip = new THREE.Mesh(new THREE.PlaneGeometry(0.42, spanW), new THREE.MeshBasicMaterial({ map: checkTex }));
+    checkStrip.rotation.x = -Math.PI / 2;
+    checkStrip.position.set(finishX + 0.48, 0.052, zMid);
+    group.add(backStrip, whiteStrip, checkStrip);
+
+    // 2. Red-and-White Physical Finish Tape Ribbon (splits dynamically when the leader breaks it!)
+    const tapeMat = new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0x7f1d1d, emissiveIntensity: 0.3, roughness: 0.5, side: THREE.DoubleSide });
+    const tapeLeftPivot = new THREE.Group();
+    tapeLeftPivot.position.set(finishX, 1.12, zStart + 0.05);
+    const tapeLeftMesh = new THREE.Mesh(new THREE.PlaneGeometry(spanW * 0.50, 0.095), tapeMat);
+    tapeLeftMesh.rotation.y = Math.PI / 2;
+    tapeLeftMesh.position.z = spanW * 0.25;
+    tapeLeftPivot.add(tapeLeftMesh);
+
+    const tapeRightPivot = new THREE.Group();
+    tapeRightPivot.position.set(finishX, 1.12, zEnd - 0.05);
+    const tapeRightMesh = new THREE.Mesh(new THREE.PlaneGeometry(spanW * 0.50, 0.095), tapeMat);
+    tapeRightMesh.rotation.y = -Math.PI / 2;
+    tapeRightMesh.position.z = -spanW * 0.25;
+    tapeRightPivot.add(tapeRightMesh);
+    group.add(tapeLeftPivot, tapeRightPivot);
+
+    // 3. Low-profile Infield Laser Sensor Box (0.58m tall — well beneath the Photo-Finish Replay camera!)
+    const laserBox = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.58, 0.36), darkMetalMat);
+    laserBox.position.set(finishX, 0.29, zStart - 0.55);
+    laserBox.castShadow = true;
+    const laserLens = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ color: 0xef4444 }));
+    laserLens.position.set(0, 0.14, 0.19);
+    laserBox.add(laserLens);
+    group.add(laserBox);
+
+    // Subtle pulsing crimson timing laser beam across finish line
+    const laserBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.01, 0.01, spanW + 0.8, 6),
+      new THREE.MeshBasicMaterial({ color: 0xef4444, transparent: true, opacity: 0.45 })
+    );
+    laserBeam.rotation.x = Math.PI / 2;
+    laserBeam.position.set(finishX, 0.43, zMid);
+    group.add(laserBeam);
+
+    // 4. Cantilevered Overhead Finish Truss Gantry (supported purely from the OUTER side so infield replay lens is 100% clear!)
+    const gantryTower = new THREE.Mesh(new THREE.BoxGeometry(0.55, 6.2, 0.55), darkMetalMat);
+    gantryTower.position.set(finishX, 3.1, zEnd + 1.05);
+    gantryTower.castShadow = true;
+    const gantryArm = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.46, spanW + 2.4), darkMetalMat);
+    gantryArm.position.set(finishX, 5.95, zMid + 0.2);
+    gantryArm.castShadow = true;
+    const gantryStripe = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.14, spanW + 2.4), orangeMat);
+    gantryStripe.position.set(finishX, 6.22, zMid + 0.2);
+    const finishSignCheck = new THREE.Mesh(
+      new THREE.PlaneGeometry(spanW + 1.6, 0.68),
+      new THREE.MeshBasicMaterial({ map: createCheckeredTexture(28, 2), side: THREE.DoubleSide })
+    );
+    finishSignCheck.rotation.y = Math.PI / 2;
+    finishSignCheck.position.set(finishX - 0.30, 5.65, zMid + 0.15);
+
+    const outerCamPod = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.45, 0.48), postMat);
+    outerCamPod.position.set(finishX, 2.25, zEnd + 0.82);
+    const outerLens = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 0.18, 12), darkMetalMat);
+    outerLens.rotation.x = Math.PI / 2;
+    outerLens.position.set(0, 0, -0.26);
+    outerCamPod.add(outerLens);
+
+    registerOccluder(gantryTower);
+    registerOccluder(gantryArm);
+    registerOccluder(gantryStripe);
+    registerOccluder(finishSignCheck);
+    registerOccluder(outerCamPod);
+    group.add(gantryTower, gantryArm, gantryStripe, finishSignCheck, outerCamPod);
+
+    // 5. Trackside Ultrasonic Wind Reading Meter + Spinning Anemometer Cups
+    const windGroup = new THREE.Group();
+    windGroup.position.set(windPos.x, 0, windPos.z);
+    windGroup.rotation.y = windRotY;
+
+    const windPole = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.08, 2.45, 10), postMat);
+    windPole.position.y = 1.225;
+    windPole.castShadow = true;
+    const windBase = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.42, 0.16, 12), darkMetalMat);
+    windBase.position.y = 0.08;
+
+    const windRotor = new THREE.Group();
+    windRotor.position.set(0, 2.52, 0);
+    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.10, 8), orangeMat);
+    windRotor.add(hub);
+    for (let ci = 0; ci < 3; ci++) {
+      const ang = (ci / 3) * Math.PI * 2;
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.02, 0.02), postMat);
+      spoke.position.set(Math.cos(ang) * 0.17, 0, Math.sin(ang) * 0.17);
+      spoke.rotation.y = -ang;
+      const cup = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), orangeMat);
+      cup.position.set(Math.cos(ang) * 0.34, 0, Math.sin(ang) * 0.34);
+      windRotor.add(spoke, cup);
+    }
+
+    const windCanvas = document.createElement('canvas');
+    windCanvas.width = 256; windCanvas.height = 128;
+    const windTex = new THREE.CanvasTexture(windCanvas);
+    windTex.encoding = THREE.sRGBEncoding;
+
+    const windBoardFrame = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.88, 0.18), darkMetalMat);
+    windBoardFrame.position.set(0, 1.56, 0);
+    windBoardFrame.castShadow = true;
+    const windFaceFront = new THREE.Mesh(new THREE.PlaneGeometry(1.52, 0.74), new THREE.MeshBasicMaterial({ map: windTex }));
+    windFaceFront.position.set(0, 1.56, 0.095);
+    const windFaceBack = windFaceFront.clone();
+    windFaceBack.rotation.y = Math.PI;
+    windFaceBack.position.z = -0.095;
+
+    windGroup.add(windPole, windBase, windRotor, windBoardFrame, windFaceFront, windFaceBack);
+    registerOccluder(windGroup);
+    group.add(windGroup);
+
+    // 6. Trackside Instant-Update 3D Ranking Screen (Live Leaderboard & Official Time)
+    const boardGroup = new THREE.Group();
+    boardGroup.position.set(boardPos.x, 0, boardPos.z);
+    boardGroup.rotation.y = boardRotY;
+
+    const bWidth = isIndoorVenue ? 4.9 : 5.8;
+    const bHeight = isIndoorVenue ? 3.2 : 3.8;
+    const bCenterY = isIndoorVenue ? 2.65 : 3.05;
+
+    for (const sx of [-bWidth * 0.34, bWidth * 0.34]) {
+      const leg = new THREE.Mesh(new THREE.BoxGeometry(0.28, bCenterY - bHeight * 0.5 + 0.2, 0.28), darkMetalMat);
+      leg.position.set(sx, (bCenterY - bHeight * 0.5) * 0.5, 0);
+      leg.castShadow = true;
+      boardGroup.add(leg);
+    }
+
+    const boardFrame = new THREE.Mesh(new THREE.BoxGeometry(bWidth + 0.34, bHeight + 0.34, 0.32), darkMetalMat);
+    boardFrame.position.set(0, bCenterY, 0);
+    boardFrame.castShadow = true;
+    const boardTrim = new THREE.Mesh(new THREE.BoxGeometry(bWidth + 0.36, 0.14, 0.34), orangeMat);
+    boardTrim.position.set(0, bCenterY + bHeight * 0.5 + 0.16, 0);
+
+    const boardCanvas = document.createElement('canvas');
+    boardCanvas.width = 512; boardCanvas.height = 352;
+    const boardTex = new THREE.CanvasTexture(boardCanvas);
+    boardTex.encoding = THREE.sRGBEncoding;
+    if (renderer && renderer.capabilities) boardTex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+
+    const boardScreen = new THREE.Mesh(new THREE.PlaneGeometry(bWidth, bHeight), new THREE.MeshBasicMaterial({ map: boardTex }));
+    boardScreen.position.set(0, bCenterY, 0.17);
+    const boardScreenBack = boardScreen.clone();
+    boardScreenBack.rotation.y = Math.PI;
+    boardScreenBack.position.z = -0.17;
+
+    boardGroup.add(boardFrame, boardTrim, boardScreen, boardScreenBack);
+    registerOccluder(boardGroup);
+    group.add(boardGroup);
+
+    parent.add(group);
+    return {
+      group,
+      tapeLeftPivot,
+      tapeRightPivot,
+      windRotor,
+      windCanvas,
+      windTex,
+      boardCanvas,
+      boardTex,
+      isIndoorVenue
+    };
+  }
+
+  function redrawWindBoard(complex, windVal, isIndoor) {
+    if (!complex) return;
+    const c = complex.windCanvas;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#090f1d';
+    ctx.fillRect(0, 0, 256, 128);
+    ctx.strokeStyle = '#f05423';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, 250, 122);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '800 22px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('WIND METER', 128, 32);
+
+    const legal = isIndoor || windVal <= 2.0;
+    ctx.fillStyle = isIndoor ? '#38bdf8' : legal ? '#34d399' : '#fbbf24';
+    ctx.font = '900 48px "JetBrains Mono", monospace';
+    const label = isIndoor ? 'INDOOR' : `${windVal >= 0 ? '+' : ''}${windVal.toFixed(1)}`;
+    ctx.fillText(label, 128, 84);
+
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '700 18px "JetBrains Mono", monospace';
+    ctx.fillText(isIndoor ? '0.0 m/s' : (legal ? 'm/s • LEGAL' : 'm/s • TAILWIND'), 128, 112);
+
+    complex.windTex.needsUpdate = true;
+  }
+
+  function redrawLiveLeaderboard(complex) {
+    if (!complex) return;
+    const c = complex.boardCanvas;
+    const ctx = c.getContext('2d');
+    const W = c.width, H = c.height;
+
+    ctx.fillStyle = '#080e1a';
+    ctx.fillRect(0, 0, W, H);
+
+    // Top orange championship accent bar
+    ctx.fillStyle = '#f05423';
+    ctx.fillRect(0, 0, W, 10);
+
+    // Header bar
+    ctx.fillStyle = '#111b2f';
+    ctx.fillRect(0, 10, W, 56);
+    ctx.textBaseline = 'middle';
+
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'italic 900 32px "Barlow Condensed", Impact, sans-serif';
+    ctx.fillText(activeEvent ? activeEvent.name.toUpperCase() : '100M', 18, 39, 210);
+
+    const windTxt = activeEvent.isIndoor ? 'INDOOR 0.0' : `WIND ${currentWind >= 0 ? '+' : ''}${currentWind.toFixed(1)}`;
+    ctx.fillStyle = '#38bdf8';
+    ctx.font = '700 15px "JetBrains Mono", monospace';
+    ctx.fillText(windTxt, 215, 39, 130);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '900 30px "JetBrains Mono", monospace';
+    const clkTxt = raceState === 'IDLE' || gameMode === 'HOME' ? 'READY' : raceTime.toFixed(2);
+    ctx.fillText(clkTxt, W - 18, 39);
+
+    // Column Header
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '700 13px "JetBrains Mono", monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('POS', 14, 80);
+    ctx.fillText('LN', 56, 80);
+    ctx.fillText('RUNNER', 96, 80);
+    ctx.textAlign = 'right';
+    ctx.fillText(raceState === 'FINISHED' ? 'TIME' : 'DIST / TIME', W - 14, 80);
+    ctx.fillStyle = 'rgba(255,255,255,0.14)';
+    ctx.fillRect(10, 92, W - 20, 2);
+
+    const rows = runners.length ? [...runners] : ATHLETES.slice(0, 8).map((a, i) => ({
+      athlete: a, lane: i, dist: 0, finishTime: null, isPlayer: false, isOnlineRemote: false, customName: ''
+    }));
+
+    rows.sort((a, b) => {
+      if (a.finishTime !== null && b.finishTime !== null) return a.finishTime - b.finishTime;
+      if (a.finishTime !== null) return -1;
+      if (b.finishTime !== null) return 1;
+      return b.dist - a.dist;
+    });
+
+    const maxRows = Math.min(8, rows.length);
+    const rowH = 30.5;
+    for (let i = 0; i < maxRows; i++) {
+      const r = rows[i];
+      const ry = 100 + i * rowH;
+
+      if (r.isPlayer) {
+        ctx.fillStyle = 'rgba(240, 84, 35, 0.34)';
+        ctx.fillRect(10, ry, W - 20, rowH - 3);
+      } else if (r.isOnlineRemote) {
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.25)';
+        ctx.fillRect(10, ry, W - 20, rowH - 3);
+      } else if (i % 2 === 0) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
+        ctx.fillRect(10, ry, W - 20, rowH - 3);
+      }
+
+      const midY = ry + (rowH - 3) * 0.5;
+      ctx.textAlign = 'left';
+      ctx.fillStyle = i === 0 ? '#fbbf24' : '#e2e8f0';
+      ctx.font = '800 17px "JetBrains Mono", monospace';
+      ctx.fillText(String(i + 1), 18, midY);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 15px "JetBrains Mono", monospace';
+      ctx.fillText(`L${r.lane + 1}`, 54, midY);
+
+      const label = r.customName ? `${r.customName} (${r.athlete.country})` : `${r.athlete.name} (${r.athlete.country})`;
+      ctx.fillStyle = r.isPlayer ? '#ffffff' : r.isOnlineRemote ? '#bae6fd' : '#e2e8f0';
+      ctx.font = '700 16px Inter, sans-serif';
+      ctx.fillText(label, 96, midY, 275);
+
+      ctx.textAlign = 'right';
+      let rightVal = '—';
+      if (r.finishTime !== null) {
+        rightVal = `${r.finishTime.toFixed(2)}s`;
+        ctx.fillStyle = i === 0 ? '#34d399' : '#fbbf24';
+      } else if (raceState === 'RUNNING' || raceState === 'REPLAY') {
+        rightVal = `${Math.min(activeEvent.distance, r.dist).toFixed(1)}m`;
+        ctx.fillStyle = '#cbd5e1';
+      } else if (gameMode === 'HOME' || raceState === 'IDLE') {
+        rightVal = 'READY';
+        ctx.fillStyle = '#94a3b8';
+      }
+      ctx.font = '800 16px "JetBrains Mono", monospace';
+      ctx.fillText(rightVal, W - 18, midY);
+    }
+
+    complex.boardTex.needsUpdate = true;
+  }
+
+  function pickActiveFinishComplex() {
+    if (activeEvent.venue === 'indoor_60') return finishComplexes.indoor60;
+    if (activeEvent.isIndoor) return finishComplexes.indoorOval;
+    return finishComplexes.outdoor;
+  }
+
+  function resetFinishTape() {
+    finishTapeBroken = false;
+    finishTapeAnim = 0;
+    Object.values(finishComplexes).forEach(fc => {
+      if (!fc) return;
+      fc.tapeLeftPivot.rotation.set(0, 0, 0);
+      fc.tapeRightPivot.rotation.set(0, 0, 0);
+      fc.tapeLeftPivot.visible = true;
+      fc.tapeRightPivot.visible = true;
+    });
   }
 
   function createLaneNumberDecal(laneNumber) {
@@ -2191,7 +2613,6 @@
     return pts;
   }
 
-  // Supports radial sector slicing with seamless precomputed normals so only the blocking sector hides behind the camera
   function buildContinuousRingBand(halfStraight, rInner, rOuter, yBottom, yTop, mat, segCurve = 56, addUnderside = false, sectors = 1, registerOccl = false) {
     const innerPts = createStadiumRingPoints(halfStraight, rInner, 20, segCurve);
     const outerPts = createStadiumRingPoints(halfStraight, rOuter, 20, segCurve);
@@ -2214,9 +2635,7 @@
       indices.push(b + 0, b + 1, n + 0, b + 1, n + 1, n + 0);
       indices.push(b + 1, b + 2, n + 1, b + 2, n + 2, n + 1);
       indices.push(b + 2, b + 3, n + 2, b + 3, n + 3, n + 2);
-      if (addUnderside) {
-        indices.push(b + 3, b + 0, n + 3, b + 0, n + 0, n + 3);
-      }
+      if (addUnderside) indices.push(b + 3, b + 0, n + 3, b + 0, n + 0, n + 3);
     }
 
     const fullGeo = new THREE.BufferGeometry();
@@ -2226,8 +2645,7 @@
 
     if (sectors <= 1) {
       const mesh = new THREE.Mesh(fullGeo, mat);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
+      mesh.castShadow = true; mesh.receiveShadow = true;
       if (registerOccl) registerOccluder(mesh);
       return mesh;
     }
@@ -2242,9 +2660,7 @@
       if (iStart >= N) break;
       const iEnd = Math.min(N, (s + 1) * segsPerSector);
       const count = iEnd - iStart;
-      const sPos = [];
-      const sNorm = [];
-      const sIdx = [];
+      const sPos = [], sNorm = [], sIdx = [];
 
       for (let i = iStart; i <= iEnd; i++) {
         for (let v = 0; v < 4; v++) {
@@ -2254,8 +2670,7 @@
         }
       }
       for (let i = 0; i < count; i++) {
-        const b = i * 4;
-        const n = (i + 1) * 4;
+        const b = i * 4, n = (i + 1) * 4;
         sIdx.push(b + 0, b + 1, n + 0, b + 1, n + 1, n + 0);
         sIdx.push(b + 1, b + 2, n + 1, b + 2, n + 2, n + 1);
         sIdx.push(b + 2, b + 3, n + 2, b + 3, n + 3, n + 2);
@@ -2267,8 +2682,7 @@
       sg.setAttribute('normal', new THREE.Float32BufferAttribute(sNorm, 3));
       sg.setIndex(sIdx);
       const m = new THREE.Mesh(sg, mat);
-      m.castShadow = true;
-      m.receiveShadow = true;
+      m.castShadow = true; m.receiveShadow = true;
       if (registerOccl) registerOccluder(m);
       grp.add(m);
     }
@@ -2286,9 +2700,7 @@
       totalArc += Math.hypot(p.x - prev.x, p.z - prev.z);
       arcAt.push(totalArc);
     }
-
-    const tileWidthMeters = height * 16;
-    const repeatCount = Math.max(1, Math.round(totalArc / tileWidthMeters));
+    const repeatCount = Math.max(1, Math.round(totalArc / (height * 16)));
     const grp = new THREE.Group();
     const segsPerSector = Math.ceil(N / sectors);
 
@@ -2358,28 +2770,20 @@
       group.add(numFinish);
     }
 
-    const finishLine = new THREE.Mesh(new THREE.PlaneGeometry(0.28, chuteW), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    finishLine.rotation.x = -Math.PI / 2;
-    finishLine.position.set(finishX, 0.052, cfg.centerZ + cfg.innerR + chuteW / 2);
-    group.add(finishLine);
+    // Championship Finish-Line Complex (checkered line, snapping tape, wind meter, cantilevered gantry & instant 3D ranking board)
+    finishComplexes.outdoor = buildFinishComplex(
+      group,
+      finishX,
+      cfg.centerZ + cfg.innerR,
+      cfg.centerZ + cfg.innerR + chuteW,
+      { x: finishX + 6.4, z: cfg.centerZ + cfg.innerR - 3.6 },
+      -0.62,
+      { x: finishX - 3.8, z: cfg.centerZ + cfg.innerR - 2.5 },
+      -0.48,
+      false
+    );
 
     const postMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.65, roughness: 0.28 });
-    const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 3.2, 10), postMat);
-    postL.position.set(finishX, 1.6, cfg.centerZ + cfg.innerR - 0.6); postL.castShadow = true;
-    const postR = postL.clone();
-    postR.position.z = cfg.centerZ + cfg.innerR + chuteW + 0.6;
-    registerOccluder(postL);
-    registerOccluder(postR);
-    group.add(postL, postR);
-
-    const clockBody = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.05, 0.45), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.5 }));
-    clockBody.position.set(finishX + 2.5, 0.85, cfg.centerZ + cfg.innerR - 2.6);
-    clockBody.rotation.y = -0.35; clockBody.castShadow = true;
-    const clockFace = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.72), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
-    clockFace.position.set(0, 0, 0.24);
-    clockBody.add(clockFace);
-    registerOccluder(clockBody);
-    group.add(clockBody);
 
     // Striped Infield Turf + Concrete Apron
     const grassTex = createMowedGrassTexture();
@@ -2501,7 +2905,7 @@
     group.add(buildContinuousRingBand(hs, rWallInner, rWallInner + 0.55, 0.0, 1.25, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }), 64, false, 12, true));
     group.add(buildLedRibbonWall(hs, rWallInner - 0.04, 1.22, ledWallMat, 64, 12));
 
-    // 13 Tiered Seating Risers + Uniform Empty Seats + Animated Human Spectators
+    // 13 Tiered Seating Risers (upper/mid tiers segmented as occluders so Orbit/Broadcast stay clear!)
     const concreteMat = new THREE.MeshStandardMaterial({ color: 0x6b7685, roughness: 0.85 });
     const riserMat = new THREE.MeshStandardMaterial({ color: 0x202d40, roughness: 0.80 });
     const numTiers = 13;
@@ -2514,7 +2918,7 @@
       const rInTier = rWallInner + 0.55 + t * tierDepth;
       const rOutTier = rInTier + tierDepth;
       const yTop = 1.25 + (t + 1) * tierHeight;
-      group.add(buildContinuousRingBand(hs, rInTier, rOutTier, 0.0, yTop, t % 2 === 0 ? concreteMat : riserMat, 56, false, t >= 8 ? 12 : 1, t >= 8));
+      group.add(buildContinuousRingBand(hs, rInTier, rOutTier, 0.0, yTop, t % 2 === 0 ? concreteMat : riserMat, 56, false, t >= 4 ? 12 : 1, t >= 4));
 
       const straightCount = t < 6 ? 20 : 14;
       const curveCount = t < 6 ? 34 : 24;
@@ -2550,7 +2954,7 @@
 
     outdoorCrowdSys = buildHumanCrowdSystem(group, crowdSpecs);
 
-    // Outer Facade, Roof Columns, Radial Trusses & Segmented Roof Canopy (occluder-enabled!)
+    // Outer Facade, Roof Columns, Radial Trusses & Segmented Roof Canopy
     const rBowlOuter = rWallInner + 0.55 + numTiers * tierDepth;
     const bowlTopY = 1.25 + numTiers * tierHeight;
     const roofY = bowlTopY + 5.6;
@@ -2723,19 +3127,33 @@
       ]), lineMat));
     }
 
-    const finishTapeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const f60 = new THREE.Mesh(new THREE.PlaneGeometry(0.20, straight60W), finishTapeMat);
-    f60.rotation.x = -Math.PI / 2;
-    f60.position.set(cfg.centerX + 30, 0.054, cfg.centerZ);
-    group.add(f60);
+    // Indoor 60m Finish-Line Complex (checkers, snapping tape, indoor wind meter, live leaderboard)
+    finishComplexes.indoor60 = buildFinishComplex(
+      group,
+      cfg.centerX + 30,
+      cfg.centerZ - straight60W * 0.5,
+      cfg.centerZ + straight60W * 0.5,
+      { x: cfg.centerX + 35.5, z: cfg.centerZ - straight60W * 0.5 - 3.6 },
+      -0.62,
+      { x: cfg.centerX + 27.2, z: cfg.centerZ - straight60W * 0.5 - 1.9 },
+      -0.42,
+      true
+    );
 
+    // Indoor 200m Oval Finish-Line Complex
     const ovalTrackW = cfg.lanes * cfg.laneWidth;
     const ovalFinishX = cfg.centerX + halfS;
-    const ovalFinishZ = cfg.centerZ + cfg.innerR + ovalTrackW / 2;
-    const fOvalLine = new THREE.Mesh(new THREE.PlaneGeometry(0.20, ovalTrackW), finishTapeMat);
-    fOvalLine.rotation.x = -Math.PI / 2;
-    fOvalLine.position.set(ovalFinishX, 0.055, ovalFinishZ);
-    group.add(fOvalLine);
+    finishComplexes.indoorOval = buildFinishComplex(
+      group,
+      ovalFinishX,
+      cfg.centerZ + cfg.innerR,
+      cfg.centerZ + cfg.innerR + ovalTrackW,
+      { x: ovalFinishX + 5.8, z: cfg.centerZ + cfg.innerR - 3.2 },
+      -0.58,
+      { x: ovalFinishX - 3.0, z: cfg.centerZ + cfg.innerR - 2.0 },
+      -0.44,
+      true
+    );
 
     const arenaLength = 114, arenaRadius = 40;
     const wallMat = new THREE.MeshStandardMaterial({ color: 0x1a2434, roughness: 0.82, side: THREE.DoubleSide });
@@ -2768,7 +3186,7 @@
           );
           bench.position.set(cfg.centerX - 48 + (bs + 0.5) * benchSegW, yOff, zOff);
           bench.receiveShadow = true;
-          if (tier >= 3) registerOccluder(bench);
+          if (tier >= 2) registerOccluder(bench);
           group.add(bench);
         }
 
@@ -2795,7 +3213,6 @@
       }
     }
 
-    // Segmented vaulted roof shell so camera orbiting outside only hides blocking roof bay
     const roofBays = 6;
     const bayLen = arenaLength / roofBays;
     for (let rb = 0; rb < roofBays; rb++) {
@@ -2894,9 +3311,6 @@
       mat.needsUpdate = true;
     });
     if (rainPoints) rainPoints.visible = w.rain && !activeEvent.isIndoor;
-
-    const wLabel = document.getElementById('weather-label');
-    if (wLabel) wLabel.textContent = w.name;
     renderWeatherGrid();
   }
 
@@ -2957,8 +3371,8 @@
     const gripMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.9 });
     const sensorMat = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.4 });
 
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.034, 0.095), railMat);
-    rail.position.set(-0.50, 0.017, 0); rail.castShadow = true;
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.034, 0.095), railMat);
+    rail.position.set(-0.52, 0.017, 0); rail.castShadow = true;
 
     // Front pedal (left leg, x = -0.44, z = -0.105)
     const frontPedal = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.15, 0.125), padMat);
@@ -2969,9 +3383,9 @@
     frontPad.position.set(0, 0.075, 0);
     frontPedal.add(frontPad);
 
-    // Rear pedal (right leg, x = -0.78, z = +0.105)
+    // Rear pedal (right leg, x = -0.82, z = +0.105 — wider authentic split for ~120° rear knee!)
     const rearPedal = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.16, 0.125), padMat);
-    rearPedal.position.set(-0.78, 0.094, 0.105);
+    rearPedal.position.set(-0.82, 0.094, 0.105);
     rearPedal.rotation.z = -0.74;
     rearPedal.castShadow = true;
     const rearPad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.115), gripMat);
@@ -2979,7 +3393,7 @@
     rearPedal.add(rearPad);
 
     const sensor = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.068, 0.145), sensorMat);
-    sensor.position.set(-0.96, 0.036, 0);
+    sensor.position.set(-0.98, 0.036, 0);
     g.add(rail, frontPedal, rearPedal, sensor);
     return g;
   }
@@ -3257,7 +3671,6 @@
     ctx.strokeStyle = trim; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.arc(64, 4, 24, 0, Math.PI); ctx.stroke();
     ctx.beginPath(); ctx.arc(192, 4, 24, 0, Math.PI); ctx.stroke();
-
     ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(0, 248, 256, 8);
 
     ctx.fillStyle = skinHex;
@@ -3299,6 +3712,22 @@
     const geo = new THREE.LatheGeometry(pts, 14);
     geo.computeVertexNormals();
     return geo;
+  }
+
+  let sharedRunnerShadowTex = null;
+  function getRunnerShadowTexture() {
+    if (sharedRunnerShadowTex) return sharedRunnerShadowTex;
+    const c = document.createElement('canvas');
+    c.width = 64; c.height = 64;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(32, 32, 4, 32, 32, 30);
+    g.addColorStop(0, 'rgba(0,0,0,0.46)');
+    g.addColorStop(0.55, 'rgba(0,0,0,0.18)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 64, 64);
+    sharedRunnerShadowTex = new THREE.CanvasTexture(c);
+    return sharedRunnerShadowTex;
   }
 
   function createNametagSprite(athlete, prefix = '') {
@@ -3359,8 +3788,17 @@
     }
     const spikePlateMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.6, roughness: 0.25 });
 
+    // Soft grounding contact shadow under every runner
+    const shadowDisc = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.95, 0.95),
+      new THREE.MeshBasicMaterial({ map: getRunnerShadowTexture(), transparent: true, depthWrite: false })
+    );
+    shadowDisc.rotation.x = -Math.PI / 2;
+    shadowDisc.position.y = 0.015;
+    root.add(shadowDisc);
+
     const body = new THREE.Group();
-    body.position.y = 0.98;
+    body.position.y = 0.955;
     root.add(body);
 
     const pelvis = new THREE.Mesh(new THREE.CylinderGeometry(0.148, 0.135, 0.17, 16), shortMat);
@@ -3433,6 +3871,8 @@
 
     function buildArm(zOffset, withBaton) {
       const shoulder = new THREE.Group();
+      // 'ZYX' applies outward shoulder splay (Rx) FIRST, then sagittal swing (Rz), eliminating rib clipping!
+      shoulder.rotation.order = 'ZYX';
       shoulder.position.set(0, 0.43, zOffset);
       const delt = new THREE.Mesh(new THREE.SphereGeometry(0.058, 12, 12), skinMat);
       delt.scale.set(1.05, 1.10, 0.98);
@@ -3526,7 +3966,7 @@
 
     root.traverse(c => { c.frustumCulled = false; });
     root.userData = {
-      body, chest, headGroup, jerseyMat, shortMat, trimMat, badgeCard, nametagSprite,
+      body, chest, headGroup, jerseyMat, shortMat, trimMat, badgeCard, nametagSprite, shadowDisc, skinHex,
       leftArm: lArm.shoulder, leftElbow: lArm.elbow,
       rightArm: rArm.shoulder, rightElbow: rArm.elbow,
       leftLeg: lLeg.hip, leftKnee: lLeg.knee, leftAnkle: lLeg.ankle,
@@ -3545,6 +3985,7 @@
     mesh.userData.jerseyMat.needsUpdate = true;
     mesh.userData.shortMat.color.set(jerseyTexData.kit.shorts);
     mesh.userData.trimMat.color.set(jerseyTexData.kit.shortsStripe);
+    mesh.userData.skinHex = skinHex;
     if (mesh.userData.nametagSprite) {
       mesh.remove(mesh.userData.nametagSprite);
       const newTag = createNametagSprite(athlete, customPrefix);
@@ -3553,12 +3994,12 @@
     }
   }
 
-  // Exact analytical 2-bone leg IK in runner sagittal plane (+X forward, +Y up)
+  // Exact analytical 2-bone IK in runner sagittal plane (+X forward, +Y up)
   function solveLegIK2D(hipX, hipY, footX, footY, L1, L2) {
     const dx = footX - hipX;
     const dy = footY - hipY;
     const minD = Math.abs(L1 - L2) + 0.025;
-    const maxD = L1 + L2 - 0.01;
+    const maxD = L1 + L2 - 0.008;
     const d = Math.max(minD, Math.min(maxD, Math.hypot(dx, dy)));
     const baseAngle = Math.atan2(dx, -dy);
     const cosA = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
@@ -3568,8 +4009,23 @@
     return { thighWorld, kneeLocal };
   }
 
+  function solveArmIK2D(shX, shY, handX, handY, L1, L2) {
+    const dx = handX - shX;
+    const dy = handY - shY;
+    const minD = Math.abs(L1 - L2) + 0.02;
+    const maxD = L1 + L2 - 0.004;
+    const d = Math.max(minD, Math.min(maxD, Math.hypot(dx, dy)));
+    const baseAngle = Math.atan2(dx, -dy);
+    const cosA = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+    const cosB = Math.max(-1, Math.min(1, (L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2)));
+    // Elbow bends subtly backward/outward, forearm hinges forward (+Z) to plant fingertips cleanly on track
+    const upperWorld = baseAngle - Math.acos(cosA);
+    const elbowLocal = Math.PI - Math.acos(cosB);
+    return { upperWorld, elbowLocal };
+  }
+
   // ============================================================================
-  // 7. RACE SIMULATION & PHYSICS
+  // 7. RACE SIMULATION, REPLAY & SLIT-SCAN PHOTO-FINISH RENDERER
   // ============================================================================
   let raceState = 'IDLE'; // IDLE | MARKS | SET | FALSE_START | RUNNING | FINISHED | REPLAY
   let raceTime = 0;
@@ -3593,6 +4049,183 @@
   let peakCps = 0;
   let cpsSamples = [];
   let cameraSmoothY = null, cameraSmoothLook = null, cameraSmoothHeading = null;
+
+  function renderPhotoFinishStrip(cursorTimeSec = null) {
+    const canvas = document.getElementById('photo-finish-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const W = canvas.width, H = canvas.height;
+    const windChip = document.getElementById('pf-wind-chip');
+    if (windChip) {
+      windChip.textContent = activeEvent.isIndoor
+        ? '1000 FPS • INDOOR'
+        : `1000 FPS • ${currentWind >= 0 ? '+' : ''}${currentWind.toFixed(1)} m/s`;
+    }
+
+    // Authentic bright warm-white high-speed slit-scan track background
+    const bgGrad = ctx.createLinearGradient(0, 0, W, 0);
+    bgGrad.addColorStop(0, '#f3efe6');
+    bgGrad.addColorStop(0.5, '#faf8f2');
+    bgGrad.addColorStop(1, '#ece7dd');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle vertical slit-scan sensor banding
+    for (let sx = 28; sx < W; sx += 4) {
+      ctx.fillStyle = sx % 8 === 0 ? 'rgba(0,0,0,0.018)' : 'rgba(255,255,255,0.08)';
+      ctx.fillRect(sx, 0, 1, H);
+    }
+
+    const sortedByTime = [...runners]
+      .filter(r => r.finishTime !== null)
+      .sort((a, b) => a.finishTime - b.finishTime);
+
+    const winTime = sortedByTime.length ? sortedByTime[0].finishTime : Math.max(6.0, raceTime);
+    const maxSpread = sortedByTime.length > 1
+      ? Math.max(0.32, Math.min(1.6, sortedByTime[Math.min(sortedByTime.length - 1, 7)].finishTime - winTime + 0.14))
+      : 0.45;
+
+    const tMin = winTime - 0.10;
+    const tMax = winTime + maxSpread;
+    const leftPad = 26;
+    const rightPad = 14;
+    const plotW = W - leftPad - rightPad;
+    const axisH = 22;
+    const lanesTop = 4;
+    const lanesH = H - axisH - lanesTop;
+    const numLanes = activeEvent.lanes || 8;
+    const rowH = lanesH / numLanes;
+
+    const timeToX = (t) => leftPad + ((t - tMin) / Math.max(0.05, tMax - tMin)) * plotW;
+
+    // Alternating faint Mondo lane tint bands + lane labels
+    for (let l = 0; l < numLanes; l++) {
+      const y = lanesTop + l * rowH;
+      if (l % 2 === 1) {
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.055)';
+        ctx.fillRect(leftPad, y, plotW, rowH);
+      }
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.22)';
+      ctx.fillRect(leftPad, y + rowH - 1, plotW, 1);
+
+      ctx.fillStyle = '#0f172a';
+      ctx.fillRect(0, y, leftPad, rowH);
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '800 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(`L${l + 1}`, leftPad * 0.5, y + rowH * 0.5);
+    }
+
+    // Bottom millisecond axis bar
+    ctx.fillStyle = '#0f172a';
+    ctx.fillRect(0, H - axisH, W, axisH);
+    const tickStep = maxSpread > 0.9 ? 0.20 : 0.10;
+    const firstTick = Math.ceil(tMin / tickStep) * tickStep;
+    ctx.font = '700 9px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let tk = firstTick; tk <= tMax; tk += tickStep) {
+      const tx = timeToX(tk);
+      if (tx < leftPad + 12 || tx > W - 12) continue;
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.12)';
+      ctx.fillRect(tx, lanesTop, 1, lanesH);
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(tk.toFixed(2), tx, H - axisH * 0.5);
+    }
+
+    // Winner official finish reference line
+    const winX = timeToX(winTime);
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.85)';
+    ctx.lineWidth = 1.4;
+    ctx.setLineDash([3, 2]);
+    ctx.beginPath(); ctx.moveTo(winX, lanesTop); ctx.lineTo(winX, lanesTop + lanesH); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Draw each sprinter silhouette at exact millisecond crossing (chest aligns to finish timestamp!)
+    for (let i = 0; i < sortedByTime.length; i++) {
+      const r = sortedByTime[i];
+      const cx = timeToX(r.finishTime);
+      if (cx < leftPad - 12 || cx > W + 12) continue;
+      // Only reveal runner once the sweeping cursor passes them (or show faint ghost before!)
+      const revealed = cursorTimeSec === null || cursorTimeSec >= r.finishTime - 0.015;
+      const yBase = lanesTop + r.lane * rowH;
+      const yMid = yBase + rowH * 0.5;
+      const kit = getAthleteKitConfig(r.athlete);
+      const skin = r.mesh?.userData?.skinHex || '#8d5524';
+
+      ctx.save();
+      ctx.globalAlpha = revealed ? 1.0 : 0.22;
+
+      // Trailing stride motion-blur smear behind torso
+      ctx.fillStyle = kit.base;
+      ctx.globalAlpha = revealed ? 0.20 : 0.06;
+      ctx.fillRect(cx - 18, yBase + 3, 18, rowH - 6);
+      ctx.globalAlpha = revealed ? 1.0 : 0.22;
+
+      // Tilted sprinter torso + chest dip right on cx
+      ctx.fillStyle = kit.base;
+      ctx.beginPath();
+      ctx.moveTo(cx - 2, yBase + rowH * 0.28);
+      ctx.lineTo(cx + 2, yBase + rowH * 0.28);
+      ctx.lineTo(cx - 3, yBase + rowH * 0.68);
+      ctx.lineTo(cx - 8, yBase + rowH * 0.68);
+      ctx.closePath();
+      ctx.fill();
+
+      // Accent stripe
+      ctx.fillStyle = kit.sidePanel;
+      ctx.fillRect(cx - 3.5, yBase + rowH * 0.36, 3, rowH * 0.24);
+
+      // Shorts & legs sprinting across tape
+      ctx.fillStyle = kit.shorts;
+      ctx.fillRect(cx - 8, yBase + rowH * 0.64, 6, rowH * 0.16);
+      ctx.strokeStyle = skin;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(cx - 6, yBase + rowH * 0.72);
+      ctx.lineTo(cx - 11, yBase + rowH * 0.94);
+      ctx.moveTo(cx - 4, yBase + rowH * 0.72);
+      ctx.lineTo(cx + 2, yBase + rowH * 0.93);
+      ctx.stroke();
+
+      // Head forward during dip
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.arc(cx + 1.5, yBase + rowH * 0.22, Math.max(2.3, rowH * 0.14), 0, Math.PI * 2);
+      ctx.fill();
+
+      // Official laser hairline on runner's chest
+      if (i === 0 || r.isPlayer || r.isOnlineRemote) {
+        ctx.fillStyle = i === 0 ? '#10b981' : r.isPlayer ? '#f05423' : '#38bdf8';
+        ctx.fillRect(cx, yBase + 1, 1.4, rowH - 2);
+      }
+
+      // Crisp 0.001s timestamp stamp
+      if (revealed && (i < 3 || r.isPlayer)) {
+        const tag = `${r.finishTime.toFixed(3)}`;
+        const tx = cx + (cx > W - 56 ? -40 : 4);
+        ctx.fillStyle = i === 0 ? 'rgba(6, 78, 59, 0.92)' : r.isPlayer ? 'rgba(154, 52, 18, 0.92)' : 'rgba(15, 23, 42, 0.85)';
+        ctx.fillRect(tx - 1, yMid - 6, 36, 12);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 8.5px "JetBrains Mono", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(tag, tx + 2, yMid + 0.5);
+      }
+
+      ctx.restore();
+    }
+
+    // Sweeping live red laser hairline synced to current Replay frame time
+    if (cursorTimeSec !== null) {
+      const rx = timeToX(Math.max(tMin, Math.min(tMax, cursorTimeSec)));
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(rx - 0.8, lanesTop, 1.8, lanesH);
+      ctx.fillStyle = 'rgba(239, 68, 68, 0.25)';
+      ctx.fillRect(rx - 4, lanesTop, 8, lanesH);
+    }
+  }
 
   function isAthleteEligibleForEvent(ath, ev) {
     if (!ath || !ev) return true;
@@ -3712,6 +4345,7 @@
     document.getElementById('wasted-overlay').classList.add('hidden');
     document.getElementById('race-banner').classList.add('hidden');
     document.getElementById('replay-banner').classList.add('hidden');
+    document.getElementById('photo-finish-pip').classList.add('hidden');
     document.getElementById('lactic-fx-overlay').style.opacity = '0';
     document.getElementById('speed-lines-overlay').style.opacity = '0';
   }
@@ -3768,7 +4402,7 @@
       r.receiverPhase += Math.max(r.receiverSpeed, 6.8) * 1.54 * dt;
       const s = Math.sin(r.receiverPhase);
       const reaching = (r.receiverDist - r.dist) <= 4.5 && (r.receiverDist - r.dist) >= -1.5;
-      u.body.position.y = 0.98 + Math.abs(s) * 0.06;
+      u.body.position.y = 0.955 + Math.abs(s) * 0.055;
       u.body.rotation.z = -0.18;
       u.headGroup.rotation.y = reaching ? 0.26 : 0;
       u.leftLeg.rotation.z = s; u.leftKnee.rotation.z = -Math.max(0.08, 0.64 - s * 0.64);
@@ -3785,6 +4419,7 @@
   function setupRaceScene() {
     clearDynamicObjects();
     clearOccluderHitStates();
+    resetFinishTape();
     clearTimeout(startMarksTimer);
     clearTimeout(startGunTimer);
     clearTimeout(falseStartTimer);
@@ -3824,6 +4459,11 @@
 
     currentWind = activeEvent.isIndoor ? 0.0 : Number((-1.2 + Math.random() * 3.1).toFixed(1));
     document.getElementById('hud-wind').textContent = activeEvent.isIndoor ? 'Indoor' : `${currentWind >= 0 ? '+' : ''}${currentWind.toFixed(1)} m/s`;
+
+    activeFinishComplex = pickActiveFinishComplex();
+    redrawWindBoard(finishComplexes.outdoor, activeEvent.isIndoor ? 0 : currentWind, false);
+    redrawWindBoard(finishComplexes.indoor60, 0, true);
+    redrawWindBoard(finishComplexes.indoorOval, 0, true);
 
     const numLanes = activeEvent.lanes;
     const p1Lane = numLanes >= 8 ? 3 : 2;
@@ -3929,6 +4569,7 @@
           topBar.position.set(0, hCfg.height, 0); topBar.castShadow = true;
           hGroup.add(topBar);
           hGroup.position.set(tf.x, tf.y, tf.z); hGroup.rotation.y = tf.heading;
+          registerOccluder(hGroup);
           hurdlesGroup.add(hGroup);
         }
       }
@@ -3943,6 +4584,10 @@
         addRelayExchangeArrow(activeEvent, p1Lane, laneW, zoneCenter + 10, false, neonYellowArrow, exchangeMarkersGroup);
       }
     }
+
+    redrawLiveLeaderboard(finishComplexes.outdoor);
+    redrawLiveLeaderboard(finishComplexes.indoor60);
+    redrawLiveLeaderboard(finishComplexes.indoorOval);
 
     updateHudStatic();
     document.getElementById('block-prompt').classList.remove('hidden');
@@ -4116,14 +4761,14 @@
     const pu = cs.offender.mesh.userData;
     if (approachP < 1) {
       const shock = Math.sin(approachP * Math.PI);
-      pu.body.position.y = 0.98 - shock * 0.06;
+      pu.body.position.y = 0.955 - shock * 0.06;
       pu.body.rotation.z = 0.08 * shock;
       pu.headGroup.rotation.y = 0.35 * shock;
       pu.leftArm.rotation.set(0.10, 0, -0.35 * shock); pu.leftElbow.rotation.z = 1.2 * shock;
       pu.rightArm.rotation.set(-0.10, 0, -0.35 * shock); pu.rightElbow.rotation.z = 1.2 * shock;
     } else {
       const walkS = Math.sin((t - 0.90) * 5.2);
-      pu.body.position.y = 0.94 + Math.abs(walkS) * 0.025;
+      pu.body.position.y = 0.93 + Math.abs(walkS) * 0.025;
       pu.body.rotation.z = -0.24;
       pu.headGroup.rotation.x = -0.38;
       pu.headGroup.rotation.y = 0;
@@ -4362,6 +5007,20 @@
 
     if (crowdShockTimer > 0) crowdShockTimer = Math.max(0, crowdShockTimer - dt);
 
+    // Spin trackside anemometer cups based on current wind speed
+    if (finishComplexes.outdoor?.windRotor) {
+      const windSpin = Math.max(1.2, Math.abs(currentWind) * 5.2 + 0.8);
+      finishComplexes.outdoor.windRotor.rotation.y += windSpin * dt;
+    }
+
+    // Animate broken finish tape snapping apart when crossed
+    if (finishTapeBroken && activeFinishComplex && finishTapeAnim < 1) {
+      finishTapeAnim = Math.min(1, finishTapeAnim + dt * 3.8);
+      const swing = smootherStep01(finishTapeAnim) * 1.48;
+      activeFinishComplex.tapeLeftPivot.rotation.y = swing;
+      activeFinishComplex.tapeRightPivot.rotation.y = -swing;
+    }
+
     let targetExcitement = 0.44;
     if (raceState === 'MARKS') targetExcitement = 0.25;
     else if (raceState === 'SET') targetExcitement = 0.08;
@@ -4390,19 +5049,25 @@
       rainPoints.geometry.attributes.position.needsUpdate = true;
     }
 
+    // Refresh the 3D live leaderboard screen ~10 times per second during active racing
+    if ((raceState === 'RUNNING' || raceState === 'REPLAY') && nowMs - lastLeaderboardUpdateMs >= 100) {
+      lastLeaderboardUpdateMs = nowMs;
+      redrawLiveLeaderboard(activeFinishComplex);
+    }
+
     if (raceState === 'FALSE_START') { updateFalseStartCutscene(dt); return; }
 
     if (raceState === 'REPLAY') {
       if (replayBuffer.length > 0) {
-        const currentSnap = replayBuffer[Math.min(replayBuffer.length - 1, Math.floor(replayPlayIdx))];
-        const curLeadDist = currentSnap ? Math.max(...currentSnap.map(s => s.dist)) : 0;
+        const curFrame = replayBuffer[Math.min(replayBuffer.length - 1, Math.floor(replayPlayIdx))];
+        const curLeadDist = curFrame ? Math.max(...curFrame.runners.map(s => s.dist)) : 0;
         const nearTape = curLeadDist >= activeEvent.distance - 3.5;
         replayPlayIdx += nearTape ? 0.13 : 0.24;
         const frameIdx = Math.min(replayBuffer.length - 1, Math.floor(replayPlayIdx));
         const frame = replayBuffer[frameIdx];
         let leaderName = '';
         let maxReach = -1;
-        frame.forEach((snap, idx) => {
+        frame.runners.forEach((snap, idx) => {
           const r = runners[idx];
           if (!r) return;
           r.dist = snap.dist; r.speed = snap.speed; r.stridePhase = snap.stridePhase; r.jumpY = snap.jumpY; r.dipLean = snap.dipLean; r.timeSinceStart = 1.0;
@@ -4413,6 +5078,7 @@
           }
           updateRunner3D(r, dt * (nearTape ? 0.13 : 0.24));
         });
+        renderPhotoFinishStrip(frame.t);
         const leaderBadge = document.getElementById('replay-leader-badge');
         if (leaderBadge && leaderName) {
           leaderBadge.textContent = maxReach >= activeEvent.distance
@@ -4420,10 +5086,7 @@
             : `Leader: ${leaderName}`;
         }
         if (frameIdx >= replayBuffer.length - 1) {
-          raceState = 'FINISHED';
-          if (camera) { camera.fov = 52; camera.updateProjectionMatrix(); }
-          document.getElementById('replay-banner').classList.add('hidden');
-          document.getElementById('results-modal').classList.remove('hidden');
+          endReplayToResults();
         }
       }
       return;
@@ -4570,6 +5233,8 @@
         r.finishTime = Math.max(0.01, raceTime - timeBack);
         finishedCount++;
 
+        if (!finishTapeBroken) finishTapeBroken = true;
+
         if (r.isPlayer && playMode === 'ONLINE' && onlineState.connected) {
           sendOnlineReliable({ type: 'FINISH_REPORT', finishTime: r.finishTime, reactionTime: r.reactionTime || 0.14, peakCps });
         }
@@ -4582,8 +5247,11 @@
       updateRunner3D(r, dt);
     }
 
-    replayBuffer.push(runners.map(r => ({ dist: r.dist, speed: r.speed, stridePhase: r.stridePhase, jumpY: r.jumpY, dipLean: r.dipLean })));
-    if (replayBuffer.length > 125) replayBuffer.shift();
+    replayBuffer.push({
+      t: raceTime,
+      runners: runners.map(r => ({ dist: r.dist, speed: r.speed, stridePhase: r.stridePhase, jumpY: r.jumpY, dipLean: r.dipLean }))
+    });
+    if (replayBuffer.length > 135) replayBuffer.shift();
 
     const waitGrace = (playMode === 'ONLINE' && onlineState.connected && player2Runner && player2Runner.finishTime === null) ? 3.5 : 2.2;
     const humanDone = playerRunner && playerRunner.finishTime !== null && (!player2Runner || player2Runner.finishTime !== null || raceTime >= playerRunner.finishTime + waitGrace);
@@ -4595,9 +5263,27 @@
   function triggerPhotoFinishReplay() {
     if (!replayBuffer.length) { showToast('No replay captured yet.'); return; }
     document.getElementById('results-modal').classList.add('hidden');
+    document.getElementById('hud-header').classList.add('opacity-0');
+    document.getElementById('telemetry-hud').classList.add('opacity-0');
+    document.getElementById('p2-telemetry-hud').classList.add('hidden');
+    document.getElementById('hud-footer').classList.add('opacity-0');
     document.getElementById('replay-banner').classList.remove('hidden');
+    document.getElementById('photo-finish-pip').classList.remove('hidden');
     replayPlayIdx = 0;
     raceState = 'REPLAY';
+    renderPhotoFinishStrip(replayBuffer[0]?.t || 0);
+  }
+
+  function endReplayToResults() {
+    raceState = 'FINISHED';
+    if (camera) { camera.fov = 52; camera.updateProjectionMatrix(); }
+    document.getElementById('replay-banner').classList.add('hidden');
+    document.getElementById('photo-finish-pip').classList.add('hidden');
+    document.getElementById('hud-header').classList.remove('opacity-0');
+    document.getElementById('telemetry-hud').classList.remove('opacity-0');
+    if (playMode === 'ONLINE' && onlineState.connected) document.getElementById('p2-telemetry-hud').classList.remove('hidden');
+    document.getElementById('hud-footer').classList.remove('opacity-0');
+    document.getElementById('results-modal').classList.remove('hidden');
   }
 
   function shortestAngleDelta(from, to) {
@@ -4607,11 +5293,16 @@
     return diff;
   }
 
-  // UPGRADED MULTI-PHASE OLYMPIC SPRINT BIOMECHANICS
-  // 1) IDLE standing looseness  2) 2-Bone IK pedal-locked MARKS & SET wedge  3) 45° Explosive Block Clearance  4) Low-heel Acceleration Drive Rise  5) High-knee Top Velocity + Lactic Strain
+  // UPGRADED BIOMECHANICS: Dual 2-Bone IK Block Starts (Feet locked on pedals, Hands locked behind line) + Multi-Step Drive Rise + High-Knee Top Velocity
   function updateRunner3D(r, dt) {
     const tf = getTrackTransform(activeEvent, r.lane, r.dist);
     r.mesh.position.set(tf.x, tf.y + r.jumpY, tf.z);
+
+    if (r.mesh.userData.shadowDisc) {
+      r.mesh.userData.shadowDisc.position.y = -r.jumpY + 0.015;
+      const sc = 1 / (1 + r.jumpY * 0.55);
+      r.mesh.userData.shadowDisc.scale.set(sc, sc, 1);
+    }
 
     if (r.smoothHeading === undefined || raceState === 'IDLE') r.smoothHeading = tf.heading;
     else r.smoothHeading += shortestAngleDelta(r.smoothHeading, tf.heading) * Math.min(1, 18 * dt);
@@ -4627,7 +5318,7 @@
     const style = ath.runningStyle || { strideFreq: 1.0, uprightBias: 0.0 };
 
     // ------------------------------------------------------------------------
-    // PHASE 1: IDLE -> MARKS (knee near track, hands behind line) -> SET (high hips wedge, loaded shoulders)
+    // PHASE 1: IDLE -> MARKS (knee near track, bridge hands locked on track) -> SET (high hips wedge, loaded shoulders)
     // ------------------------------------------------------------------------
     const inBlockHold = (raceState === 'IDLE' || raceState === 'MARKS' || raceState === 'SET');
     const awaitingGunReaction = (raceState === 'RUNNING' && r.reactionTime === null);
@@ -4637,56 +5328,52 @@
       const marksBlend = raceState === 'IDLE' ? 0 : (raceState === 'MARKS' ? smootherStep01(statePhaseTime / 0.45) : 1.0);
       const setBlend = (raceState === 'SET' || awaitingGunReaction) ? (awaitingGunReaction ? 1.0 : smootherStep01(statePhaseTime / 0.34)) : 0.0;
       const idleBreathe = Math.sin(statePhaseTime * 2.8 + r.lane) * 0.012;
-      const setTremor = (raceState === 'SET' || awaitingGunReaction) ? Math.sin(statePhaseTime * 26.0 + r.lane * 2.1) * 0.006 : 0;
+      const setTremor = (raceState === 'SET' || awaitingGunReaction) ? Math.sin(statePhaseTime * 26.0 + r.lane * 2.1) * 0.005 : 0;
 
-      // Interpolate body anchor & spine angle from IDLE -> MARKS -> SET wedge
-      const idleHipX = -1.04, idleHipY = 0.94 + idleBreathe, idlePitch = -0.05;
-      const markHipX = -0.64, markHipY = 0.43,                 markPitch = -1.16;
-      const setHipX  = -0.58, setHipY  = 0.71 + setTremor,     setPitch  = -1.70;
+      // Exact anatomical anchors: hips rise ABOVE shoulders in SET (-1.70 rad ≈ -97° spine wedge!)
+      const idleHipX = -1.06, idleHipY = 0.94 + idleBreathe, idlePitch = -0.05;
+      const markHipX = -0.66, markHipY = 0.43,                 markPitch = -1.32;
+      const setHipX  = -0.60, setHipY  = 0.635 + setTremor,    setPitch  = -1.70;
 
       const hipX = idleHipX * (1 - marksBlend) + (markHipX * (1 - setBlend) + setHipX * setBlend) * marksBlend;
       const hipY = idleHipY * (1 - marksBlend) + (markHipY * (1 - setBlend) + setHipY * setBlend) * marksBlend;
       const torsoPitch = idlePitch * (1 - marksBlend) + (markPitch * (1 - setBlend) + setPitch * setBlend) * marksBlend;
 
-      // Actual hip-joint and shoulder-joint world coordinates inside sagittal plane (+X forward, +Y up)
+      // Exact world-space joint origins in runner's sagittal plane (+X forward, +Y up)
       const hipJointWX = hipX + 0.04 * Math.sin(torsoPitch);
       const hipJointWY = hipY - 0.04 * Math.cos(torsoPitch);
       const shoulderWX = hipX - 0.49 * Math.sin(torsoPitch);
       const shoulderWY = hipY + 0.49 * Math.cos(torsoPitch);
 
-      // Feet targets: flat standing behind blocks in IDLE -> locked onto front (-0.44) & rear (-0.78) pedals in MARKS/SET
-      const lFootX = (-1.00) * (1 - marksBlend) + (-0.44) * marksBlend;
-      const lFootY = (0.072) * (1 - marksBlend) + (0.168) * marksBlend;
-      const rFootX = (-1.08) * (1 - marksBlend) + (-0.78) * marksBlend;
-      const rFootY = (0.072) * (1 - marksBlend) + (0.178) * marksBlend;
+      // Feet targets: flat standing behind blocks -> locked onto front (-0.44) & rear (-0.82) angled pedals
+      const lFootX = (-1.02) * (1 - marksBlend) + (-0.44) * marksBlend;
+      const lFootY = (0.072) * (1 - marksBlend) + (0.165) * marksBlend;
+      const rFootX = (-1.10) * (1 - marksBlend) + (-0.82) * marksBlend;
+      const rFootY = (0.072) * (1 - marksBlend) + (0.172) * marksBlend;
 
       const lIK = solveLegIK2D(hipJointWX, hipJointWY, lFootX, lFootY, 0.44, 0.41);
       const rIK = solveLegIK2D(hipJointWX, hipJointWY, rFootX, rFootY, 0.44, 0.41);
 
       const lHipLocal = lIK.thighWorld - torsoPitch;
       const rHipLocal = rIK.thighWorld - torsoPitch;
-
-      // Align feet soles flat on track in IDLE, pressed flush against angled block pedals in MARKS/SET
       const lFootWorld = 0.0 * (1 - marksBlend) + (-0.58) * marksBlend;
-      const rFootWorld = 0.0 * (1 - marksBlend) + (-0.72) * marksBlend;
+      const rFootWorld = 0.0 * (1 - marksBlend) + (-0.70) * marksBlend;
       const lAnkleLocal = lFootWorld - (torsoPitch + lHipLocal + lIK.kneeLocal);
       const rAnkleLocal = rFootWorld - (torsoPitch + rHipLocal + rIK.kneeLocal);
 
-      // Vertical locked arms supporting weight on fingertips right behind the starting line (x = -0.05)
-      const handTargetX = -0.05;
-      const handTargetY = 0.04;
-      const armWorldAngle = Math.atan2(handTargetX - shoulderWX, -(handTargetY - shoulderWY));
-      const supportArmLocal = armWorldAngle - torsoPitch;
+      // 2-bone arm IK: plants fingertips solidly behind white line at (-0.04, 0.032) in MARKS & SET
+      const armIK = solveArmIK2D(shoulderWX, shoulderWY, -0.04, 0.032, 0.27, 0.285);
+      const supportArmLocal = armIK.upperWorld - torsoPitch;
       const idleArmL = 0.08 + Math.sin(statePhaseTime * 2.2 + r.lane) * 0.05;
       const idleArmR = -0.08 - Math.sin(statePhaseTime * 2.2 + r.lane) * 0.05;
 
       const lArmZ = idleArmL * (1 - marksBlend) + supportArmLocal * marksBlend;
       const rArmZ = idleArmR * (1 - marksBlend) + supportArmLocal * marksBlend;
-      const armElbow = 0.22 * (1 - marksBlend) + 0.06 * marksBlend;
+      const armElbow = 0.20 * (1 - marksBlend) + Math.min(0.32, armIK.elbowLocal) * marksBlend;
       const armSplay = 0.11 * (1 - marksBlend) + 0.04 * marksBlend;
 
-      // Natural head alignment looking slightly down the lane in MARKS/SET
-      const targetHeadWorldPitch = 0.04 * (1 - marksBlend) + (-0.55 * (1 - setBlend) + (-0.72) * setBlend) * marksBlend;
+      // Head relaxed looking slightly down lane in MARKS/SET
+      const targetHeadWorldPitch = 0.04 * (1 - marksBlend) + (-0.64 * (1 - setBlend) + (-0.78) * setBlend) * marksBlend;
       const headPitchLocal = targetHeadWorldPitch - torsoPitch;
 
       r.mesh.position.x = tf.x + fwdX * hipX;
@@ -4695,12 +5382,11 @@
       u.body.position.y = hipY;
       u.body.rotation.z = torsoPitch;
       u.chest.rotation.set(0, 0, 0);
-      u.headGroup.rotation.set(0, 0, Math.min(0.95, Math.max(-0.2, headPitchLocal)));
+      u.headGroup.rotation.set(0, 0, Math.min(1.05, Math.max(-0.2, headPitchLocal)));
 
       u.leftLeg.rotation.z = lHipLocal;   u.leftKnee.rotation.z = lIK.kneeLocal;   u.leftAnkle.rotation.z = lAnkleLocal;
       u.rightLeg.rotation.z = rHipLocal;  u.rightKnee.rotation.z = rIK.kneeLocal;  u.rightAnkle.rotation.z = rAnkleLocal;
 
-      // Positive X tilts LEFT arm outward (-Z); negative X tilts RIGHT arm outward (+Z)
       u.leftArm.rotation.set(armSplay, 0, lArmZ);   u.leftElbow.rotation.z = armElbow;
       u.rightArm.rotation.set(-armSplay, 0, rArmZ); u.rightElbow.rotation.z = armElbow;
 
@@ -4709,89 +5395,89 @@
     }
 
     // ------------------------------------------------------------------------
-    // PHASE 2: EXPLOSIVE 45° BLOCK CLEARANCE & TRIPLE-EXTENSION FIRST STEP (0.00s -> 0.42s)
+    // PHASE 2: EXPLOSIVE 42° BLOCK CLEARANCE & TRIPLE-EXTENSION FIRST STEP (0.00s -> 0.44s)
     // ------------------------------------------------------------------------
-    const pushDur = 0.42;
+    const pushDur = 0.44;
     const pushT = r.reactionTime !== null ? Math.min(1, r.timeSinceStart / pushDur) : 1.0;
 
     if (pushT < 1.0) {
       const snap = r._setSnapshot || {
-        hipX: -0.58, hipY: 0.71, torsoPitch: -1.70,
+        hipX: -0.60, hipY: 0.635, torsoPitch: -1.70,
         lHipLocal: 2.75, lKnee: -1.72, lAnkle: -0.05,
         rHipLocal: 2.15, rKnee: -1.35, rAnkle: -0.10,
-        lArmZ: 1.72, rArmZ: 1.72, armElbow: 0.06, headPitchLocal: 0.92
+        lArmZ: 1.72, rArmZ: 1.72, armElbow: 0.08, headPitchLocal: 0.92
       };
 
       const ext = smootherStep01(pushT);
       const liftArc = Math.sin(pushT * Math.PI);
       const fwdX = Math.cos(r.smoothHeading), fwdZ = -Math.sin(r.smoothHeading);
 
-      // Project center of mass explosively forward out of the pedals along a clean ~42° drive line
+      // Explosive forward projection out of pedals along ~42° drive line
       const hipX = snap.hipX * (1 - ext);
       r.mesh.position.x = tf.x + fwdX * hipX;
       r.mesh.position.z = tf.z + fwdZ * hipX;
 
-      const torsoPitch = snap.torsoPitch * (1 - ext) + (-0.74) * ext;
-      u.body.position.y = snap.hipY * (1 - ext) + 0.86 * ext + liftArc * 0.05;
+      const torsoPitch = snap.torsoPitch * (1 - ext) + (-0.76) * ext;
+      u.body.position.y = snap.hipY * (1 - ext) + 0.855 * ext + liftArc * 0.045;
       u.body.rotation.z = torsoPitch;
-      u.chest.rotation.set(0, -0.12 * ext, 0.03 * ext);
-      u.headGroup.rotation.set(0, 0, snap.headPitchLocal * (1 - ext) + 0.46 * ext);
+      u.chest.rotation.set(0, -0.14 * ext, 0.03 * ext);
+      u.headGroup.rotation.set(0, 0, snap.headPitchLocal * (1 - ext) + 0.44 * ext);
 
-      // Front (left) leg drives straight back into explosive triple extension (hip, knee, ankle straight diagonal line!)
-      u.leftLeg.rotation.z   = snap.lHipLocal * (1 - ext) + (-0.76) * ext;
-      u.leftKnee.rotation.z  = snap.lKnee * (1 - ext) + (-0.08) * ext;
-      u.leftAnkle.rotation.z = snap.lAnkle * (1 - ext) + (-0.42) * ext;
+      // Front (left) leg drives straight back into pure triple extension (hip-knee-ankle straight diagonal line!)
+      u.leftLeg.rotation.z   = snap.lHipLocal * (1 - ext) + (-0.80) * ext;
+      u.leftKnee.rotation.z  = snap.lKnee * (1 - ext) + (-0.06) * ext;
+      u.leftAnkle.rotation.z = snap.lAnkle * (1 - ext) + (-0.46) * ext;
 
-      // Rear (right) leg pulls swiftly forward with classic low-heel recovery skimming the track into piston knee drive
-      const lowSweepFold = Math.sin(pushT * Math.PI) * 0.56;
-      u.rightLeg.rotation.z   = snap.rHipLocal * (1 - ext) + 1.08 * ext;
-      u.rightKnee.rotation.z  = snap.rKnee * (1 - ext) + (-0.88) * ext - lowSweepFold;
-      u.rightAnkle.rotation.z = snap.rAnkle * (1 - ext) + 0.24 * ext;
+      // Rear (right) leg rips forward low over the track (classic toe-drag/low-heel sweep) into powerful knee punch
+      const lowSweepFold = Math.sin(pushT * Math.PI) * 0.62;
+      u.rightLeg.rotation.z   = snap.rHipLocal * (1 - ext) + 1.12 * ext;
+      u.rightKnee.rotation.z  = snap.rKnee * (1 - ext) + (-0.90) * ext - lowSweepFold;
+      u.rightAnkle.rotation.z = snap.rAnkle * (1 - ext) + 0.26 * ext;
 
-      // Aggressive opposing cheek-to-hip arm split (left drives forward-high, right rips back past hip)
-      u.leftArm.rotation.set(0.11, 0, snap.lArmZ * (1 - ext) + 1.24 * ext);
-      u.leftElbow.rotation.z = snap.armElbow * (1 - ext) + 1.56 * ext;
+      // Explosive opposing arm split (left drives forward-high above eye height, right rips straight back past hip!)
+      u.leftArm.rotation.set(0.11, 0, snap.lArmZ * (1 - ext) + 1.32 * ext);
+      u.leftElbow.rotation.z = snap.armElbow * (1 - ext) + 1.54 * ext;
 
-      u.rightArm.rotation.set(-0.11, 0, snap.rArmZ * (1 - ext) + (-1.12) * ext);
-      u.rightElbow.rotation.z = snap.armElbow * (1 - ext) + 0.88 * ext;
+      u.rightArm.rotation.set(-0.11, 0, snap.rArmZ * (1 - ext) + (-1.22) * ext);
+      u.rightElbow.rotation.z = snap.armElbow * (1 - ext) + 0.86 * ext;
 
-      // Exactly aligns with sin(PI/2) = +1 so transition into cyclic stride has zero jump!
       r.stridePhase = Math.PI * 0.5;
       return;
     }
 
     // ------------------------------------------------------------------------
-    // PHASE 3 & 4: ACCELERATION DRIVE RISE (0–32m) -> MAX VELOCITY & LACTIC TIE-UP
+    // PHASE 3 & 4: ACCELERATION DRIVE RISE (0–34m) -> MAX VELOCITY & LACTIC STRAIN
     // ------------------------------------------------------------------------
     const spd = r.speed;
-    const driveBlend = Math.pow(Math.max(0, 1 - r.dist / 32.0), 1.28);
-    // Low-drive starts with deeper horizontal push & slightly slower turnover, rising smoothly into elastic top-end whip
-    const cadenceBase = 1.44 + (1 - driveBlend) * 0.16;
+    const driveBlend = Math.pow(Math.max(0, 1 - r.dist / 34.0), 1.25);
+    const cadenceBase = 1.42 + (1 - driveBlend) * 0.18;
     const effectiveCadenceSpeed = Math.max(spd, 7.6 + driveBlend * 2.2);
     r.stridePhase += effectiveCadenceSpeed * cadenceBase * style.strideFreq * dt;
 
     const s = Math.sin(r.stridePhase);
     const c = Math.cos(r.stridePhase);
-    const amp = Math.min(1.16, Math.max(0.86, spd / 8.7));
+    const amp = Math.min(1.18, Math.max(0.86, spd / 8.6));
 
-    // Subtle late-race fatigue & lactic acid tie-up biomechanics
     const lacticStress = Math.max(0, Math.min(1, (r.lactic - 12.2) / 4.2));
     const fatigueStress = Math.max(0, Math.min(1, (r.fatigue - 76) / 24));
     const tieUp = Math.max(lacticStress, fatigueStress);
 
-    const dipExtra = r.dipLean > 0 ? -r.dipLean * 0.60 : 0;
-    const torsoPitch = -0.14 - driveBlend * 0.60 + style.uprightBias * 0.45 + tieUp * 0.065 + dipExtra;
+    const dipExtra = r.dipLean > 0 ? -r.dipLean * 0.62 : 0;
+    const torsoPitch = -0.12 - driveBlend * 0.64 + style.uprightBias * 0.45 + tieUp * 0.065 + dipExtra;
 
-    // Realistic vertical flight bounce: lower aggressive piston projection early, elastic higher flight at max velocity
-    const bounceAmp = 0.026 + (1 - driveBlend) * 0.032;
-    u.body.position.y = 0.99 - driveBlend * 0.125 + Math.abs(c) * bounceAmp * amp;
+    // Grounded vertical bounce: lower piston projection in drive phase, elastic sprint flight at max velocity
+    const bounceAmp = 0.024 + (1 - driveBlend) * 0.032;
+    u.body.position.y = 0.955 - driveBlend * 0.12 + Math.abs(c) * bounceAmp * amp;
     u.body.rotation.z = torsoPitch;
 
-    // Contralateral rib-cage twist opposing leg swing + subtle lateral pelvic sway
-    u.chest.rotation.set(s * 0.035 + tieUp * Math.sin(r.stridePhase * 0.5) * 0.04, -s * (0.125 + driveBlend * 0.04), 0.04 * (1 - driveBlend));
-    u.headGroup.rotation.set(tieUp * Math.sin(r.stridePhase * 0.5) * 0.035, tieUp * Math.sin(r.stridePhase * 0.5) * 0.055, -torsoPitch * 0.78 - tieUp * 0.14);
+    // Natural thoracic counter-rotation opposing leg swing
+    u.chest.rotation.set(s * 0.035 + tieUp * Math.sin(r.stridePhase * 0.5) * 0.04, -s * (0.13 + driveBlend * 0.04), 0.04 * (1 - driveBlend));
 
-    // Hurdle clearance form
+    // Gaze transitions smoothly from ~3m ahead during drive phase up to horizon at max velocity
+    const gazeAhead = -torsoPitch * (0.68 + (1 - driveBlend) * 0.18) - tieUp * 0.14;
+    u.headGroup.rotation.set(tieUp * Math.sin(r.stridePhase * 0.5) * 0.035, tieUp * Math.sin(r.stridePhase * 0.5) * 0.05, gazeAhead);
+
+    // Hurdle lead/trail clearance pose
     if (r.jumpY > 0.12) {
       u.body.rotation.z = -0.46;
       u.chest.rotation.set(0, 0.10, 0);
@@ -4803,25 +5489,22 @@
       return;
     }
 
-    // Dynamic Drive-to-Top-Speed Leg Kinematics (backside push early -> front-side high-knee whip late)
+    // Drive-to-Max-Velocity Leg Mechanics (backside push early -> high-knee front-side whip late)
     const evalLegAngles = (phase) => {
       const sp = Math.sin(phase);
       const cp = Math.cos(phase);
-      const liftGain = (1.06 + (1 - driveBlend) * 0.10 - tieUp * 0.08);
-      const pushGain = (0.70 + driveBlend * 0.18);
+      const liftGain = (1.06 + (1 - driveBlend) * 0.12 - tieUp * 0.08);
+      const pushGain = (0.72 + driveBlend * 0.20);
       const hip = (sp >= 0 ? sp * liftGain : sp * pushGain) * amp;
 
-      // Low-heel recovery during drive (less extreme tuck back, aggressive straight push-off)
-      // High-heel cycle at max velocity (deep heel fold to glute + fast cocked shin downward whip)
-      const swingFold = Math.max(0, cp) * (1.12 + (1 - driveBlend) * 0.44) * amp;
-      const frontCock = Math.max(0, sp) * (0.48 + (1 - driveBlend) * 0.28) * amp;
-      const stanceFlex = Math.max(0, -sp) * (0.10 + driveBlend * 0.06);
-      const knee = -Math.min(1.96, 0.08 + swingFold + frontCock + stanceFlex);
+      const swingFold = Math.max(0, cp) * (1.08 + (1 - driveBlend) * 0.50) * amp;
+      const frontCock = Math.max(0, sp) * (0.48 + (1 - driveBlend) * 0.30) * amp;
+      const stanceFlex = Math.max(0, -sp) * (0.08 + driveBlend * 0.06);
+      const knee = -Math.min(1.98, 0.08 + swingFold + frontCock + stanceFlex);
 
-      // Dorsiflexed toes-up during front swing; active toe-off plantarflexion during rear extension
       const ankle = sp > 0
-        ? (0.24 + (1 - driveBlend) * 0.08) * sp
-        : -(0.34 + driveBlend * 0.10) * Math.max(0, -sp) * Math.max(0, -cp);
+        ? (0.26 + (1 - driveBlend) * 0.08) * sp
+        : -(0.36 + driveBlend * 0.10) * Math.max(0, -sp) * Math.max(0, -cp);
       return { hip, knee, ankle };
     };
 
@@ -4830,8 +5513,8 @@
     u.leftLeg.rotation.z = lAngles.hip;   u.leftKnee.rotation.z = lAngles.knee;   u.leftAnkle.rotation.z = lAngles.ankle;
     u.rightLeg.rotation.z = rAngles.hip;  u.rightKnee.rotation.z = rAngles.knee;  u.rightAnkle.rotation.z = rAngles.ankle;
 
-    // Cheek-to-hip sprint arm action with outward shoulder splay (+X left, -X right) so elbows never clip torso
-    const armGain = 1.06 + driveBlend * 0.20;
+    // Cheek-to-hip arm drive with 'ZYX' outward shoulder splay keeping arms parallel outside torso
+    const armGain = 1.08 + driveBlend * 0.22;
     const lArmSwing = s * amp * armGain;
     const rArmSwing = -s * amp * armGain;
     const armSplayOut = 0.10 + tieUp * 0.05;
@@ -4841,10 +5524,10 @@
       u.rightArm.rotation.set(-0.11, 0, -1.04); u.rightElbow.rotation.z = 0.26;
     } else {
       u.leftArm.rotation.set(armSplayOut, 0, lArmSwing);
-      u.leftElbow.rotation.z = (lArmSwing >= 0 ? (1.26 + lArmSwing * 0.34) : (1.14 + lArmSwing * 0.26)) - tieUp * 0.14;
+      u.leftElbow.rotation.z = (lArmSwing >= 0 ? (1.26 + lArmSwing * 0.34) : (1.10 + lArmSwing * 0.28)) - tieUp * 0.14;
 
       u.rightArm.rotation.set(-armSplayOut, 0, rArmSwing);
-      u.rightElbow.rotation.z = (rArmSwing >= 0 ? (1.26 + rArmSwing * 0.34) : (1.14 + rArmSwing * 0.26)) - tieUp * 0.14;
+      u.rightElbow.rotation.z = (rArmSwing >= 0 ? (1.26 + rArmSwing * 0.34) : (1.10 + rArmSwing * 0.28)) - tieUp * 0.14;
     }
   }
 
@@ -4872,9 +5555,9 @@
         else { camera.position.lerp(targetCamPos, 0.06); cameraSmoothLook.lerp(targetLookPos, 0.06); }
         camera.lookAt(cameraSmoothLook);
       } else {
-        // Framed so the sunlit finish straight, infield arenas, cauldron & Jumbotron shine cleanly to the right of the left Home card
-        const targetCamPos = new THREE.Vector3(41 + Math.sin(t) * 8.0, 14.6 + Math.cos(t * 0.7) * 1.0, 41 + Math.cos(t) * 4.0);
-        const targetLookPos = new THREE.Vector3(-12, 2.2, -6);
+        // Framed cleanly across the sunlit championship finish line, wind meter, live ranking board, infield pits & stadium bowl
+        const targetCamPos = new THREE.Vector3(41 + Math.sin(t) * 8.0, 14.4 + Math.cos(t * 0.7) * 1.0, 41 + Math.cos(t) * 4.0);
+        const targetLookPos = new THREE.Vector3(-8, 2.2, -4);
         if (snapHome || !cameraSmoothLook) { camera.position.copy(targetCamPos); cameraSmoothLook = targetLookPos.clone(); }
         else { camera.position.lerp(targetCamPos, 0.06); cameraSmoothLook.lerp(targetLookPos, 0.06); }
         camera.lookAt(cameraSmoothLook);
@@ -4890,8 +5573,9 @@
       const finTf = getTrackTransform(activeEvent, midLane, activeEvent.distance);
       const fwdX = Math.cos(finTf.heading), fwdZ = -Math.sin(finTf.heading);
       const sideX = Math.sin(finTf.heading), sideZ = Math.cos(finTf.heading);
-      camera.position.set(finTf.x + fwdX * 0.06 - sideX * 11.2, finTf.y + 2.65, finTf.z + fwdZ * 0.06 - sideZ * 11.2);
-      camera.lookAt(finTf.x - fwdX * 0.12, finTf.y + 1.05, finTf.z - fwdZ * 0.12);
+      // Positioned cleanly on the infield side looking flat across the finish tape (zero posts blocking!)
+      camera.position.set(finTf.x + fwdX * 0.04 - sideX * 11.4, finTf.y + 2.55, finTf.z + fwdZ * 0.04 - sideZ * 11.4);
+      camera.lookAt(finTf.x - fwdX * 0.06, finTf.y + 1.05, finTf.z - fwdZ * 0.06);
       if (Math.abs(camera.fov - 34) > 0.1) { camera.fov = 34; camera.updateProjectionMatrix(); }
       return;
     }
@@ -5117,7 +5801,10 @@
           const ev = EVENTS.find(e => e.id === msg.eventId);
           if (ev) { activeEvent = ev; refreshJumbotronText(); }
           if (msg.weatherId) applyStadiumWeather(msg.weatherId);
-          if (msg.compLevel) activeCompLevel = msg.compLevel;
+          if (msg.compLevel) {
+            activeCompLevel = Math.max(1, Math.min(5, Number(msg.compLevel) || 5));
+            renderCompLevelUI();
+          }
         }
         if (msg.type === 'HELLO') sendOnlineReliable({ type: 'HELLO_ACK', name: playerProfile.p1Name, athleteId: selectedAthlete.id });
         updateLobbyMatchupUI();
@@ -5132,26 +5819,38 @@
         }
       } else if (msg.type === 'EVENT_UPDATE') {
         if (msg.eventId) { const ev = EVENTS.find(e => e.id === msg.eventId); if (ev) { activeEvent = ev; refreshJumbotronText(); } }
-        if (msg.compLevel) activeCompLevel = Number(msg.compLevel);
+        if (msg.compLevel) {
+          activeCompLevel = Math.max(1, Math.min(5, Number(msg.compLevel) || 5));
+          renderCompLevelUI();
+        }
         updateHomeScreenUI();
       } else if (msg.type === 'LAUNCH_RACE') {
         if (msg.eventId) { const ev = EVENTS.find(e => e.id === msg.eventId); if (ev) { activeEvent = ev; refreshJumbotronText(); } }
-        if (msg.compLevel) activeCompLevel = Number(msg.compLevel);
+        if (msg.compLevel) {
+          activeCompLevel = Math.max(1, Math.min(5, Number(msg.compLevel) || 5));
+          renderCompLevelUI();
+        }
         if (msg.weatherId) applyStadiumWeather(msg.weatherId);
         if (msg.hostAthleteId) onlineState.remoteAthleteId = msg.hostAthleteId;
         if (msg.hostName) onlineState.remoteName = msg.hostName;
         enterInGameUI();
         setupRaceScene();
       } else if (msg.type === 'GUN_SCHEDULE') {
-        if (raceState === 'IDLE') scheduleSynchronizedGun(msg.marksAtSynced, msg.setAtSynced, msg.gunAtSynced);
+        if (raceState === 'IDLE') {
+          scheduleSynchronizedGun(msg.marksAtSynced, msg.setAtSynced, msg.gunAtSynced);
+        }
       } else if (msg.type === 'FALSE_START') {
-        if (raceState !== 'FALSE_START') triggerFalseStart(player2Runner || playerRunner, true, msg.earlySec ?? 0.085);
+        if (raceState !== 'FALSE_START') {
+          triggerFalseStart(player2Runner || playerRunner, true, typeof msg.earlySec === 'number' ? msg.earlySec : null);
+        }
       } else if (msg.type === 'FINISH_REPORT') {
         if (player2Runner) {
           player2Runner.finishTime = msg.finishTime;
           player2Runner.reactionTime = msg.reactionTime || player2Runner.reactionTime;
           player2Runner.remotePeakCps = msg.peakCps || 0;
-          if (playerRunner && playerRunner.finishTime !== null && raceState === 'RUNNING') finishRace();
+          if (playerRunner && playerRunner.finishTime !== null && raceState === 'RUNNING') {
+            finishRace();
+          }
         }
       }
     });
@@ -5159,7 +5858,10 @@
     conn.on('close', () => {
       onlineState.connected = false;
       clearInterval(onlineState.pingTimer);
-      document.getElementById('online-conn-badge').textContent = 'Not connected';
+      const badge = document.getElementById('online-conn-badge');
+      badge.textContent = 'Not connected';
+      badge.className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-white/15';
+      document.getElementById('online-status-text').textContent = 'Opponent disconnected.';
       updateLobbyMatchupUI();
       updateHomeScreenUI();
       showToast('Opponent disconnected.');
@@ -5167,24 +5869,31 @@
   }
 
   // ============================================================================
-  // 10. LIVE HUD, RESULTS & SCREEN NAVIGATION
+  // 10. HUD, LAYOUT SYNC, RESULTS & HOME SCREEN
   // ============================================================================
   function syncHudLayoutOffsets() {
-    const header = document.getElementById('hud-header');
-    if (!header) return;
-    const h = header.offsetHeight || 60;
-    document.documentElement.style.setProperty('--hud-top-offset', `${h + 12}px`);
+    const hdr = document.getElementById('hud-header');
+    if (!hdr) return;
+    const bottom = Math.ceil(hdr.getBoundingClientRect().bottom + 8);
+    document.documentElement.style.setProperty('--hud-top-offset', `${Math.max(68, bottom)}px`);
+  }
+
+  function setHudPointerState(enabled) {
+    ['btn-camera', 'btn-sound', 'btn-home', 'tap-left', 'btn-action', 'tap-right'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.pointerEvents = enabled ? 'auto' : 'none';
+    });
   }
 
   function updateSoundButtonIcons() {
     const onIcon = document.getElementById('sound-icon-on');
     const offIcon = document.getElementById('sound-icon-off');
+    const setVal = document.getElementById('set-sound-val');
     if (onIcon) onIcon.classList.toggle('hidden', !AudioFX.enabled);
     if (offIcon) offIcon.classList.toggle('hidden', AudioFX.enabled);
-    const val = document.getElementById('set-sound-val');
-    if (val) {
-      val.textContent = AudioFX.enabled ? 'On' : 'Muted';
-      val.className = `text-xs font-bold mt-0.5 ${AudioFX.enabled ? 'text-emerald-300' : 'text-slate-400'}`;
+    if (setVal) {
+      setVal.textContent = AudioFX.enabled ? 'On' : 'Muted';
+      setVal.className = `text-xs font-bold mt-0.5 ${AudioFX.enabled ? 'text-emerald-300' : 'text-slate-400'}`;
     }
   }
 
@@ -5192,8 +5901,6 @@
     document.getElementById('hud-event-name').textContent = activeEvent.name.toUpperCase();
     const venueTag = document.getElementById('hud-venue-tag');
     const venueDot = document.getElementById('venue-dot');
-    const modeTag = document.getElementById('hud-mode-tag');
-
     if (activeEvent.isIndoor) {
       venueTag.textContent = activeEvent.maxBankDeg > 0 ? 'Indoor 200m' : 'Indoor 60m';
       venueTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30';
@@ -5204,108 +5911,142 @@
       venueDot.className = 'w-2.5 h-2.5 rounded-full bg-[#f05423] shrink-0';
     }
 
-    if (playMode === 'ONLINE' && onlineState.connected) {
-      modeTag.textContent = `Room ${onlineState.roomCode}`;
-      modeTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40';
-      document.getElementById('p2-telemetry-hud').classList.remove('hidden');
-      document.getElementById('p2-telem-title').textContent = onlineState.remoteName || 'Opponent';
+    const modeTag = document.getElementById('hud-mode-tag');
+    const isOnlineMatch = (playMode === 'ONLINE' && onlineState.connected);
+    if (isOnlineMatch) {
+      modeTag.textContent = `1v1 • ${onlineState.roomCode}`;
+      modeTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 border border-emerald-400/35';
     } else {
       modeTag.textContent = 'Solo';
       modeTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35';
-      document.getElementById('p2-telemetry-hud').classList.add('hidden');
     }
 
     const startAth = activeEvent.isRelay ? relayLineup[0] : selectedAthlete;
     const laneNum = playerRunner ? playerRunner.lane + 1 : 4;
-    document.getElementById('p1-telem-title').textContent = playerProfile.p1Name;
-    document.getElementById('hud-athlete-label').textContent = `${playerProfile.p1Name} (${startAth.name}) • Lane ${laneNum}`;
+    document.getElementById('hud-athlete-label').textContent = activeEvent.isRelay
+      ? `Leg 1/${activeEvent.legs}: ${startAth.name} • Lane ${laneNum}`
+      : `${playerProfile.p1Name} (${startAth.name}) • Lane ${laneNum}`;
 
-    const bestPr = playerStats.bestTimes?.[activeEvent.id];
-    document.getElementById('hud-pr-tag').textContent = bestPr ? `PB ${bestPr.toFixed(2)}s` : 'PB --';
+    document.getElementById('p1-telem-title').textContent = playerProfile.p1Name;
+    const p2Panel = document.getElementById('p2-telemetry-hud');
+    if (p2Panel) {
+      p2Panel.classList.toggle('hidden', !isOnlineMatch);
+      document.getElementById('p2-telem-title').textContent = onlineState.remoteName || 'Opponent';
+    }
+
+    const bestEv = playerStats.bestTimes?.[activeEvent.id];
+    document.getElementById('hud-pr-tag').textContent = bestEv ? `PB ${bestEv.toFixed(2)}s` : 'PB --';
 
     const specialBox = document.getElementById('hud-special-box');
     const actionLbl = document.getElementById('action-label');
     if (activeEvent.hurdles) {
       specialBox.classList.remove('hidden');
       document.getElementById('hud-special-title').textContent = 'Hurdles';
-      actionLbl.textContent = 'HURDLE JUMP';
       document.getElementById('hud-special-sub').textContent = `0 / ${activeEvent.hurdles.count} cleared`;
+      actionLbl.textContent = 'HURDLE JUMP';
     } else if (activeEvent.isRelay) {
       specialBox.classList.remove('hidden');
+      document.getElementById('hud-special-title').textContent = `Leg 1/${activeEvent.legs} (${getRelayLegDistance(activeEvent, 1)}m)`;
+      document.getElementById('hud-special-sub').textContent = `Zone in ${Math.max(0, getRelayZoneCenter(activeEvent, 1) - 10).toFixed(0)}m`;
       actionLbl.textContent = 'PASS BATON';
-      document.getElementById('hud-special-title').textContent = `Leg 1/${activeEvent.legs}`;
-      document.getElementById('hud-special-sub').textContent = `Zone in ${getRelayZoneCenter(activeEvent, 1) - 10}m`;
     } else {
       specialBox.classList.add('hidden');
       actionLbl.textContent = 'FINISH DIP';
     }
-    syncHudLayoutOffsets();
+
+    const radar = document.getElementById('hud-radar-bar');
+    if (radar) {
+      radar.innerHTML = runners.map(r => {
+        const col = r.isPlayer ? '#f05423' : r.isOnlineRemote ? '#38bdf8' : 'rgba(226,232,240,0.65)';
+        const sz = (r.isPlayer || r.isOnlineRemote) ? 7 : 5;
+        return `<span data-radar-lane="${r.lane}" style="position:absolute;top:50%;left:0%;width:${sz}px;height:${sz}px;border-radius:999px;background:${col};transform:translate(-50%,-50%);z-index:${r.isPlayer ? 3 : r.isOnlineRemote ? 2 : 1};"></span>`;
+      }).join('');
+    }
   }
 
   function updateHudLive() {
-    if (gameMode === 'HOME' || !playerRunner) return;
+    if (!playerRunner || gameMode === 'HOME') return;
 
     document.getElementById('hud-timer').textContent = raceTime.toFixed(2);
     document.getElementById('hud-dist').textContent = `${Math.min(activeEvent.distance, playerRunner.dist).toFixed(1)}m`;
     document.getElementById('hud-speed').textContent = `${playerRunner.speed.toFixed(1)} m/s`;
 
-    let rank = 1;
-    for (const r of runners) {
-      if (r === playerRunner) continue;
-      if (r.finishTime !== null && playerRunner.finishTime !== null) { if (r.finishTime < playerRunner.finishTime) rank++; }
-      else if (r.finishTime !== null) rank++;
-      else if (playerRunner.finishTime === null && r.dist > playerRunner.dist) rank++;
-    }
-    document.getElementById('hud-pos').textContent = `${rank}/${runners.length}`;
+    const rankOf = (target) => {
+      let rank = 1;
+      for (const r of runners) {
+        if (r === target) continue;
+        if (r.finishTime !== null && target.finishTime !== null) { if (r.finishTime < target.finishTime) rank++; }
+        else if (r.finishTime !== null) rank++;
+        else if (target.finishTime === null && r.dist > target.dist) rank++;
+      }
+      return rank;
+    };
 
+    document.getElementById('hud-pos').textContent = `${rankOf(playerRunner)}/${runners.length}`;
     document.getElementById('hud-cps').textContent = `${currentCps.toFixed(1)} /s`;
     document.getElementById('bar-cps').style.width = `${Math.min(100, (currentCps / 15) * 100).toFixed(1)}%`;
 
     document.getElementById('hud-lactic').textContent = playerRunner.lactic.toFixed(1);
-    document.getElementById('bar-lactic').style.width = `${Math.min(100, Math.max(0, ((playerRunner.lactic - 1.0) / 16.0) * 100)).toFixed(1)}%`;
+    const lacticPct = Math.min(100, Math.max(0, ((playerRunner.lactic - 1.0) / 16.0) * 100));
+    document.getElementById('bar-lactic').style.width = `${lacticPct.toFixed(1)}%`;
 
     const fatPct = Math.min(100, Math.max(0, Math.round(playerRunner.fatigue)));
     document.getElementById('hud-fatigue').textContent = `${fatPct}%`;
     document.getElementById('bar-fatigue').style.width = `${fatPct}%`;
 
+    // Lactic tunnel-vision vignette & high-lactic badge
+    const lacticOverlay = document.getElementById('lactic-fx-overlay');
     const warnBadge = document.getElementById('hud-lactic-warn');
-    if (warnBadge) warnBadge.classList.toggle('hidden', !(playerRunner.lactic >= 13.5 || playerRunner.fatigue >= 80));
-
-    const lacticIntensity = raceState === 'RUNNING' ? Math.pow(Math.max(0, Math.min(1, (playerRunner.lactic - 13.8) / 3.2)), 2) : 0;
-    document.getElementById('lactic-fx-overlay').style.opacity = (lacticIntensity * 0.72).toFixed(2);
-
-    const radar = document.getElementById('hud-radar-bar');
-    if (radar && runners.length) {
-      radar.innerHTML = runners.map(r => {
-        const pct = Math.min(96, Math.max(2, (r.dist / activeEvent.distance) * 94));
-        const col = r.isPlayer ? '#f05423' : r.isOnlineRemote ? '#38bdf8' : 'rgba(255,255,255,0.45)';
-        return `<span style="left:${pct.toFixed(1)}%;background:${col}" class="absolute top-0 bottom-0 w-1.5 rounded-full"></span>`;
-      }).join('');
+    if (warnBadge) warnBadge.classList.toggle('hidden', !(raceState === 'RUNNING' && (playerRunner.lactic >= 13.5 || playerRunner.fatigue >= 80)));
+    if (lacticOverlay) {
+      if (raceState === 'RUNNING') {
+        const lRatio = Math.max(0, Math.min(1, (playerRunner.lactic - 13.8) / 3.2));
+        const fRatio = Math.max(0, Math.min(1, (playerRunner.fatigue - 82) / 18));
+        const intensity = Math.max(lRatio, fRatio);
+        lacticOverlay.style.opacity = (intensity * intensity * 0.85).toFixed(3);
+      } else {
+        lacticOverlay.style.opacity = '0';
+      }
     }
 
-    if (player2Runner && !document.getElementById('p2-telemetry-hud').classList.contains('hidden')) {
-      let r2 = 1;
-      for (const r of runners) { if (r !== player2Runner && r.dist > player2Runner.dist) r2++; }
-      document.getElementById('p2-hud-pos').textContent = `${r2}/${runners.length}`;
+    // Mini field radar dots
+    const radar = document.getElementById('hud-radar-bar');
+    if (radar) {
+      const distMax = Math.max(1, activeEvent.distance);
+      for (let i = 0; i < runners.length; i++) {
+        const r = runners[i];
+        const dot = radar.querySelector(`[data-radar-lane="${r.lane}"]`);
+        if (dot) dot.style.left = `${Math.min(100, Math.max(0, (r.dist / distMax) * 100)).toFixed(1)}%`;
+      }
+    }
+
+    // Remote online opponent live telemetry
+    if (player2Runner && playMode === 'ONLINE' && onlineState.connected) {
+      document.getElementById('p2-hud-pos').textContent = `${rankOf(player2Runner)}/${runners.length}`;
       document.getElementById('p2-hud-dist').textContent = `${Math.min(activeEvent.distance, player2Runner.dist).toFixed(1)}m`;
       document.getElementById('p2-hud-speed').textContent = `${player2Runner.speed.toFixed(1)} m/s`;
     }
 
+    // Hurdle / Relay live status & action label
     const actionLbl = document.getElementById('action-label');
     if (activeEvent.hurdles) {
       actionLbl.textContent = playerRunner.nextHurdleIdx >= activeEvent.hurdles.count ? 'FINISH DIP' : 'HURDLE JUMP';
       document.getElementById('hud-special-sub').textContent = `${playerRunner.nextHurdleIdx} / ${activeEvent.hurdles.count} cleared`;
     } else if (activeEvent.isRelay) {
-      document.getElementById('hud-special-title').textContent = `Leg ${playerRunner.currentLeg}/${activeEvent.legs}`;
+      const curLegDist = getRelayLegDistance(activeEvent, playerRunner.currentLeg);
+      document.getElementById('hud-special-title').textContent = `Leg ${playerRunner.currentLeg}/${activeEvent.legs} (${curLegDist}m)`;
       if (playerRunner.currentLeg < activeEvent.legs) {
         actionLbl.textContent = 'PASS BATON';
         const nextZone = getRelayZoneCenter(activeEvent, playerRunner.currentLeg);
         const distToZone = Math.max(0, (nextZone - 10) - playerRunner.dist);
         const inZone = playerRunner.dist >= nextZone - 10.5 && playerRunner.dist <= nextZone + 10.5;
-        document.getElementById('hud-special-sub').textContent = inZone ? 'In zone - tap Pass!' : `Zone in ${distToZone.toFixed(0)}m`;
+        const gap = playerRunner.receiverMesh ? (playerRunner.receiverDist - playerRunner.dist) : 99;
+        if (inZone && gap <= 3.2) document.getElementById('hud-special-sub').textContent = 'Tap Pass Baton now!';
+        else if (inZone) document.getElementById('hud-special-sub').textContent = `In zone • ${Math.max(0, gap).toFixed(1)}m gap`;
+        else document.getElementById('hud-special-sub').textContent = `Zone in ${distToZone.toFixed(0)}m`;
       } else {
         actionLbl.textContent = 'FINISH DIP';
-        document.getElementById('hud-special-sub').textContent = 'Anchor leg - sprint home';
+        document.getElementById('hud-special-sub').textContent = 'Anchor leg — finish strong';
       }
     }
   }
@@ -5313,7 +6054,13 @@
   function finishRace() {
     if (raceState === 'FINISHED') return;
     raceState = 'FINISHED';
-    if (camera) { camera.fov = 52; camera.updateProjectionMatrix(); }
+
+    document.getElementById('lactic-fx-overlay').style.opacity = '0';
+    document.getElementById('lactic-fx-overlay').style.transform = 'scale(1)';
+    document.getElementById('speed-lines-overlay').style.opacity = '0';
+    document.getElementById('hud-lactic-warn').classList.add('hidden');
+    const canvasWrap = document.getElementById('canvas-container');
+    if (canvasWrap) { canvasWrap.style.filter = ''; canvasWrap.style.transform = ''; }
 
     for (const r of runners) {
       if (r.finishTime === null) {
@@ -5327,30 +6074,46 @@
 
     playerStats.races += 1;
     if (playerPos === 1) playerStats.wins += 1;
-    const prevBest = playerStats.bestTimes?.[activeEvent.id];
-    const isNewPR = !prevBest || playerRunner.finishTime < prevBest;
-    if (isNewPR) {
-      playerStats.bestTimes = playerStats.bestTimes || {};
+    const prevBest = playerStats.bestTimes[activeEvent.id];
+    if (playerRunner && (!prevBest || playerRunner.finishTime < prevBest)) {
       playerStats.bestTimes[activeEvent.id] = Number(playerRunner.finishTime.toFixed(2));
     }
     savePlayerStats();
 
+    redrawLiveLeaderboard(activeFinishComplex);
+
     const tier = COMPETITION_LEVELS.find(c => c.level === activeCompLevel) || COMPETITION_LEVELS[4];
+    const basePurse = 65;
     const podiumBonus = playerPos === 1 ? 85 : playerPos === 2 ? 55 : playerPos === 3 ? 35 : 15;
-    const earned = Math.round((65 + podiumBonus) * tier.rewardMult);
+    const earned = Math.round((basePurse + podiumBonus) * tier.rewardMult);
+
     rosterState.credits += earned;
     saveRosterState();
     updateHomeScreenUI();
 
-    document.getElementById('res-event-title').textContent = `${activeEvent.name.toUpperCase()} • ${tier.name.toUpperCase()}${isNewPR ? ' (PB)' : ''}`;
-    document.getElementById('res-wind-bank').textContent = activeEvent.isIndoor ? 'Indoor Arena' : `Wind: ${currentWind >= 0 ? '+' : ''}${currentWind.toFixed(1)} m/s`;
+    document.getElementById('res-event-title').textContent = `${activeEvent.name.toUpperCase()} • ${tier.short.toUpperCase()}`;
+    document.getElementById('res-wind-bank').textContent = activeEvent.isIndoor
+      ? (activeEvent.maxBankDeg > 0 ? `Indoor • ${activeEvent.maxBankDeg}° bank` : 'Indoor')
+      : `Wind: ${currentWind >= 0 ? '+' : ''}${currentWind.toFixed(1)} m/s`;
 
-    const tbody = document.getElementById('results-tbody');
-    tbody.innerHTML = ranked.map((r, idx) => {
+    document.getElementById('results-tbody').innerHTML = ranked.map((r, idx) => {
       let label = `${r.athlete.name} (${r.athlete.country})`;
-      if (r.isPlayer) label = `${playerProfile.p1Name} • ${r.athlete.name}`;
-      else if (r.isOnlineRemote) label = `${onlineState.remoteName} • ${r.athlete.name}`;
-      const rowCls = r.isPlayer ? 'bg-amber-500/15 font-extrabold text-amber-200' : r.isOnlineRemote ? 'bg-sky-500/15 font-extrabold text-sky-200' : 'text-slate-200';
+      if (activeEvent.isRelay) {
+        const legCount = activeEvent.legs || 4;
+        const squad = (r.isPlayer ? relayLineup : (r.relaySquad || Array.from({ length: legCount }, () => r.athlete))).slice(0, legCount);
+        const names = legCount <= 4 ? squad.map(a => a.name).join(', ') : squad.map(a => a.name.split(' ').pop()).join(', ');
+        label = r.isPlayer ? `${playerProfile.p1Name} • ${names}` : names;
+      } else if (r.isPlayer) {
+        label = `${playerProfile.p1Name} • ${r.athlete.name}`;
+      } else if (r.isOnlineRemote) {
+        label = `${onlineState.remoteName || 'Opponent'} • ${r.athlete.name}`;
+      }
+      const rowCls = r.isPlayer
+        ? 'bg-amber-500/15 font-bold text-amber-200'
+        : r.isOnlineRemote
+          ? 'bg-sky-500/15 font-bold text-sky-200'
+          : 'text-slate-200';
+      const cpsVal = r.isPlayer ? peakCps.toFixed(1) : r.isOnlineRemote ? (r.remotePeakCps || 0).toFixed(1) : '—';
       return `
         <tr class="${rowCls}">
           <td class="py-1.5 font-mono-num">${idx + 1}</td>
@@ -5358,16 +6121,16 @@
           <td class="py-1.5">${label}</td>
           <td class="py-1.5 text-right font-mono-num">${r.finishTime.toFixed(2)}s</td>
           <td class="py-1.5 text-right font-mono-num">${(r.reactionTime || 0.145).toFixed(3)}</td>
-          <td class="py-1.5 text-right font-mono-num">${r.isPlayer ? peakCps.toFixed(1) : r.isOnlineRemote ? (r.remotePeakCps || 0).toFixed(1) : '—'}</td>
+          <td class="py-1.5 text-right font-mono-num">${cpsVal}</td>
         </tr>
       `;
     }).join('');
 
     const avgCps = cpsSamples.length ? cpsSamples.reduce((a, b) => a + b, 0) / cpsSamples.length : 0;
     document.getElementById('res-avg-cps').textContent = `${avgCps.toFixed(1)} /s`;
-    document.getElementById('res-peak-lactic').textContent = `${playerRunner.peakLactic.toFixed(1)} mmol/L`;
-    document.getElementById('res-end-fatigue').textContent = `${Math.round(playerRunner.fatigue)}%`;
-    document.getElementById('res-credits-breakdown').textContent = `${ordinal(playerPos)} place • ${tier.diff} (${tier.rewardMult}x)`;
+    document.getElementById('res-peak-lactic').textContent = `${(playerRunner?.peakLactic || 1.2).toFixed(1)} mmol/L`;
+    document.getElementById('res-end-fatigue').textContent = `${Math.round(playerRunner?.fatigue || 0)}%`;
+    document.getElementById('res-credits-breakdown').textContent = `${ordinal(playerPos)} place • ${tier.short} (${tier.rewardMult}x)`;
     document.getElementById('res-credits-earned').textContent = `+${earned}`;
 
     document.getElementById('results-modal').classList.remove('hidden');
@@ -5381,11 +6144,7 @@
   }
 
   function updateHomeScreenUI() {
-    const tier = COMPETITION_LEVELS.find(c => c.level === activeCompLevel) || COMPETITION_LEVELS[4];
     const startAth = activeEvent.isRelay ? relayLineup[0] : selectedAthlete;
-
-    document.getElementById('home-venue-status').textContent = activeEvent.isIndoor ? 'Indoor Arena • 200m' : 'Olympic Stadium';
-    document.getElementById('home-diff-pill').textContent = tier.diff;
     document.getElementById('home-active-summary').textContent = `${activeEvent.name} • ${startAth.name} (${startAth.country})`;
     document.getElementById('home-play-sub').textContent = `${activeEvent.name} • ${activeEvent.isIndoor ? 'Indoor' : 'Outdoor 400m'}`;
     document.getElementById('home-athletes-sub').textContent = `${rosterState.unlockedIds.length} / ${ATHLETES.length} unlocked`;
@@ -5431,7 +6190,7 @@
     };
 
     const dlg = document.getElementById('setup-dialog');
-    dlg.classList.remove('max-w-[1000px]', 'max-w-[980px]', 'max-w-[740px]', 'max-w-[1020px]', 'max-w-[760px]');
+    dlg.classList.remove('max-w-[980px]', 'max-w-[740px]', 'max-w-[1020px]', 'max-w-[760px]');
     dlg.classList.add(widths[section] || 'max-w-[980px]');
 
     Object.keys(panels).forEach(k => panels[k].classList.toggle('hidden', k !== section));
@@ -5463,6 +6222,11 @@
     document.getElementById('setup-modal').classList.remove('hidden');
   }
 
+  function closeSetupModal() {
+    document.getElementById('setup-modal').classList.add('hidden');
+    updateHomeScreenUI();
+  }
+
   function enterInGameUI() {
     gameMode = playMode;
     clearOccluderHitStates();
@@ -5474,9 +6238,11 @@
     document.getElementById('title-overlay').classList.add('opacity-0', 'pointer-events-none');
     document.getElementById('setup-modal').classList.add('hidden');
     document.getElementById('results-modal').classList.add('hidden');
+    document.getElementById('photo-finish-pip').classList.add('hidden');
     document.getElementById('hud-header').classList.remove('opacity-0');
     document.getElementById('telemetry-hud').classList.remove('opacity-0');
     document.getElementById('hud-footer').classList.remove('opacity-0');
+    setHudPointerState(true);
     syncHudLayoutOffsets();
     setTimeout(syncHudLayoutOffsets, 60);
   }
@@ -5502,6 +6268,7 @@
     document.getElementById('telemetry-hud').classList.add('opacity-0');
     document.getElementById('p2-telemetry-hud').classList.add('hidden');
     document.getElementById('hud-footer').classList.add('opacity-0');
+    setHudPointerState(false);
     document.getElementById('title-overlay').classList.remove('opacity-0', 'pointer-events-none');
     updateHomeScreenUI();
     focusCameraOnPlayer(true);
@@ -5533,6 +6300,8 @@
       if (activeRelaySlotIdx >= (activeEvent.legs || 4)) activeRelaySlotIdx = 0;
       applyVenueLighting(activeEvent.isIndoor);
       refreshJumbotronText();
+      activeFinishComplex = pickActiveFinishComplex();
+      redrawLiveLeaderboard(activeFinishComplex);
       renderEventGrid();
       renderRelayLineupPanel();
       updateHomeScreenUI();
@@ -5549,14 +6318,22 @@
     });
   }
 
-  function renderCompLevelUI() {
+  function renderCompLevelUI(skipThumb = false) {
     const tier = COMPETITION_LEVELS.find(c => c.level === activeCompLevel) || COMPETITION_LEVELS[4];
-    document.getElementById('comp-level-badge').textContent = `${tier.diff} • ${tier.short}`;
-    document.getElementById('comp-level-desc').textContent = tier.desc;
+    const badge = document.getElementById('comp-level-badge');
+    const desc = document.getElementById('comp-level-desc');
+    const thumb = document.getElementById('comp-seg-thumb');
+    if (badge) badge.textContent = tier.name;
+    if (desc) desc.textContent = tier.desc;
+    if (thumb && !skipThumb) {
+      thumb.style.transform = `translateX(${(tier.level - 1) * 100}%)`;
+    }
     document.querySelectorAll('#comp-seg-strip .comp-seg-btn').forEach(btn => {
-      const isActive = Number(btn.dataset.lvl) === activeCompLevel;
-      btn.className = `comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center ${
-        isActive ? 'bg-[#f05423] text-white font-black' : 'bg-transparent text-slate-300 hover:bg-white/10'
+      const isActive = Number(btn.dataset.lvl) === tier.level;
+      btn.setAttribute('aria-checked', isActive ? 'true' : 'false');
+      btn.tabIndex = isActive ? 0 : -1;
+      btn.className = `comp-seg-btn text-center flex items-center justify-center text-[10px] sm:text-xs ${
+        isActive ? 'text-white font-extrabold' : 'text-slate-300 hover:text-white font-semibold'
       }`;
     });
   }
@@ -5825,10 +6602,17 @@
     document.getElementById('btn-home-athletes').addEventListener('click', () => openHomeSubmenu('athletes'));
     document.getElementById('btn-home-settings').addEventListener('click', () => openHomeSubmenu('settings'));
 
-    document.getElementById('close-setup').addEventListener('click', () => {
-      document.getElementById('setup-modal').classList.add('hidden');
-      updateHomeScreenUI();
+    // Exit windows by tapping the dark outer margin backdrop (no Back button!)
+    const setupModal = document.getElementById('setup-modal');
+    setupModal.addEventListener('click', (e) => {
+      if (e.target === setupModal) closeSetupModal();
     });
+    const resultsModal = document.getElementById('results-modal');
+    resultsModal.addEventListener('click', (e) => {
+      if (e.target === resultsModal) returnToHomeScreen();
+    });
+
+    document.getElementById('btn-skip-replay').addEventListener('click', endReplayToResults);
 
     document.getElementById('btn-launch-race').addEventListener('click', () => {
       if (!onlineState.connected) playMode = 'SOLO';
@@ -5839,15 +6623,93 @@
       setupRaceScene();
     });
 
-    document.querySelectorAll('#comp-seg-strip .comp-seg-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeCompLevel = Number(btn.dataset.lvl) || 5;
-        renderCompLevelUI();
-        updateHomeScreenUI();
-        if (playMode === 'ONLINE' && onlineState.connected) {
-          sendOnlineReliable({ type: 'EVENT_UPDATE', eventId: activeEvent.id, compLevel: activeCompLevel });
-        }
+    // Interactive Difficulty Pill Slider (tap, drag, or arrow keys)
+    const compStrip = document.getElementById('comp-seg-strip');
+    const compThumb = document.getElementById('comp-seg-thumb');
+    const compButtons = Array.from(compStrip.querySelectorAll('.comp-seg-btn'));
+    const commitCompLevel = (lvl, notifyOnline = false, skipThumb = false) => {
+      activeCompLevel = Math.max(1, Math.min(5, Number(lvl) || 5));
+      renderCompLevelUI(skipThumb);
+      updateHomeScreenUI();
+      if (notifyOnline && playMode === 'ONLINE' && onlineState.connected) {
+        sendOnlineReliable({ type: 'EVENT_UPDATE', eventId: activeEvent.id, compLevel: activeCompLevel });
+      }
+    };
+    const getCompStripMetrics = () => {
+      const rect = compStrip.getBoundingClientRect();
+      const cs = window.getComputedStyle(compStrip);
+      const padL = (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.paddingLeft) || 0);
+      const padR = (parseFloat(cs.borderRightWidth) || 0) + (parseFloat(cs.paddingRight) || 0);
+      const innerLeft = rect.left + padL;
+      const trackW = Math.max(1, rect.width - padL - padR);
+      return { innerLeft, trackW, colW: trackW / 5 };
+    };
+    const getCompLevelFromX = (clientX) => {
+      const { innerLeft, trackW } = getCompStripMetrics();
+      const ratio = Math.max(0, Math.min(0.9999, (clientX - innerLeft) / trackW));
+      return Math.floor(ratio * 5) + 1;
+    };
+
+    let compPointerId = null;
+    let compStartX = 0;
+    let compStartLevel = activeCompLevel;
+    let compHasDragged = false;
+
+    compStrip.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      compPointerId = e.pointerId;
+      compStartX = e.clientX;
+      compStartLevel = activeCompLevel;
+      compHasDragged = false;
+      try { compStrip.setPointerCapture?.(e.pointerId); } catch {}
+    });
+
+    compStrip.addEventListener('pointermove', (e) => {
+      if (compPointerId !== e.pointerId) return;
+      if (!compHasDragged && Math.abs(e.clientX - compStartX) > 4) {
+        compHasDragged = true;
+        compStrip.classList.add('is-dragging');
+      }
+      if (!compHasDragged) return;
+      const { innerLeft, colW } = getCompStripMetrics();
+      const offsetPx = Math.max(0, Math.min(colW * 4, (e.clientX - innerLeft) - colW * 0.5));
+      if (compThumb) compThumb.style.transform = `translateX(${offsetPx.toFixed(2)}px)`;
+      const hoverLvl = getCompLevelFromX(e.clientX);
+      if (hoverLvl !== activeCompLevel) commitCompLevel(hoverLvl, false, true);
+    });
+
+    const endCompPointer = (e, shouldCommit) => {
+      if (compPointerId !== e.pointerId) return;
+      compPointerId = null;
+      compStrip.classList.remove('is-dragging');
+      try { compStrip.releasePointerCapture?.(e.pointerId); } catch {}
+      const finalLvl = shouldCommit ? getCompLevelFromX(e.clientX) : activeCompLevel;
+      commitCompLevel(finalLvl, finalLvl !== compStartLevel, false);
+    };
+    compStrip.addEventListener('pointerup', (e) => endCompPointer(e, true));
+    compStrip.addEventListener('pointercancel', (e) => endCompPointer(e, false));
+    compStrip.addEventListener('lostpointercapture', (e) => {
+      if (compPointerId === e.pointerId) endCompPointer(e, false);
+    });
+
+    compButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        if (e.detail !== 0) return;
+        const nextLvl = Number(btn.dataset.lvl) || 5;
+        commitCompLevel(nextLvl, nextLvl !== activeCompLevel, false);
       });
+    });
+
+    compStrip.addEventListener('keydown', (e) => {
+      let nextLvl = activeCompLevel;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') nextLvl = Math.min(5, activeCompLevel + 1);
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') nextLvl = Math.max(1, activeCompLevel - 1);
+      else if (e.key === 'Home') nextLvl = 1;
+      else if (e.key === 'End') nextLvl = 5;
+      else return;
+      e.preventDefault();
+      commitCompLevel(nextLvl, nextLvl !== activeCompLevel, false);
+      compButtons[nextLvl - 1]?.focus();
     });
 
     const syncPlayerName = (val) => {
@@ -5873,6 +6735,8 @@
         activeEvent = ev;
         applyVenueLighting(activeEvent.isIndoor);
         refreshJumbotronText();
+        activeFinishComplex = pickActiveFinishComplex();
+        redrawLiveLeaderboard(activeFinishComplex);
         updateHomeScreenUI();
         if (playMode === 'ONLINE' && onlineState.connected) {
           sendOnlineReliable({ type: 'EVENT_UPDATE', eventId: activeEvent.id, compLevel: activeCompLevel });
@@ -5909,10 +6773,6 @@
     document.getElementById('btn-pull-1').addEventListener('click', () => executeScoutPull(1));
     document.getElementById('btn-pull-5').addEventListener('click', () => executeScoutPull(5));
 
-    document.getElementById('btn-weather').addEventListener('click', () => {
-      const idx = WEATHER_PRESETS.findIndex(w => w.id === activeWeatherId);
-      applyStadiumWeather(WEATHER_PRESETS[(idx + 1) % WEATHER_PRESETS.length].id);
-    });
     document.getElementById('btn-camera').addEventListener('click', () => {
       camModeIdx = (camModeIdx + 1) % CAM_MODES.length;
       document.getElementById('cam-label').textContent = CAM_MODES[camModeIdx];
@@ -5934,7 +6794,6 @@
     });
 
     document.getElementById('btn-res-replay').addEventListener('click', triggerPhotoFinishReplay);
-    document.getElementById('btn-res-home').addEventListener('click', returnToHomeScreen);
     document.getElementById('btn-res-rematch').addEventListener('click', () => {
       if (playMode === 'ONLINE' && onlineState.connected) {
         sendOnlineReliable({ type: 'LAUNCH_RACE', eventId: activeEvent.id, compLevel: activeCompLevel, weatherId: activeWeatherId, hostAthleteId: selectedAthlete.id, hostName: playerProfile.p1Name });
@@ -5961,12 +6820,18 @@
     document.getElementById('btn-action').addEventListener('pointerdown', (e) => { e.preventDefault(); handleActionTrigger(); });
 
     window.addEventListener('keydown', (e) => {
+      if (e.code === 'Escape') {
+        if (!setupModal.classList.contains('hidden')) closeSetupModal();
+        else if (!resultsModal.classList.contains('hidden')) returnToHomeScreen();
+        else if (raceState === 'REPLAY') endReplayToResults();
+        return;
+      }
       if (e.repeat) return;
       if (document.activeElement && ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
       if (e.code === 'KeyA' || e.code === 'ArrowLeft') handleSprintPress('L');
       else if (e.code === 'KeyD' || e.code === 'ArrowRight') handleSprintPress('R');
       else if (e.code === 'Space' || e.code === 'ArrowUp') {
-        if (gameMode !== 'HOME' && document.getElementById('setup-modal').classList.contains('hidden')) {
+        if (gameMode !== 'HOME' && setupModal.classList.contains('hidden')) {
           e.preventDefault();
           handleActionTrigger();
         }
@@ -6015,8 +6880,10 @@
     initThreeWorld();
     bindUIEvents();
     updateSoundButtonIcons();
+    renderCompLevelUI();
     setupRaceScene();
     gameMode = 'HOME';
+    setHudPointerState(false);
     if (runnersGroup) runnersGroup.visible = false;
     if (blocksGroup) blocksGroup.visible = false;
     if (exchangeMarkersGroup) exchangeMarkersGroup.visible = false;
@@ -6032,6 +6899,9 @@
           ledRibbonTex.needsUpdate = true;
         }
         refreshJumbotronText();
+        redrawLiveLeaderboard(finishComplexes.outdoor);
+        redrawLiveLeaderboard(finishComplexes.indoor60);
+        redrawLiveLeaderboard(finishComplexes.indoorOval);
       }).catch(() => {});
     }
   };

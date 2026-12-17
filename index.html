@@ -26,7 +26,7 @@
   <style>
     :root {
       --panel-bg: rgba(13, 19, 30, 0.88);
-      --panel-border: rgba(255, 255, 255, 0.13);
+      --panel-border: rgba(255, 255, 255, 0.14);
       --text-main: #f3f5f8;
       --accent: #f05423;
       --accent-hover: #ff6738;
@@ -79,59 +79,66 @@
       height: 100%;
     }
 
+    /* Unified rounded surface panels */
     .surface-panel {
       background: var(--panel-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--panel-border);
-      border-radius: 4px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
     }
 
-    .home-vignette {
-      background: linear-gradient(96deg, rgba(9, 13, 20, 0.90) 0%, rgba(9, 13, 20, 0.62) 44%, rgba(9, 13, 20, 0.14) 76%, transparent 100%);
+    .home-backdrop-fade {
+      background: linear-gradient(95deg, rgba(9, 13, 20, 0.56) 0%, rgba(9, 13, 20, 0.16) 44%, rgba(9, 13, 20, 0.0) 72%);
     }
 
-    .cond-btn {
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 36, 0.72);
-      color: #cbd5e1;
-      border-radius: 3px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      padding: 6px 12px;
-      transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+    /* Clean rounded action & menu buttons */
+    .home-tile-btn {
+      background: rgba(21, 30, 46, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 13px 14px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      transition: transform 100ms ease-out, border-color 140ms ease, background-color 140ms ease;
     }
-    .cond-btn:hover { border-color: rgba(255, 255, 255, 0.4); color: #ffffff; }
-    .cond-btn.active {
-      background: rgba(240, 84, 35, 0.28);
-      border-color: var(--accent);
-      color: #ffffff;
+    .home-tile-btn:hover {
+      background: rgba(31, 44, 66, 0.94);
+      transform: translateY(-1px);
+    }
+    .home-tile-btn:active {
+      transform: translateY(1px) scale(0.98);
     }
 
     .tool-btn {
-      min-height: 36px;
-      background: linear-gradient(180deg, rgba(32, 43, 62, 0.92) 0%, rgba(17, 24, 36, 0.95) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.34);
-      border-radius: 4px;
+      min-height: 38px;
+      background: linear-gradient(180deg, rgba(34, 46, 66, 0.94) 0%, rgba(18, 25, 39, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
+      border-radius: 12px;
       white-space: nowrap;
+      cursor: pointer;
       transition: transform 90ms ease-out, filter 110ms ease-out, border-color 110ms ease-out;
     }
-    .tool-btn:hover { filter: brightness(1.12); border-color: rgba(255, 255, 255, 0.34); }
-    .tool-btn:active { transform: translateY(1px) scale(0.98); }
+    .tool-btn:hover { filter: brightness(1.12); border-color: rgba(255, 255, 255, 0.36); }
+    .tool-btn:active { transform: translateY(1px) scale(0.97); }
 
     .primary-btn {
-      min-height: 44px;
-      background: linear-gradient(180deg, #f05423 0%, #c93b10 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 4px 16px rgba(240, 84, 35, 0.36);
-      border-radius: 4px;
+      min-height: 46px;
+      background: linear-gradient(180deg, #f46233 0%, #cf3e12 100%);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      box-shadow: 0 6px 18px rgba(240, 84, 35, 0.38);
+      border-radius: 16px;
       white-space: nowrap;
-      transition: transform 90ms ease-out, filter 110ms ease-out;
+      cursor: pointer;
+      transition: transform 90ms ease-out, filter 110ms ease-out, box-shadow 110ms ease-out;
     }
-    .primary-btn:hover { filter: brightness(1.08); }
+    .primary-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
     .primary-btn:active { transform: translateY(1px) scale(0.98); }
 
     #athlete-list {
@@ -142,8 +149,8 @@
       align-items: stretch;
       gap: 10px;
       overflow-y: auto;
-      max-height: 360px;
-      padding: 4px 6px 14px 2px;
+      max-height: 350px;
+      padding: 4px 6px 10px 2px;
       -webkit-overflow-scrolling: touch;
     }
     @media (min-width: 640px) {
@@ -157,25 +164,23 @@
       width: 100%;
       height: auto;
       min-height: 76px;
-      padding: 12px 13px 14px 13px;
-      border-radius: 5px;
+      padding: 12px 13px 13px 13px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.13);
       background: rgba(20, 28, 43, 0.94);
       color: #f1f5f9;
       text-align: left;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.26);
       transition: border-color 110ms ease, background-color 110ms ease, transform 80ms ease;
     }
     .athlete-card:hover {
       border-color: rgba(255, 255, 255, 0.34);
-      background: rgba(28, 39, 58, 0.96);
+      background: rgba(29, 41, 61, 0.96);
     }
-    .athlete-card:active {
-      transform: scale(0.98);
-    }
+    .athlete-card:active { transform: scale(0.98); }
     .athlete-card.is-selected {
-      background: rgba(240, 84, 35, 0.22);
+      background: rgba(240, 84, 35, 0.24);
       border-color: var(--accent);
       color: #ffffff;
     }
@@ -189,20 +194,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 9px;
       line-height: 1.2;
     }
     .athlete-card-name {
       display: block;
       font-size: 13px;
       font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: 0.01em;
+      line-height: 1.32;
       word-break: break-word;
-      padding-bottom: 2px;
-    }
-    .athlete-card.is-locked .athlete-card-name {
-      color: #94a3b8;
     }
 
     .event-card {
@@ -210,16 +210,17 @@
       width: 100%;
       height: auto;
       min-height: 62px;
-      padding: 11px 12px 12px 12px;
-      border-radius: 5px;
+      padding: 11px 12px;
+      border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.13);
       background: rgba(20, 28, 43, 0.92);
       color: #e2e8f0;
       text-align: left;
       cursor: pointer;
-      transition: border-color 110ms ease, background-color 110ms ease;
+      transition: border-color 110ms ease, background-color 110ms ease, transform 80ms ease;
     }
-    .event-card:hover { border-color: rgba(255, 255, 255, 0.34); }
+    .event-card:hover { border-color: rgba(255, 255, 255, 0.36); transform: translateY(-1px); }
+    .event-card:active { transform: scale(0.98); }
     .event-card.is-active {
       background: rgba(240, 84, 35, 0.24);
       border-color: var(--accent);
@@ -227,19 +228,22 @@
     }
 
     .option-card {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
       width: 100%;
       height: auto;
-      min-height: 54px;
-      padding: 10px;
-      border-radius: 4px;
-      border: 1px solid rgba(255, 255, 255, 0.13);
+      min-height: 56px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(12, 18, 29, 0.85);
       color: #cbd5e1;
       cursor: pointer;
-      transition: border-color 110ms ease, background-color 110ms ease;
+      transition: border-color 110ms ease, background-color 110ms ease, transform 80ms ease;
     }
-    .option-card:hover { border-color: rgba(255, 255, 255, 0.34); }
+    .option-card:hover { border-color: rgba(255, 255, 255, 0.36); }
+    .option-card:active { transform: scale(0.98); }
     .option-card.is-active {
       background: rgba(240, 84, 35, 0.24);
       border-color: var(--accent);
@@ -250,17 +254,25 @@
       color: #64748b;
     }
 
+    .comp-seg-btn {
+      cursor: pointer;
+      border-radius: 9px;
+      transition: background-color 120ms ease, color 120ms ease, transform 80ms ease;
+    }
+    .comp-seg-btn:active { transform: scale(0.96); }
+
     #sprint-controls, .tap-btn, .action-btn {
       touch-action: none;
       -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
     }
     .tap-btn {
-      min-height: 56px;
+      min-height: 58px;
       background: linear-gradient(180deg, #273449 0%, #141c28 100%);
       border: 1.5px solid rgba(255, 255, 255, 0.24);
       box-shadow: 0 5px 0 #090d14, 0 8px 18px rgba(0, 0, 0, 0.45);
-      border-radius: 10px;
+      border-radius: 18px;
+      cursor: pointer;
       transition: transform 80ms ease-out, box-shadow 80ms ease-out, border-color 80ms ease-out;
     }
     .tap-btn:active, .tap-btn.pressed {
@@ -271,11 +283,12 @@
     }
 
     .action-btn {
-      min-height: 56px;
+      min-height: 58px;
       background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%);
       border: 1.5px solid #fef08a;
       box-shadow: 0 5px 0 #713f12, 0 8px 16px rgba(0, 0, 0, 0.42);
-      border-radius: 10px;
+      border-radius: 18px;
+      cursor: pointer;
       transition: transform 80ms ease-out, box-shadow 80ms ease-out;
     }
     .action-btn:active, .action-btn.pressed {
@@ -343,8 +356,8 @@
     .scout-card-anim { animation: cardPop 0.24s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 
     ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.5); }
-    ::-webkit-scrollbar-thumb { background: rgba(240, 84, 35, 0.55); border-radius: 3px; }
+    ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.45); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(240, 84, 35, 0.55); border-radius: 99px; }
   </style>
 </head>
 <body>
@@ -361,7 +374,7 @@
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_28%,rgba(127,29,29,0.65)_100%)]"></div>
     <div class="relative w-full py-6 sm:py-8 bg-gradient-to-r from-transparent via-black/88 to-transparent flex flex-col items-center justify-center border-y border-rose-500/50">
       <div class="wasted-title text-6xl sm:text-8xl font-black uppercase select-none">WASTED</div>
-      <div id="wasted-time-badge" class="mt-2 px-4 py-1.5 rounded-[3px] bg-rose-950/95 border border-rose-400/70 font-mono-num text-sm sm:text-base font-black text-amber-300 tracking-wider shadow-lg">
+      <div id="wasted-time-badge" class="mt-2 px-4 py-1.5 rounded-full bg-rose-950/95 border border-rose-400/70 font-mono-num text-sm sm:text-base font-black text-amber-300 tracking-wider shadow-lg">
         EARLY RELEASE: -0.000s BEFORE GUN
       </div>
       <div id="wasted-sub" class="text-xs sm:text-sm font-bold text-slate-200 mt-1.5 drop-shadow max-w-xl">
@@ -371,25 +384,25 @@
   </div>
 
   <!-- Photo-Finish Replay Banner -->
-  <div id="replay-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-30 hidden pointer-events-none surface-panel px-5 py-2 flex flex-col sm:flex-row items-center gap-2 border-amber-400/60 text-center">
+  <div id="replay-banner" class="fixed top-24 left-1/2 -translate-x-1/2 z-30 hidden pointer-events-none surface-panel rounded-full px-5 py-2 flex flex-col sm:flex-row items-center gap-2 border-amber-400/60 text-center">
     <div class="flex items-center gap-2">
       <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
       <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Photo Finish Replay (0.13x)</span>
     </div>
-    <span id="replay-leader-badge" class="font-mono-num text-[11px] font-bold text-white bg-white/10 px-2.5 py-0.5 rounded-[2px]">
+    <span id="replay-leader-badge" class="font-mono-num text-[11px] font-bold text-white bg-white/10 px-2.5 py-0.5 rounded-full">
       Finish Line Cam
     </span>
   </div>
 
   <!-- In-Game Top Broadcast HUD -->
   <header id="hud-header" class="fixed hud-header-safe z-20 flex flex-wrap items-start justify-between gap-1.5 sm:gap-2 pointer-events-none opacity-0 transition-opacity duration-300 max-w-full">
-    <div class="surface-panel px-2.5 sm:px-3 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-2.5 pointer-events-auto max-w-full" style="border-left: 3px solid #f05423;">
-      <div id="venue-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></div>
+    <div class="surface-panel rounded-2xl px-3 py-1.5 sm:py-2 flex items-center gap-2 sm:gap-2.5 pointer-events-auto max-w-full">
+      <div id="venue-dot" class="w-2.5 h-2.5 rounded-full bg-[#f05423] shrink-0"></div>
       <div class="min-w-0">
         <div class="flex flex-wrap items-center gap-1 sm:gap-1.5">
           <span id="hud-event-name" class="font-display italic font-extrabold text-lg sm:text-xl tracking-wide text-white leading-none">100M</span>
-          <span id="hud-venue-tag" class="text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-rose-500/20 text-rose-200 border border-rose-400/30">Outdoor 400m</span>
-          <span id="hud-mode-tag" class="text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-amber-500/20 text-amber-300 border border-amber-400/35">Solo</span>
+          <span id="hud-venue-tag" class="text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30">Outdoor 400m</span>
+          <span id="hud-mode-tag" class="text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35">Solo</span>
         </div>
         <div id="hud-athlete-label" class="text-[11px] text-slate-300 font-medium truncate max-w-[180px] sm:max-w-[270px] mt-0.5">
           Player 1 (Matthew Boling) &bull; Lane 4
@@ -397,7 +410,7 @@
       </div>
     </div>
 
-    <div class="surface-panel px-2.5 sm:px-3.5 py-1.5 flex items-center gap-2.5 sm:gap-4 pointer-events-auto">
+    <div class="surface-panel rounded-2xl px-3 sm:px-4 py-1.5 flex items-center gap-2.5 sm:gap-4 pointer-events-auto">
       <div class="text-center">
         <div class="text-[9px] font-mono-num uppercase tracking-wider text-slate-400 font-bold">Time</div>
         <div id="hud-timer" class="font-display italic font-extrabold text-xl sm:text-3xl text-amber-400 leading-none">0.00</div>
@@ -427,24 +440,24 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-end gap-1 sm:gap-1.5 pointer-events-auto max-w-full">
-      <div class="surface-panel px-2 sm:px-2.5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-extrabold text-amber-300 flex items-center gap-1 sm:gap-1.5" title="Credits">
+    <div class="flex flex-wrap items-center justify-end gap-1.5 pointer-events-auto max-w-full">
+      <div class="surface-panel rounded-xl px-2.5 py-2 text-[11px] sm:text-xs font-extrabold text-amber-300 flex items-center gap-1.5" title="Credits">
         <span class="w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center">C</span>
         <span id="hud-credits-val" class="font-mono-num">250</span>
       </div>
-      <button id="btn-weather" type="button" class="surface-panel tool-btn px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1 sm:gap-1.5" title="Change Weather">
+      <button id="btn-weather" type="button" class="tool-btn px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5" title="Change Weather">
         <svg id="weather-icon" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m12.73-12.73-1.41 1.41"/></svg>
         <span id="weather-label" class="hidden sm:inline">Day</span>
       </button>
-      <button id="btn-camera" type="button" class="surface-panel tool-btn px-2 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1 sm:gap-1.5" title="Switch Camera">
+      <button id="btn-camera" type="button" class="tool-btn px-2.5 py-1.5 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-white flex items-center gap-1.5" title="Switch Camera">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2"/></svg>
         <span id="cam-label" class="hidden sm:inline">Chase</span>
       </button>
-      <button id="btn-sound" type="button" class="surface-panel tool-btn w-9 sm:w-10 py-1.5 text-xs font-bold text-slate-200 hover:text-white flex items-center justify-center" title="Toggle Sound" aria-label="Toggle Sound">
+      <button id="btn-sound" type="button" class="tool-btn w-10 py-1.5 text-xs font-bold text-slate-200 hover:text-white flex items-center justify-center" title="Toggle Sound" aria-label="Toggle Sound">
         <svg id="sound-icon-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
         <svg id="sound-icon-off" class="w-4 h-4 hidden text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>
       </button>
-      <button id="btn-home" type="button" class="primary-btn px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-white flex items-center gap-1 sm:gap-1.5" style="min-height: 36px;" title="Home">
+      <button id="btn-home" type="button" class="primary-btn px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-white flex items-center gap-1.5" style="min-height: 38px; border-radius: 12px;" title="Home">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span class="hidden sm:inline">Home</span>
       </button>
@@ -452,10 +465,10 @@
   </header>
 
   <!-- Left Telemetry Panel -->
-  <aside id="telemetry-hud" class="fixed hud-safe-left z-10 w-40 sm:w-52 surface-panel p-2.5 sm:p-3 space-y-2 pointer-events-none opacity-0 transition-opacity duration-300" style="border-left: 3px solid #f05423;">
+  <aside id="telemetry-hud" class="fixed hud-safe-left z-10 w-40 sm:w-52 surface-panel rounded-2xl p-3 space-y-2 pointer-events-none opacity-0 transition-opacity duration-300">
     <div class="flex items-center justify-between gap-1">
       <span id="p1-telem-title" class="text-[10px] font-bold uppercase tracking-wider text-amber-300 truncate">Player 1</span>
-      <span id="hud-pos" class="font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-[2px] bg-white/10 text-white shrink-0">1/8</span>
+      <span id="hud-pos" class="font-mono-num text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-white/10 text-white shrink-0">1/8</span>
     </div>
     <div>
       <div class="flex justify-between text-[11px] font-semibold mb-0.5">
@@ -470,7 +483,7 @@
       <div class="flex justify-between items-center text-[11px] font-semibold mb-0.5">
         <span class="text-slate-300 flex items-center gap-1">
           <span>Lactic</span>
-          <span id="hud-lactic-warn" class="hidden text-[8px] font-black uppercase px-1 rounded bg-rose-500/30 text-rose-200 animate-pulse">HIGH</span>
+          <span id="hud-lactic-warn" class="hidden text-[8px] font-black uppercase px-1.5 rounded-full bg-rose-500/30 text-rose-200 animate-pulse">HIGH</span>
         </span>
         <span id="hud-lactic" class="font-mono-num text-white">1.2</span>
       </div>
@@ -494,10 +507,10 @@
   </aside>
 
   <!-- Right Telemetry Panel (Online Opponent) -->
-  <aside id="p2-telemetry-hud" class="hidden fixed hud-safe-right z-10 w-40 sm:w-52 surface-panel p-2.5 sm:p-3 space-y-2 pointer-events-none" style="border-right: 3px solid #38bdf8;">
+  <aside id="p2-telemetry-hud" class="hidden fixed hud-safe-right z-10 w-40 sm:w-52 surface-panel rounded-2xl p-3 space-y-2 pointer-events-none">
     <div class="flex items-center justify-between gap-1">
       <span id="p2-telem-title" class="text-[10px] font-bold uppercase tracking-wider text-sky-300 truncate">Opponent</span>
-      <span id="p2-hud-pos" class="font-mono-num text-[11px] font-extrabold px-1.5 py-0.5 rounded-[2px] bg-sky-500/20 text-sky-200 shrink-0">2/8</span>
+      <span id="p2-hud-pos" class="font-mono-num text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 shrink-0">2/8</span>
     </div>
     <div class="flex justify-between text-[11px] font-semibold">
       <span class="text-slate-300">Distance</span>
@@ -520,15 +533,15 @@
   </div>
 
   <!-- Toast Message -->
-  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden surface-panel px-4 py-2 text-xs sm:text-sm font-bold text-white border border-amber-400/50 shadow-2xl max-w-[92vw] text-center"></div>
+  <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden surface-panel rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-white border border-amber-400/50 shadow-2xl max-w-[92vw] text-center"></div>
 
   <!-- Bottom Sprint Controls -->
   <footer id="hud-footer" class="fixed hud-footer-safe left-0 right-0 z-20 flex flex-col items-center gap-2 pointer-events-none opacity-0 transition-opacity duration-300">
-    <div id="block-prompt" class="surface-panel px-3.5 sm:px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-amber-300 text-center mx-3 max-w-[94vw]">
+    <div id="block-prompt" class="surface-panel rounded-full px-4 py-1.5 text-[11px] sm:text-xs font-semibold text-amber-300 text-center mx-3 max-w-[94vw]">
       Hold Left + Right (or A + D) to get in the blocks
     </div>
 
-    <div id="sprint-controls" class="w-full max-w-[1280px] flex items-center justify-between gap-2 sm:gap-3.5 px-2.5 sm:px-6 pointer-events-auto">
+    <div id="sprint-controls" class="w-full max-w-[1280px] flex items-center justify-between gap-2.5 sm:gap-3.5 px-2.5 sm:px-6 pointer-events-auto">
       <button id="tap-left" type="button" class="tap-btn w-[29%] sm:w-[24%] max-w-[235px] min-w-[88px] py-3.5 sm:py-5 px-2 text-sm sm:text-xl font-display italic font-black text-white tracking-wider flex flex-col items-center justify-center shrink-0">
         <span>LEFT STEP</span>
         <span class="text-[9px] font-mono-num text-slate-400 font-normal not-italic mt-0.5">A / Left</span>
@@ -546,136 +559,159 @@
     </div>
   </footer>
 
-  <!-- HOME SCREEN -->
-  <div id="title-overlay" class="fixed inset-0 z-30 home-vignette flex items-center transition-opacity duration-300">
-    <div class="w-full max-w-xl px-6 sm:px-14 py-6 flex flex-col justify-between h-full max-h-[710px]">
-      <div class="flex items-center gap-2 text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
-        <span class="inline-block w-2 h-2 bg-[#f05423]"></span>
-        <span id="home-venue-status">Olympic Stadium</span>
-      </div>
+  <!-- COMPACT, ROUNDED, BALANCED MAIN HOME SCREEN (NO WEATHER, NO DEAD BLANKS) -->
+  <div id="title-overlay" class="fixed inset-0 z-30 home-backdrop-fade flex items-center justify-center sm:justify-start p-4 sm:p-8 lg:p-12 overflow-y-auto transition-opacity duration-300">
+    <div class="surface-panel rounded-3xl w-full max-w-[390px] p-5 sm:p-6 flex flex-col gap-4 border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.55)] my-auto">
+      <!-- Brand Header -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/8 border border-white/12 text-[10px] font-bold uppercase tracking-wider text-slate-200">
+            <span class="w-2 h-2 rounded-full bg-[#f05423]"></span>
+            <span id="home-venue-status">Olympic Stadium</span>
+          </div>
+          <span id="home-diff-pill" class="px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/35 text-[10px] font-bold uppercase tracking-wider text-amber-300">
+            Legend
+          </span>
+        </div>
 
-      <div class="my-auto py-3">
-        <h1 class="font-display italic font-black text-5xl sm:text-7xl tracking-tight leading-[0.88] text-white uppercase">
-          APEX<br />TRACK 3D
+        <h1 class="font-display italic font-black text-5xl sm:text-[56px] tracking-tight leading-[0.88] text-white uppercase mt-0.5">
+          APEX TRACK 3D
         </h1>
-        <div class="w-14 h-[2px] bg-[#f05423] my-3"></div>
-        <p id="home-active-summary" class="text-xs sm:text-sm text-slate-300 font-medium">
-          100m &bull; Matthew Boling (USA) &bull; Legend
+
+        <p id="home-active-summary" class="text-xs sm:text-[13px] text-slate-300 font-medium leading-snug">
+          100m &bull; Matthew Boling (USA)
         </p>
-
-        <div class="mt-5 flex flex-col gap-2.5 max-w-sm">
-          <button id="btn-home-play" type="button" class="w-full px-5 py-3 bg-[#f05423] hover:bg-[#ff6738] active:scale-[0.99] transition text-left rounded-[3px] cursor-pointer flex items-center justify-between shadow-lg">
-            <div>
-              <div class="font-display italic font-extrabold text-2xl tracking-wide uppercase leading-none text-white">PLAY RACE</div>
-              <div id="home-play-sub" class="text-[11px] font-medium text-white/90 mt-1">100m &bull; Outdoor 400m</div>
-            </div>
-            <svg class="w-5 h-5 text-white shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </button>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <button id="btn-home-events" type="button" class="px-4 py-3 surface-panel hover:border-[#f05423] active:scale-[0.99] transition text-left cursor-pointer">
-              <div class="font-display italic font-extrabold text-lg tracking-wide uppercase leading-none text-white">Events</div>
-              <div id="home-events-sub" class="text-[11px] text-slate-400 mt-1">16 races &amp; tiers</div>
-            </button>
-            <button id="btn-home-online" type="button" class="px-4 py-3 surface-panel hover:border-emerald-400 active:scale-[0.99] transition text-left cursor-pointer">
-              <div class="font-display italic font-extrabold text-lg tracking-wide uppercase leading-none text-white">Online 1v1</div>
-              <div id="home-online-sub" class="text-[11px] text-emerald-300 mt-1">Play a friend</div>
-            </button>
-            <button id="btn-home-athletes" type="button" class="px-4 py-3 surface-panel hover:border-[#38bdf8] active:scale-[0.99] transition text-left cursor-pointer">
-              <div class="font-display italic font-extrabold text-lg tracking-wide uppercase leading-none text-white">Athletes</div>
-              <div id="home-athletes-sub" class="text-[11px] text-slate-400 mt-1">4 / 98 unlocked</div>
-            </button>
-            <button id="btn-home-settings" type="button" class="px-4 py-3 surface-panel hover:border-white/40 active:scale-[0.99] transition text-left cursor-pointer">
-              <div class="font-display italic font-extrabold text-lg tracking-wide uppercase leading-none text-white">Settings</div>
-              <div class="text-[11px] text-slate-400 mt-1">Name, track &amp; sound</div>
-            </button>
-          </div>
-        </div>
-
-        <div class="mt-4">
-          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Weather</div>
-          <div class="inline-flex flex-wrap gap-1.5" id="home-conditions">
-            <button type="button" data-weather="DAY" class="cond-btn active cursor-pointer">Day</button>
-            <button type="button" data-weather="SUNSET" class="cond-btn cursor-pointer">Sunset</button>
-            <button type="button" data-weather="NIGHT" class="cond-btn cursor-pointer">Night</button>
-            <button type="button" data-weather="STORM" class="cond-btn cursor-pointer">Storm</button>
-          </div>
-        </div>
       </div>
 
-      <div class="flex items-center gap-5 sm:gap-7 pt-3.5 border-t border-white/15">
+      <!-- Primary Action -->
+      <button id="btn-home-play" type="button" class="primary-btn w-full px-5 py-3.5 text-left flex items-center justify-between">
         <div>
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Best Time</div>
-          <div id="home-best-record" class="font-display italic font-bold text-2xl text-amber-300 leading-tight">&mdash;</div>
+          <div class="font-display italic font-black text-2xl tracking-wide uppercase leading-none text-white">PLAY RACE</div>
+          <div id="home-play-sub" class="text-[11px] font-semibold text-white/90 mt-1">100m &bull; Outdoor 400m</div>
         </div>
-        <div class="w-px h-7 bg-white/15"></div>
-        <div>
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Top Speed</div>
-          <div id="home-best-speed" class="font-display italic font-bold text-2xl text-white leading-tight">0.0 m/s</div>
+        <span class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-white ml-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+        </span>
+      </button>
+
+      <!-- Spacious Rounded 2x2 Navigation Grid -->
+      <div class="grid grid-cols-2 gap-3">
+        <button id="btn-home-events" type="button" class="home-tile-btn hover:border-[#f05423]/70">
+          <span class="w-8 h-8 rounded-xl bg-[#f05423]/20 text-[#ff8259] flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="font-display italic font-extrabold text-lg uppercase leading-none text-white">Events</div>
+            <div id="home-events-sub" class="text-[11px] text-slate-400 mt-1 leading-tight">16 races &amp; tiers</div>
+          </div>
+        </button>
+
+        <button id="btn-home-online" type="button" class="home-tile-btn hover:border-emerald-400/70">
+          <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="font-display italic font-extrabold text-lg uppercase leading-none text-white">Online 1v1</div>
+            <div id="home-online-sub" class="text-[11px] text-emerald-300 mt-1 leading-tight">Play a friend</div>
+          </div>
+        </button>
+
+        <button id="btn-home-athletes" type="button" class="home-tile-btn hover:border-sky-400/70">
+          <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 1 0-16 0"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="font-display italic font-extrabold text-lg uppercase leading-none text-white">Athletes</div>
+            <div id="home-athletes-sub" class="text-[11px] text-slate-400 mt-1 leading-tight">4 / 98 unlocked</div>
+          </div>
+        </button>
+
+        <button id="btn-home-settings" type="button" class="home-tile-btn hover:border-white/40">
+          <span class="w-8 h-8 rounded-xl bg-slate-500/25 text-slate-200 flex items-center justify-center shrink-0 mt-0.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+          </span>
+          <div class="min-w-0">
+            <div class="font-display italic font-extrabold text-lg uppercase leading-none text-white">Settings</div>
+            <div class="text-[11px] text-slate-400 mt-1 leading-tight">Weather &amp; track</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Integrated Compact Career Stats Strip -->
+      <div class="rounded-2xl bg-slate-950/68 border border-white/10 grid grid-cols-3 divide-x divide-white/10 py-2.5 px-1 text-center">
+        <div class="px-1.5">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Best Time</div>
+          <div id="home-best-record" class="font-display italic font-bold text-xl text-amber-300 leading-tight mt-0.5">&mdash;</div>
         </div>
-        <div class="w-px h-7 bg-white/15"></div>
-        <div>
-          <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Credits</div>
-          <div id="home-credits-val" class="font-display italic font-bold text-2xl text-[#f05423] leading-tight">250</div>
+        <div class="px-1.5">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Top Speed</div>
+          <div id="home-best-speed" class="font-display italic font-bold text-xl text-white leading-tight mt-0.5">0.0 m/s</div>
+        </div>
+        <div class="px-1.5">
+          <div class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Credits</div>
+          <div id="home-credits-val" class="font-display italic font-bold text-xl text-[#ff7b52] leading-tight mt-0.5">250</div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- DEDICATED SUBMENU MODAL -->
-  <div id="setup-modal" class="fixed inset-0 z-40 hidden bg-[#0a0e14]/88 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5">
-    <div class="surface-panel w-full max-w-[1100px] max-h-[92dvh] flex flex-col overflow-hidden" style="border-top: 2px solid #f05423;">
-      <div class="px-4 sm:px-5 py-3 border-b border-white/10 flex items-center justify-between gap-2 bg-slate-900/80 shrink-0">
+  <!-- DEDICATED SUBMENU MODAL (Compact Fit — No Excessive Blank Areas) -->
+  <div id="setup-modal" class="fixed inset-0 z-40 hidden bg-[#0a0e14]/84 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5">
+    <div id="setup-dialog" class="surface-panel rounded-3xl w-full max-w-[1000px] max-h-[90dvh] flex flex-col overflow-hidden border border-white/15">
+      <div class="px-4 sm:px-6 py-3.5 border-b border-white/10 flex items-center justify-between gap-2 bg-slate-900/85 shrink-0">
         <div>
-          <div id="setup-modal-kicker" class="text-[10px] font-bold uppercase tracking-wider text-[#f05423]">Track Events</div>
+          <div id="setup-modal-kicker" class="text-[10px] font-bold uppercase tracking-wider text-[#ff7b52]">Track Events</div>
           <h2 id="setup-modal-title" class="font-display italic font-extrabold text-2xl sm:text-3xl tracking-wide uppercase leading-none text-white mt-0.5">All Events</h2>
         </div>
 
         <div class="flex items-center gap-2">
-          <div class="rounded-[3px] bg-slate-950/90 border border-amber-400/35 px-2.5 py-1.5 flex items-center gap-1.5">
+          <div class="rounded-full bg-slate-950/90 border border-amber-400/35 px-3 py-1.5 flex items-center gap-1.5">
             <span class="w-4 h-4 rounded-full bg-amber-400 text-slate-950 font-black text-[10px] flex items-center justify-center">C</span>
             <span id="modal-credits-val" class="font-mono-num text-xs font-extrabold text-amber-300">250</span>
           </div>
-          <button id="close-setup" type="button" class="tool-btn px-3 py-1.5 text-xs font-bold text-white flex items-center gap-1">
+          <button id="close-setup" type="button" class="tool-btn rounded-xl px-3.5 py-1.5 text-xs font-bold text-white flex items-center gap-1">
             <span>&larr; Back</span>
           </button>
         </div>
       </div>
 
       <!-- PANEL A: EVENTS & DIFFICULTY -->
-      <div id="panel-events" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
-        <div class="flex items-center justify-between gap-2">
+      <div id="panel-events" class="overflow-y-auto p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Choose Event</h3>
-          <span class="text-[11px] text-slate-400">Outdoor 400m &amp; Indoor 200m</span>
+          <div class="flex items-center gap-2 text-[10px] font-semibold text-slate-400">
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Outdoor</span>
+            <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Indoor</span>
+          </div>
         </div>
         <div id="event-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
 
-        <div class="rounded-[4px] bg-slate-900/90 border border-white/12 p-3.5 space-y-2.5">
+        <div class="rounded-2xl bg-slate-900/90 border border-white/12 p-3.5 space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Difficulty</h3>
-            <span id="comp-level-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-[2px] bg-amber-500/20 text-amber-300 border border-amber-400/40">
+            <span id="comp-level-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">
               Legend &bull; Olympics
             </span>
           </div>
           <div id="comp-seg-strip" role="radiogroup" aria-label="Difficulty"
-               class="grid grid-cols-5 rounded-[3px] overflow-hidden border border-white/20 bg-slate-950 divide-x divide-white/15 select-none cursor-pointer">
-            <button type="button" data-lvl="1" class="comp-seg-btn py-2.5 px-1 text-center flex flex-col items-center justify-center">
+               class="grid grid-cols-5 gap-1 p-1 rounded-xl border border-white/15 bg-slate-950 select-none">
+            <button type="button" data-lvl="1" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
               <span class="text-[9px] font-mono-num opacity-80">EASY</span>
               <span class="text-[11px] font-bold leading-tight">Local</span>
             </button>
-            <button type="button" data-lvl="2" class="comp-seg-btn py-2.5 px-1 text-center flex flex-col items-center justify-center">
+            <button type="button" data-lvl="2" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
               <span class="text-[9px] font-mono-num opacity-80">MEDIUM</span>
               <span class="text-[11px] font-bold leading-tight">Trials</span>
             </button>
-            <button type="button" data-lvl="3" class="comp-seg-btn py-2.5 px-1 text-center flex flex-col items-center justify-center">
+            <button type="button" data-lvl="3" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
               <span class="text-[9px] font-mono-num opacity-80">HARD</span>
               <span class="text-[11px] font-bold leading-tight">Diamond</span>
             </button>
-            <button type="button" data-lvl="4" class="comp-seg-btn py-2.5 px-1 text-center flex flex-col items-center justify-center">
+            <button type="button" data-lvl="4" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
               <span class="text-[9px] font-mono-num opacity-80">PRO</span>
               <span class="text-[11px] font-bold leading-tight">Worlds</span>
             </button>
-            <button type="button" data-lvl="5" class="comp-seg-btn py-2.5 px-1 text-center flex flex-col items-center justify-center">
+            <button type="button" data-lvl="5" class="comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center">
               <span class="text-[9px] font-mono-num opacity-80">LEGEND</span>
               <span class="text-[11px] font-bold leading-tight">Olympics</span>
             </button>
@@ -685,7 +721,7 @@
           </div>
         </div>
 
-        <div id="relay-lineup-panel" class="hidden rounded-[4px] bg-slate-900/90 border border-amber-400/35 p-3.5 space-y-2">
+        <div id="relay-lineup-panel" class="hidden rounded-2xl bg-slate-900/90 border border-amber-400/35 p-3.5 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <h3 id="relay-panel-title" class="text-xs font-bold uppercase tracking-wider text-amber-300">Relay Order</h3>
             <span class="text-[11px] text-slate-400">Change runners in Athletes</span>
@@ -695,52 +731,52 @@
       </div>
 
       <!-- PANEL B: ONLINE 1V1 -->
-      <div id="panel-online" class="hidden flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
-        <div class="rounded-[4px] bg-slate-900/95 border border-white/12 p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+      <div id="panel-online" class="hidden overflow-y-auto p-4 sm:p-5 space-y-3.5">
+        <div class="rounded-2xl bg-slate-900/95 border border-white/12 p-3.5 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
           <div class="sm:col-span-5 space-y-1">
             <label for="player-display-name" class="block text-[11px] font-bold text-amber-300">Your Name</label>
-            <input id="player-display-name" type="text" maxlength="18" placeholder="Enter your name..." class="w-full bg-slate-950 border border-white/20 rounded-[3px] px-3 py-2 text-sm font-semibold text-white placeholder-slate-500 focus:border-amber-400" />
+            <input id="player-display-name" type="text" maxlength="18" placeholder="Enter your name..." class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-sm font-semibold text-white placeholder-slate-500 focus:border-amber-400" />
           </div>
           <div class="sm:col-span-4 space-y-1">
             <label for="mp-quick-event" class="block text-[11px] font-bold text-slate-300">Event</label>
-            <select id="mp-quick-event" class="w-full bg-slate-950 border border-white/20 rounded-[3px] px-3 py-2 text-sm font-semibold text-white focus:border-amber-400"></select>
+            <select id="mp-quick-event" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-sm font-semibold text-white focus:border-amber-400"></select>
           </div>
           <div class="sm:col-span-3 space-y-1">
             <label for="mp-quick-athlete" class="block text-[11px] font-bold text-slate-300">Runner</label>
-            <select id="mp-quick-athlete" class="w-full bg-slate-950 border border-white/20 rounded-[3px] px-3 py-2 text-sm font-semibold text-white focus:border-amber-400"></select>
+            <select id="mp-quick-athlete" class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-sm font-semibold text-white focus:border-amber-400"></select>
           </div>
         </div>
 
-        <div class="rounded-[4px] bg-slate-900/90 border border-emerald-400/30 p-4 space-y-3.5">
+        <div class="rounded-2xl bg-slate-900/90 border border-emerald-400/30 p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="font-display italic font-extrabold text-xl uppercase text-white">Race a Friend</h3>
-              <p id="online-status-text" class="text-xs text-slate-300 mt-0.5">Host a room for a 4-letter code, or type a friend's code to join.</p>
+              <p id="online-status-text" class="text-xs text-slate-300 mt-0.5">Host for a 4-letter code, or enter a friend's code.</p>
             </div>
             <div class="flex items-center gap-2">
-              <span id="online-ping-badge" class="hidden text-[11px] font-mono-num font-bold px-2 py-1 rounded-[2px] bg-sky-500/20 text-sky-300 border border-sky-400/35">-- ms</span>
-              <span id="online-conn-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-[2px] bg-slate-800 text-slate-300 border border-white/15">Not connected</span>
+              <span id="online-ping-badge" class="hidden text-[11px] font-mono-num font-bold px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35">-- ms</span>
+              <span id="online-conn-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 border border-white/15">Not connected</span>
             </div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div class="rounded-[3px] bg-slate-950/85 border border-white/12 p-3.5 space-y-2.5">
+            <div class="rounded-xl bg-slate-950/85 border border-white/12 p-3 space-y-2">
               <div class="text-xs font-bold text-amber-300">Host a Room</div>
               <div class="flex items-center gap-2">
                 <button id="btn-host-room" type="button" class="tool-btn px-4 py-2 text-xs font-bold text-white border-emerald-400/50">
                   Create Room
                 </button>
-                <div id="host-code-box" class="hidden flex-1 flex items-center justify-between bg-slate-900 border border-emerald-400/40 rounded-[3px] px-3 py-1.5">
+                <div id="host-code-box" class="hidden flex-1 flex items-center justify-between bg-slate-900 border border-emerald-400/40 rounded-xl px-3 py-1.5">
                   <span id="host-room-code" class="font-mono-num text-base font-black text-emerald-300 tracking-[0.22em]">----</span>
-                  <button id="btn-copy-code" type="button" class="text-[11px] font-bold px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-white">Copy</button>
+                  <button id="btn-copy-code" type="button" class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer">Copy</button>
                 </div>
               </div>
             </div>
 
-            <div class="rounded-[3px] bg-slate-950/85 border border-white/12 p-3.5 space-y-2.5">
+            <div class="rounded-xl bg-slate-950/85 border border-white/12 p-3 space-y-2">
               <div class="text-xs font-bold text-sky-300">Join a Room</div>
               <div class="flex items-center gap-2">
-                <input id="join-room-input" type="text" maxlength="4" placeholder="ABCD" class="flex-1 bg-slate-900 border border-white/15 rounded-[3px] px-3 py-2 text-sm font-mono-num font-black uppercase tracking-[0.22em] text-center text-white placeholder-slate-500" />
+                <input id="join-room-input" type="text" maxlength="4" placeholder="ABCD" class="flex-1 bg-slate-900 border border-white/15 rounded-xl px-3 py-2 text-sm font-mono-num font-black uppercase tracking-[0.22em] text-center text-white placeholder-slate-500" />
                 <button id="btn-join-room" type="button" class="tool-btn px-4 py-2 text-xs font-bold text-white border-sky-400/50">
                   Join
                 </button>
@@ -748,15 +784,15 @@
             </div>
           </div>
 
-          <div class="rounded-[3px] bg-slate-950/90 border border-white/12 p-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            <div class="flex items-center justify-between rounded-[3px] bg-amber-500/10 border border-amber-400/30 px-3 py-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="flex items-center justify-between rounded-xl bg-amber-500/10 border border-amber-400/30 px-3.5 py-2.5">
               <div>
                 <div class="text-[10px] font-bold uppercase text-amber-300">You</div>
                 <div id="lobby-local-player" class="text-xs font-bold text-white">Player 1 &bull; Matthew Boling</div>
               </div>
               <span class="text-[11px] font-bold text-emerald-300">Ready</span>
             </div>
-            <div class="flex items-center justify-between rounded-[3px] bg-sky-500/10 border border-sky-400/30 px-3 py-2.5">
+            <div class="flex items-center justify-between rounded-xl bg-sky-500/10 border border-sky-400/30 px-3.5 py-2.5">
               <div>
                 <div class="text-[10px] font-bold uppercase text-sky-300">Opponent</div>
                 <div id="lobby-remote-player" class="text-xs font-bold text-slate-400">Waiting...</div>
@@ -767,17 +803,17 @@
         </div>
       </div>
 
-      <!-- PANEL C: ATHLETES & SCOUTING -->
-      <div id="panel-athletes" class="hidden flex-1 min-h-0 overflow-y-auto p-4 sm:p-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          <div class="lg:col-span-7 space-y-3 min-w-0">
+      <!-- PANEL C: ATHLETES & SCOUTING (Balanced Side-by-Side) -->
+      <div id="panel-athletes" class="hidden overflow-y-auto p-4 sm:p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:items-stretch">
+          <div class="lg:col-span-7 flex flex-col gap-3 min-w-0">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="text-xs font-bold uppercase tracking-wider text-slate-300">
                 <span id="roster-heading-mode">Select Athlete</span> (<span id="unlocked-roster-pill" class="text-emerald-300">4 / 98</span>)
               </div>
               <div class="flex items-center gap-2">
-                <input id="athlete-search" type="text" placeholder="Search athletes..." class="bg-slate-900 border border-white/15 rounded-[3px] px-2.5 py-1.5 text-xs text-white placeholder-slate-400 w-36 sm:w-44" />
-                <select id="athlete-style-filter" class="bg-slate-900 border border-white/15 rounded-[3px] px-2 py-1.5 text-xs font-semibold text-white">
+                <input id="athlete-search" type="text" placeholder="Search athletes..." class="bg-slate-900 border border-white/15 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-400 w-36 sm:w-44" />
+                <select id="athlete-style-filter" class="bg-slate-900 border border-white/15 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-white">
                   <option value="ALL">All Styles</option>
                   <option value="EXPLOSIVE">Explosive</option>
                   <option value="BALANCED">Balanced</option>
@@ -787,12 +823,12 @@
               </div>
             </div>
 
-            <div id="relay-pick-bar" class="hidden rounded-[3px] bg-amber-500/10 border border-amber-400/30 p-2.5 space-y-1.5">
+            <div id="relay-pick-bar" class="hidden rounded-xl bg-amber-500/10 border border-amber-400/30 p-2.5 space-y-1.5">
               <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Pick Relay Leg</div>
               <div id="relay-pick-slots" class="flex flex-wrap gap-1.5"></div>
             </div>
 
-            <div id="athlete-inspector" class="rounded-[4px] bg-slate-950/90 border border-white/12 p-3 grid grid-cols-4 gap-2 text-center">
+            <div id="athlete-inspector" class="rounded-2xl bg-slate-950/90 border border-white/12 p-3 grid grid-cols-4 gap-2 text-center">
               <div>
                 <div class="text-[9px] font-mono-num uppercase text-slate-400">60m / 100m</div>
                 <div id="insp-short" class="font-mono-num text-xs font-extrabold text-white mt-0.5">6.56 / 9.98</div>
@@ -814,46 +850,61 @@
             <div id="athlete-list"></div>
           </div>
 
-          <div class="lg:col-span-5 rounded-[4px] bg-slate-900/95 border border-amber-400/30 p-4 flex flex-col gap-3 min-w-0">
-            <div>
-              <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400">
-                <span>Unlock Athletes</span>
-                <span id="gacha-pool-count" class="text-amber-300 font-mono-num font-bold">4 / 98</span>
+          <div class="lg:col-span-5 rounded-2xl bg-slate-900/95 border border-amber-400/30 p-4 flex flex-col gap-3 min-w-0 justify-between">
+            <div class="space-y-2.5">
+              <div>
+                <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400">
+                  <span>Collection Progress</span>
+                  <span id="gacha-pool-count" class="text-amber-300 font-mono-num font-bold">4 / 98</span>
+                </div>
+                <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden mt-1.5 border border-white/10">
+                  <div id="gacha-progress-bar" class="h-full bg-gradient-to-r from-[#f05423] to-amber-300 rounded-full transition-all duration-300" style="width: 4%;"></div>
+                </div>
               </div>
-              <div class="font-display italic font-extrabold text-2xl uppercase text-white mt-0.5">Scout New Runners</div>
-              <p class="text-xs text-slate-300 mt-1">Use credits from races to unlock new runners. No duplicates until you own everyone.</p>
+
+              <div>
+                <div class="font-display italic font-extrabold text-2xl uppercase text-white">Scout New Runners</div>
+                <p class="text-xs text-slate-300 mt-0.5">Spend credits earned from races to unlock new runners with no duplicates until your roster is full.</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button id="btn-pull-1" type="button" class="tool-btn rounded-2xl py-3 px-3 border-amber-400/50 text-white flex flex-col items-center justify-center">
+                  <span class="text-xs font-extrabold">Scout 1</span>
+                  <span class="text-[11px] font-mono-num font-bold text-amber-300">200 credits</span>
+                </button>
+                <button id="btn-pull-5" type="button" class="primary-btn rounded-2xl py-3 px-3 text-white flex flex-col items-center justify-center">
+                  <span class="text-xs font-extrabold">Scout 5</span>
+                  <span class="text-[11px] font-mono-num font-bold text-amber-200">900 credits</span>
+                </button>
+              </div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5">
-              <button id="btn-pull-1" type="button" class="tool-btn py-2.5 px-3 border-amber-400/50 text-white flex flex-col items-center justify-center">
-                <span class="text-xs font-extrabold">Scout 1</span>
-                <span class="text-[11px] font-mono-num font-bold text-amber-300">200 credits</span>
-              </button>
-              <button id="btn-pull-5" type="button" class="primary-btn py-2.5 px-3 text-white flex flex-col items-center justify-center">
-                <span class="text-xs font-extrabold">Scout 5</span>
-                <span class="text-[11px] font-mono-num font-bold text-amber-200">900 credits</span>
-              </button>
-            </div>
-
-            <div id="gacha-results-grid" class="grid grid-cols-1 gap-2 content-start max-h-[240px] overflow-y-auto pr-1">
-              <div class="text-center py-6 px-3 text-xs text-slate-400 border border-dashed border-white/15 rounded-[3px]">
-                Scouted runners appear here.
+            <div id="gacha-results-grid" class="flex-1 grid grid-cols-1 gap-2 content-start max-h-[260px] overflow-y-auto pr-1 mt-1">
+              <div class="rounded-xl bg-slate-950/70 border border-white/10 p-3 text-xs text-slate-300 space-y-2">
+                <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Starter Athletes</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2.5 py-1 rounded-full bg-white/8 text-slate-200 text-[11px] font-semibold">M. Boling</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/8 text-slate-200 text-[11px] font-semibold">I. Okon</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/8 text-slate-200 text-[11px] font-semibold">J. Lyles</span>
+                  <span class="px-2.5 py-1 rounded-full bg-white/8 text-slate-200 text-[11px] font-semibold">T. Tyantini</span>
+                </div>
+                <div class="text-[11px] text-slate-400 pt-1">Scout results will appear right here.</div>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- PANEL D: SETTINGS -->
-      <div id="panel-settings" class="hidden flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
+      <!-- PANEL D: SETTINGS (Includes Weather & Track Surface) -->
+      <div id="panel-settings" class="hidden overflow-y-auto p-4 sm:p-5 space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-[4px] bg-slate-900/90 border border-white/12 p-4 space-y-2">
+          <div class="rounded-2xl bg-slate-900/90 border border-white/12 p-4 space-y-2">
             <label for="settings-player-name" class="block text-xs font-bold uppercase tracking-wider text-amber-300">Display Name</label>
-            <input id="settings-player-name" type="text" maxlength="18" placeholder="Enter your name..." class="w-full bg-slate-950 border border-white/20 rounded-[3px] px-3 py-2 text-sm font-semibold text-white focus:border-amber-400" />
+            <input id="settings-player-name" type="text" maxlength="18" placeholder="Enter your name..." class="w-full bg-slate-950 border border-white/20 rounded-xl px-3 py-2 text-sm font-semibold text-white focus:border-amber-400" />
             <p class="text-xs text-slate-400">Shown above your runner and in online races.</p>
           </div>
 
-          <div class="rounded-[4px] bg-slate-900/90 border border-white/12 p-4 space-y-2">
+          <div class="rounded-2xl bg-slate-900/90 border border-white/12 p-4 space-y-2">
             <div class="text-xs font-bold uppercase tracking-wider text-slate-300">Camera &amp; Sound</div>
             <div class="grid grid-cols-2 gap-2.5">
               <button id="set-cycle-cam" type="button" class="option-card text-left">
@@ -869,12 +920,12 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="rounded-[4px] bg-slate-900/90 border border-white/12 p-4 space-y-2.5">
+          <div class="rounded-2xl bg-slate-900/90 border border-white/12 p-4 space-y-2.5">
             <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Weather &amp; Time</h3>
-            <div id="weather-grid" class="grid grid-cols-4 gap-2"></div>
+            <div id="weather-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
           </div>
 
-          <div class="rounded-[4px] bg-slate-900/90 border border-white/12 p-4 space-y-2.5">
+          <div class="rounded-2xl bg-slate-900/90 border border-white/12 p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
               <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300">Track Surface</h3>
               <span id="cosmetic-progress-label" class="text-[11px] font-mono-num text-amber-300">0 races &bull; 0 wins</span>
@@ -885,11 +936,11 @@
       </div>
 
       <!-- Modal Footer -->
-      <div class="px-4 sm:px-5 py-3 border-t border-white/10 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="px-4 sm:px-6 py-3.5 border-t border-white/10 bg-slate-900/90 flex flex-wrap items-center justify-between gap-3 shrink-0">
         <div class="text-xs text-slate-300 truncate max-w-full sm:max-w-[65%]">
           Selected: <strong id="footer-selected-summary" class="text-white">Matthew Boling (USA) &mdash; 100m</strong>
         </div>
-        <button id="btn-launch-race" type="button" class="primary-btn px-6 py-2.5 text-sm font-display italic font-black text-white uppercase tracking-wider">
+        <button id="btn-launch-race" type="button" class="primary-btn rounded-2xl px-6 py-2.5 text-sm font-display italic font-black text-white uppercase tracking-wider">
           Start Race &rarr;
         </button>
       </div>
@@ -898,15 +949,15 @@
 
   <!-- RESULTS MODAL -->
   <div id="results-modal" class="fixed inset-0 z-40 hidden bg-slate-950/78 backdrop-blur-md flex items-center justify-center p-3">
-    <div class="surface-panel w-full max-w-2xl overflow-hidden" style="border-top: 3px solid #f05423;">
-      <div class="px-5 py-3.5 border-b border-white/10 bg-slate-900/85 flex items-center justify-between gap-2">
+    <div class="surface-panel rounded-3xl w-full max-w-2xl overflow-hidden border border-white/15">
+      <div class="px-5 py-4 border-b border-white/10 bg-slate-900/85 flex items-center justify-between gap-2">
         <div>
           <div class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Race Results</div>
           <h2 id="res-event-title" class="font-display italic font-black text-2xl text-white uppercase">100M FINAL</h2>
         </div>
         <div id="res-wind-bank" class="text-right text-xs font-mono-num text-slate-300">Wind: +0.6 m/s</div>
       </div>
-      <div class="p-4 max-h-[56dvh] overflow-y-auto">
+      <div class="p-4 sm:p-5 max-h-[58dvh] overflow-y-auto">
         <table class="w-full text-left text-xs sm:text-sm">
           <thead>
             <tr class="text-[10px] font-mono-num uppercase text-slate-400 border-b border-white/10">
@@ -921,7 +972,7 @@
           <tbody id="results-tbody" class="divide-y divide-white/5"></tbody>
         </table>
 
-        <div class="mt-3.5 grid grid-cols-3 gap-2 rounded-[3px] bg-slate-900/85 p-2.5 border border-white/10 text-center">
+        <div class="mt-3.5 grid grid-cols-3 gap-2 rounded-2xl bg-slate-900/85 p-3 border border-white/10 text-center">
           <div>
             <div class="text-[9px] font-mono-num text-slate-400 uppercase font-bold">Avg Cadence</div>
             <div id="res-avg-cps" class="font-mono-num text-sm font-extrabold text-sky-300">0.0 /s</div>
@@ -936,7 +987,7 @@
           </div>
         </div>
 
-        <div class="mt-2.5 rounded-[3px] bg-amber-500/15 border border-amber-400/40 px-3.5 py-2 flex items-center justify-between gap-2">
+        <div class="mt-2.5 rounded-2xl bg-amber-500/15 border border-amber-400/40 px-4 py-2.5 flex items-center justify-between gap-2">
           <div>
             <div class="text-xs font-bold text-white">Credits Earned</div>
             <div id="res-credits-breakdown" class="text-[11px] text-amber-200/90">Finish reward</div>
@@ -944,14 +995,14 @@
           <div id="res-credits-earned" class="font-mono-num text-lg font-black text-amber-300">+150</div>
         </div>
       </div>
-      <div class="px-4 py-3 border-t border-white/10 bg-slate-900/85 flex flex-wrap items-center justify-end gap-2">
-        <button id="btn-res-replay" type="button" class="tool-btn px-3.5 py-2 text-xs font-bold border-sky-400/50 text-sky-200">
+      <div class="px-5 py-3.5 border-t border-white/10 bg-slate-900/85 flex flex-wrap items-center justify-end gap-2">
+        <button id="btn-res-replay" type="button" class="tool-btn rounded-xl px-3.5 py-2 text-xs font-bold border-sky-400/50 text-sky-200">
           Photo Finish Replay
         </button>
-        <button id="btn-res-home" type="button" class="tool-btn px-4 py-2 text-xs font-bold text-slate-200 hover:text-white">
+        <button id="btn-res-home" type="button" class="tool-btn rounded-xl px-4 py-2 text-xs font-bold text-slate-200 hover:text-white">
           Home
         </button>
-        <button id="btn-res-rematch" type="button" class="primary-btn px-5 py-2 text-xs font-extrabold text-white uppercase" style="min-height: 36px;">
+        <button id="btn-res-rematch" type="button" class="primary-btn rounded-xl px-5 py-2 text-xs font-extrabold text-white uppercase" style="min-height: 38px;">
           Run Again
         </button>
       </div>
@@ -1321,7 +1372,7 @@
   };
 
   // ============================================================================
-  // 5. TRACK GEOMETRY, TEXTURES, 3D STADIUMS & ANIMATED HUMAN SPECTATORS
+  // 5. TRACK GEOMETRY, TEXTURES, 3D STADIUMS, OCCLUSION & HUMAN SPECTATORS
   // ============================================================================
   const OUTDOOR_TRACK = { centerX: 0, centerZ: 0, straight: 84.39, innerR: 36.50, lanes: 8, laneWidth: 1.22, chuteExtra: 28.0 };
   const INDOOR_TRACK  = { centerX: 205, centerZ: 0, straight: 45.34, innerR: 17.20, lanes: 6, laneWidth: 1.00, maxBankDeg: 11.5, maxBankRad: (11.5 * Math.PI) / 180 };
@@ -1341,6 +1392,119 @@
   const floodlightBeams = [];
   const stadiumFlags = [];
 
+  // Camera occlusion registry (temporarily hides blocking posts, columns, walls, roofs & trees)
+  const occludableMeshes = [];
+  let occlGhostMat = null;
+  let occlRaycaster = null;
+  const _occlDir = () => new THREE.Vector3();
+  let _rOrigin = null;
+  let _rTarget = null;
+  let _rVec = null;
+
+  function registerOccluder(obj) {
+    if (!obj) return;
+    if (obj.isMesh) {
+      if (obj.userData.isOccluder) return;
+      obj.userData.isOccluder = true;
+      obj.userData.origMaterial = obj.material;
+      obj.userData.occlHold = 0;
+      obj.userData.occlHidden = false;
+      occludableMeshes.push(obj);
+    } else if (obj.children && obj.children.length) {
+      obj.children.forEach(ch => registerOccluder(ch));
+    }
+  }
+
+  function clearOccluderHitStates() {
+    for (let i = 0; i < occludableMeshes.length; i++) {
+      const m = occludableMeshes[i];
+      if (m.userData.occlHidden) {
+        m.material = m.userData.origMaterial;
+        m.userData.occlHidden = false;
+        m.userData.occlHold = 0;
+      }
+    }
+  }
+
+  function updateCameraOcclusion(dt) {
+    if (!camera || !occlRaycaster || !occlGhostMat || !occludableMeshes.length) return;
+    if (!_rOrigin) {
+      _rOrigin = _occlDir();
+      _rTarget = _occlDir();
+      _rVec = _occlDir();
+    }
+
+    const hitSet = new Set();
+    const targetPoints = [];
+
+    if (gameMode === 'HOME') {
+      if (cameraSmoothLook) targetPoints.push(cameraSmoothLook.clone());
+    } else if (raceState === 'REPLAY') {
+      const midLane = (activeEvent.lanes - 1) * 0.5;
+      const finMid = getTrackTransform(activeEvent, midLane, activeEvent.distance);
+      const fin0 = getTrackTransform(activeEvent, 0, activeEvent.distance);
+      const finN = getTrackTransform(activeEvent, activeEvent.lanes - 1, activeEvent.distance);
+      targetPoints.push(
+        new THREE.Vector3(finMid.x, finMid.y + 1.1, finMid.z),
+        new THREE.Vector3(fin0.x, fin0.y + 1.0, fin0.z),
+        new THREE.Vector3(finN.x, finN.y + 1.0, finN.z)
+      );
+    } else if (raceState === 'FALSE_START' && falseStartCutscene) {
+      const p = falseStartCutscene.offender.mesh.position;
+      targetPoints.push(new THREE.Vector3(p.x, p.y + 1.1, p.z));
+    } else if (playerRunner && CAM_MODES[camModeIdx] !== 'First-Person') {
+      const p = playerRunner.mesh.position;
+      targetPoints.push(
+        new THREE.Vector3(p.x, p.y + 1.05, p.z),
+        new THREE.Vector3(p.x, p.y + 1.72, p.z),
+        new THREE.Vector3(p.x, p.y + 0.45, p.z)
+      );
+    }
+
+    _rOrigin.copy(camera.position);
+
+    for (let t = 0; t < targetPoints.length; t++) {
+      _rTarget.copy(targetPoints[t]);
+      _rVec.subVectors(_rTarget, _rOrigin);
+      const dist = _rVec.length();
+      if (dist < 0.8) continue;
+      _rVec.normalize();
+
+      // Forward ray: camera -> target (catches outer faces & solid posts/columns)
+      occlRaycaster.set(_rOrigin, _rVec);
+      occlRaycaster.near = 0.05;
+      occlRaycaster.far = Math.max(0.1, dist - 0.45);
+      const hitsFwd = occlRaycaster.intersectObjects(occludableMeshes, false);
+      for (let h = 0; h < hitsFwd.length; h++) hitSet.add(hitsFwd[h].object);
+
+      // Reverse ray: target -> camera (catches single-sided inner walls/roofs if camera clips behind them)
+      _rVec.negate();
+      occlRaycaster.set(_rTarget, _rVec);
+      occlRaycaster.near = 0.45;
+      occlRaycaster.far = Math.max(0.5, dist + 0.25);
+      const hitsRev = occlRaycaster.intersectObjects(occludableMeshes, false);
+      for (let h = 0; h < hitsRev.length; h++) hitSet.add(hitsRev[h].object);
+    }
+
+    // Apply with smooth hysteresis so edges never flicker
+    for (let i = 0; i < occludableMeshes.length; i++) {
+      const m = occludableMeshes[i];
+      if (hitSet.has(m)) {
+        m.userData.occlHold = 0.26;
+        if (!m.userData.occlHidden) {
+          m.material = occlGhostMat;
+          m.userData.occlHidden = true;
+        }
+      } else if (m.userData.occlHidden) {
+        m.userData.occlHold -= dt;
+        if (m.userData.occlHold <= 0) {
+          m.material = m.userData.origMaterial;
+          m.userData.occlHidden = false;
+        }
+      }
+    }
+  }
+
   let scene = null, camera = null, renderer = null;
   let sunLight = null, hemiLight = null, indoorKeyLight = null, indoorLight1 = null, indoorLight2 = null;
   let skyMesh = null, skyCanvas = null, skyCtx = null, skyTex = null;
@@ -1358,92 +1522,56 @@
   let markingsGroup = null;
   let cutsceneGroup = null;
 
-  // Animated Instanced Human Spectators (separate systems for outdoor vs indoor)
   let outdoorCrowdSys = null;
   let indoorCrowdSys = null;
   let crowdExcitement = 0.45;
   let crowdShockTimer = 0;
 
-  // Reusable zero-allocation math helpers for spectator animation
-  const _cDummy = () => new THREE.Object3D();
   let _crowdRootObj = null;
   let _crowdPartObj = null;
   let _crowdMatRoot = null;
   let _crowdMatLocal = null;
   let _crowdMatFinal = null;
 
-  // Everyday muted, earthy, pastel, and neutral casual shirt colors clearly distinct from athletes' bold racing kits
   const SPECTATOR_SHIRT_PALETTE = [
-    0x9ca3af, // heather grey
-    0xd6ccc2, // warm oatmeal
-    0xb08968, // camel tan
-    0x8d99ae, // dusty slate
-    0x90a998, // muted sage
-    0xc9a0a0, // dusty rose
-    0x9f8ba8, // soft lavender
-    0x7f675b, // mocha brown
-    0xd4b996, // sand khaki
-    0x6b7c85, // washed steel
-    0xc5896e, // terracotta peach
-    0x7b8f6e, // olive moss
-    0x8b6b7a, // muted plum
-    0xe5dfd5, // linen cream
-    0x6d7f91, // faded denim
-    0xa89f91, // warm stone
-    0x7a928d, // dusty seafoam
-    0xb89c8a, // taupe blush
-    0x857f74, // driftwood grey
-    0xab9782  // wheat beige
+    0x9ca3af, 0xd6ccc2, 0xb08968, 0x8d99ae, 0x90a998, 0xc9a0a0, 0x9f8ba8, 0x7f675b,
+    0xd4b996, 0x6b7c85, 0xc5896e, 0x7b8f6e, 0x8b6b7a, 0xe5dfd5, 0x6d7f91, 0xa89f91,
+    0x7a928d, 0xb89c8a, 0x857f74, 0xab9782
   ];
   const SPECTATOR_PANTS_PALETTE = [0x2d3748, 0x3f4756, 0x3b3532, 0x4b5563, 0x4a4239, 0x525d6e, 0x57534e];
   const SPECTATOR_SKIN_PALETTE  = [0xf3cfb6, 0xe0ac69, 0xc68642, 0x8d5524, 0x6f401a, 0x4f2d14, 0xd8b295];
   const SPECTATOR_HAIR_PALETTE  = [0x1c1715, 0x32221a, 0x5c3c24, 0x8b5e34, 0xc8a165, 0x7a7f86, 0x6b4f4b, 0x4b5563];
 
   function createSpectatorGeometries() {
-    // Organic rounded human torso with soft T-shirt shoulders (no boxy cubes!)
     const torsoPts = [
-      new THREE.Vector2(0.001, 0.00),
-      new THREE.Vector2(0.160, 0.02),
-      new THREE.Vector2(0.175, 0.14),
-      new THREE.Vector2(0.196, 0.34),
-      new THREE.Vector2(0.228, 0.45),
-      new THREE.Vector2(0.190, 0.52),
-      new THREE.Vector2(0.088, 0.55),
-      new THREE.Vector2(0.001, 0.55)
+      new THREE.Vector2(0.001, 0.00), new THREE.Vector2(0.160, 0.02), new THREE.Vector2(0.175, 0.14),
+      new THREE.Vector2(0.196, 0.34), new THREE.Vector2(0.228, 0.45), new THREE.Vector2(0.190, 0.52),
+      new THREE.Vector2(0.088, 0.55), new THREE.Vector2(0.001, 0.55)
     ];
     const torsoGeo = new THREE.LatheGeometry(torsoPts, 10);
     torsoGeo.scale(1.06, 1.0, 0.66);
     torsoGeo.computeVertexNormals();
 
-    // Rounded seated lower body / legs base anchored on seat/riser
     const legsGeo = new THREE.CylinderGeometry(0.172, 0.145, 0.40, 8);
     legsGeo.scale(1.08, 1.0, 1.15);
     legsGeo.translate(0, 0.20, 0.06);
     legsGeo.computeVertexNormals();
 
-    // Sculpted human head
     const headGeo = new THREE.SphereGeometry(0.128, 10, 8);
     headGeo.scale(0.95, 1.08, 0.96);
 
-    // Hair / casual cap dome
     const hairGeo = new THREE.SphereGeometry(0.135, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.56);
     hairGeo.scale(0.98, 1.04, 1.02);
     hairGeo.translate(0, 0.014, -0.010);
 
-    // Rounded short-sleeve arm pivoted at the shoulder (y=0 -> hangs down to y=-0.46)
     const armPts = [
-      new THREE.Vector2(0.001,  0.03),
-      new THREE.Vector2(0.056,  0.01),
-      new THREE.Vector2(0.050, -0.11),
-      new THREE.Vector2(0.044, -0.24),
-      new THREE.Vector2(0.036, -0.39),
-      new THREE.Vector2(0.044, -0.44),
+      new THREE.Vector2(0.001,  0.03), new THREE.Vector2(0.056,  0.01), new THREE.Vector2(0.050, -0.11),
+      new THREE.Vector2(0.044, -0.24), new THREE.Vector2(0.036, -0.39), new THREE.Vector2(0.044, -0.44),
       new THREE.Vector2(0.001, -0.47)
     ];
     const armGeo = new THREE.LatheGeometry(armPts, 8);
     armGeo.computeVertexNormals();
 
-    // Tiny T-shirt sleeve cuff matching shirt color at shoulder
     const sleeveGeo = new THREE.CylinderGeometry(0.058, 0.052, 0.15, 8);
     sleeveGeo.translate(0, -0.05, 0);
 
@@ -1456,8 +1584,8 @@
     if (!specs.length) return null;
     if (!sharedCrowdGeos) sharedCrowdGeos = createSpectatorGeometries();
     if (!_crowdRootObj) {
-      _crowdRootObj = _cDummy();
-      _crowdPartObj = _cDummy();
+      _crowdRootObj = new THREE.Object3D();
+      _crowdPartObj = new THREE.Object3D();
       _crowdMatRoot = new THREE.Matrix4();
       _crowdMatLocal = new THREE.Matrix4();
       _crowdMatFinal = new THREE.Matrix4();
@@ -1482,7 +1610,6 @@
 
     const col = new THREE.Color();
     const actors = specs.map((sp, i) => {
-      // Deterministic hash for variety in clothing, skin, hair, height & animation style
       const h = Math.abs(Math.sin(i * 12.9898 + sp.x * 0.7 + sp.z * 1.1) * 43758.5453);
       const shirtHex = SPECTATOR_SHIRT_PALETTE[(i * 7 + Math.floor(h * 19)) % SPECTATOR_SHIRT_PALETTE.length];
       const pantsHex = SPECTATOR_PANTS_PALETTE[(i * 3 + Math.floor(h * 11)) % SPECTATOR_PANTS_PALETTE.length];
@@ -1506,14 +1633,10 @@
       meshes.hair.setColorAt(i, col);
 
       return {
-        x: sp.x,
-        y: sp.y,
-        z: sp.z,
-        ry: sp.ry,
+        x: sp.x, y: sp.y, z: sp.z, ry: sp.ry,
         scale: 0.90 + (h % 1) * 0.22,
         phase: (i * 1.37) + (h % 6.283),
         speed: 3.6 + ((i * 17) % 10) * 0.28,
-        // 6 distinct cheering styles
         style: i % 6,
         azimuth: Math.atan2(sp.z, sp.x)
       };
@@ -1539,30 +1662,21 @@
       const sc = a.scale;
       const t = timeSec * a.speed + a.phase;
 
-      // Rolling stadium wave trigger around the oval
       let angDiff = Math.abs(a.azimuth - waveAngle);
       if (angDiff > Math.PI) angDiff = Math.PI * 2 - angDiff;
       const wavePulse = Math.max(0, 1 - angDiff / 0.52);
       const waveLift = wavePulse * wavePulse * (0.20 + energy * 0.22);
 
       let bounceY = waveLift;
-      let torsoTiltX = 0;
-      let torsoTurnY = 0;
-      let headNodX = 0;
-      let headTurnY = 0;
-
-      // Left arm (+X) and Right arm (-X) shoulder rotations (local +Z faces the track)
-      let lArmRx = -0.35, lArmRz = -0.14;
-      let rArmRx = -0.35, rArmRz =  0.14;
+      let torsoTiltX = 0, torsoTurnY = 0, headNodX = 0, headTurnY = 0;
+      let lArmRx = -0.35, lArmRz = -0.14, rArmRx = -0.35, rArmRz = 0.14;
 
       if (isShock) {
-        // False-start startled reaction: hands raised to head leaning back slightly
         torsoTiltX = -0.08 + Math.sin(t * 2.2) * 0.04;
         lArmRx = -2.45; lArmRz = -0.58;
         rArmRx = -2.45; rArmRz =  0.58;
         headNodX = -0.12;
       } else if (a.style === 0) {
-        // Double-arm cheering pump
         const pump = 0.5 + 0.5 * Math.sin(t);
         const eff = 0.28 + energy * 0.72;
         bounceY += pump * 0.075 * eff;
@@ -1573,7 +1687,6 @@
         rArmRz =  0.22 + pump * 0.14;
         headNodX = -0.12 * pump * eff;
       } else if (a.style === 1) {
-        // Single-arm overhead wave
         const eff = 0.35 + energy * 0.65;
         const w = Math.sin(t * 1.18);
         torsoTurnY = w * 0.08 * eff;
@@ -1583,7 +1696,6 @@
         lArmRz = -0.16;
         headTurnY = -w * 0.10;
       } else if (a.style === 2) {
-        // Rhythmic forward clapping
         const eff = 0.25 + energy * 0.75;
         const clap = 0.5 + 0.5 * Math.sin(t * 2.1);
         torsoTiltX = 0.10 * eff;
@@ -1593,7 +1705,6 @@
         rArmRz =  0.18 + (0.34 * clap) * eff;
         headNodX = clap * 0.08 * eff;
       } else if (a.style === 3) {
-        // Standing V-cheer (joins the stadium wave dramatically)
         const rise = Math.max(wavePulse, energy > 0.72 ? (0.55 + 0.45 * Math.sin(t * 0.8)) : 0.12);
         bounceY += rise * 0.22;
         torsoTiltX = 0.04 * rise;
@@ -1603,7 +1714,6 @@
         rArmRz =  0.12 + 0.36 * rise;
         headNodX = -0.16 * rise;
       } else if (a.style === 4) {
-        // Alternating fist pumps
         const eff = 0.30 + energy * 0.70;
         const pL = 0.5 + 0.5 * Math.sin(t * 1.25);
         const pR = 0.5 + 0.5 * Math.sin(t * 1.25 + Math.PI);
@@ -1614,7 +1724,6 @@
         rArmRz =  0.20;
         bounceY += Math.abs(pL - pR) * 0.05 * eff;
       } else {
-        // Relaxed fan: gentle sway, tracks runners, occasional clap at peak hype
         const sway = Math.sin(t * 0.65);
         torsoTurnY = sway * 0.14;
         headTurnY = Math.sin(t * 0.5) * 0.22;
@@ -1627,14 +1736,12 @@
         }
       }
 
-      // Root transform anchored cleanly on top of the stadium seat/riser
       _crowdRootObj.position.set(a.x, a.y, a.z);
       _crowdRootObj.rotation.set(0, a.ry, 0);
       _crowdRootObj.scale.set(sc, sc, sc);
       _crowdRootObj.updateMatrix();
       _crowdMatRoot.copy(_crowdRootObj.matrix);
 
-      // 1. Legs (stretch vertically slightly when standing during a stadium wave so feet stay grounded)
       _crowdPartObj.position.set(0, 0, 0);
       _crowdPartObj.rotation.set(0, 0, 0);
       _crowdPartObj.scale.set(1, 1 + bounceY * 1.65, 1);
@@ -1642,7 +1749,6 @@
       _crowdMatFinal.multiplyMatrices(_crowdMatRoot, _crowdPartObj.matrix);
       meshes.legs.setMatrixAt(i, _crowdMatFinal);
 
-      // 2. Torso (sits cleanly on legs at y=0.33 + bounceY)
       const torsoBaseY = 0.33 + bounceY;
       _crowdPartObj.position.set(0, torsoBaseY, 0);
       _crowdPartObj.rotation.order = 'YXZ';
@@ -1653,10 +1759,8 @@
       _crowdMatFinal.multiplyMatrices(_crowdMatRoot, _crowdMatLocal);
       meshes.torso.setMatrixAt(i, _crowdMatFinal);
 
-      // Store torso world matrix in _crowdMatLocal so head, hair, sleeves & arms follow torso tilt/turn cleanly!
       _crowdMatLocal.copy(_crowdMatFinal);
 
-      // 3. Head + Hair (attached to top of torso)
       _crowdPartObj.position.set(0, 0.67, 0);
       _crowdPartObj.rotation.set(headNodX, headTurnY, 0);
       _crowdPartObj.scale.set(1, 1, 1);
@@ -1665,7 +1769,6 @@
       meshes.head.setMatrixAt(i, _crowdMatFinal);
       meshes.hair.setMatrixAt(i, _crowdMatFinal);
 
-      // 4. Left Arm + Sleeve (pivot at left shoulder: +0.23, 0.45, 0)
       _crowdPartObj.position.set(0.23, 0.45, 0);
       _crowdPartObj.rotation.order = 'ZYX';
       _crowdPartObj.rotation.set(lArmRx, 0, lArmRz);
@@ -1675,7 +1778,6 @@
       meshes.armL.setMatrixAt(i, _crowdMatFinal);
       meshes.sleeveL.setMatrixAt(i, _crowdMatFinal);
 
-      // 5. Right Arm + Sleeve (pivot at right shoulder: -0.23, 0.45, 0)
       _crowdPartObj.position.set(-0.23, 0.45, 0);
       _crowdPartObj.rotation.order = 'ZYX';
       _crowdPartObj.rotation.set(rArmRx, 0, rArmRz);
@@ -1897,15 +1999,8 @@
       ctx.beginPath();
       ctx.arc(dotX, cy - 2, 7, 0, Math.PI * 2);
       ctx.fill();
-      if (dotX < 14) {
-        ctx.beginPath();
-        ctx.arc(dotX + W, cy - 2, 7, 0, Math.PI * 2);
-        ctx.fill();
-      } else if (dotX > W - 14) {
-        ctx.beginPath();
-        ctx.arc(dotX - W, cy - 2, 7, 0, Math.PI * 2);
-        ctx.fill();
-      }
+      if (dotX < 14) { ctx.beginPath(); ctx.arc(dotX + W, cy - 2, 7, 0, Math.PI * 2); ctx.fill(); }
+      else if (dotX > W - 14) { ctx.beginPath(); ctx.arc(dotX - W, cy - 2, 7, 0, Math.PI * 2); ctx.fill(); }
       x += slotW;
     }
   }
@@ -1920,9 +2015,7 @@
     tex.wrapS = THREE.RepeatWrapping;
     tex.wrapT = THREE.ClampToEdgeWrapping;
     tex.encoding = THREE.sRGBEncoding;
-    if (renderer && renderer.capabilities) {
-      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    }
+    if (renderer && renderer.capabilities) tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return tex;
   }
 
@@ -1962,9 +2055,7 @@
 
     const tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
-    if (renderer && renderer.capabilities) {
-      tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-    }
+    if (renderer && renderer.capabilities) tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
     return tex;
   }
 
@@ -1981,19 +2072,14 @@
     const ctx = c.getContext('2d');
     ctx.clearRect(0, 0, 128, 128);
     ctx.font = '900 84px "Barlow Condensed", Impact, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = 'rgba(255, 255, 255, 0.94)';
     ctx.fillText(String(laneNumber), 64, 66);
 
     const tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     return new THREE.MeshBasicMaterial({
-      map: tex,
-      transparent: true,
-      depthWrite: false,
-      polygonOffset: true,
-      polygonOffsetFactor: -3
+      map: tex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3
     });
   }
 
@@ -2028,7 +2114,6 @@
 
     const positions = [], uvs = [], indices = [];
     const N = ringSamples.length;
-
     for (let i = 0; i <= N; i++) {
       const s = ringSamples[i % N];
       const uCoord = (i / N) * 18;
@@ -2037,7 +2122,6 @@
       positions.push(s.cx + s.nx * rOut, 0.025 + totalWidth * Math.sin(s.bank), s.cz + s.nz * rOut);
       uvs.push(uCoord, 1);
     }
-
     for (let i = 0; i < N; i++) {
       const a = i * 2, b = i * 2 + 1;
       const c = (i + 1) * 2, d = (i + 1) * 2 + 1;
@@ -2051,14 +2135,8 @@
     geo.computeVertexNormals();
 
     const mat = new THREE.MeshStandardMaterial({
-      map: trackTexPair.map,
-      bumpMap: trackTexPair.bumpMap,
-      bumpScale: 0.015,
-      roughness: 0.86,
-      metalness: 0.02,
-      polygonOffset: true,
-      polygonOffsetFactor: -1,
-      side: THREE.DoubleSide
+      map: trackTexPair.map, bumpMap: trackTexPair.bumpMap, bumpScale: 0.015,
+      roughness: 0.86, metalness: 0.02, polygonOffset: true, polygonOffsetFactor: -1, side: THREE.DoubleSide
     });
     trackSurfaceMaterials.push(mat);
     const mesh = new THREE.Mesh(geo, mat);
@@ -2113,7 +2191,8 @@
     return pts;
   }
 
-  function buildContinuousRingBand(halfStraight, rInner, rOuter, yBottom, yTop, mat, segCurve = 56, addUnderside = false) {
+  // Supports radial sector slicing with seamless precomputed normals so only the blocking sector hides behind the camera
+  function buildContinuousRingBand(halfStraight, rInner, rOuter, yBottom, yTop, mat, segCurve = 56, addUnderside = false, sectors = 1, registerOccl = false) {
     const innerPts = createStadiumRingPoints(halfStraight, rInner, 20, segCurve);
     const outerPts = createStadiumRingPoints(halfStraight, rOuter, 20, segCurve);
     const N = innerPts.length;
@@ -2140,56 +2219,104 @@
       }
     }
 
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    geo.setIndex(indices);
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, mat);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    return mesh;
+    const fullGeo = new THREE.BufferGeometry();
+    fullGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    fullGeo.setIndex(indices);
+    fullGeo.computeVertexNormals();
+
+    if (sectors <= 1) {
+      const mesh = new THREE.Mesh(fullGeo, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      if (registerOccl) registerOccluder(mesh);
+      return mesh;
+    }
+
+    const grp = new THREE.Group();
+    const posArr = fullGeo.attributes.position.array;
+    const normArr = fullGeo.attributes.normal.array;
+    const segsPerSector = Math.ceil(N / sectors);
+
+    for (let s = 0; s < sectors; s++) {
+      const iStart = s * segsPerSector;
+      if (iStart >= N) break;
+      const iEnd = Math.min(N, (s + 1) * segsPerSector);
+      const count = iEnd - iStart;
+      const sPos = [];
+      const sNorm = [];
+      const sIdx = [];
+
+      for (let i = iStart; i <= iEnd; i++) {
+        for (let v = 0; v < 4; v++) {
+          const idx3 = (i * 4 + v) * 3;
+          sPos.push(posArr[idx3], posArr[idx3 + 1], posArr[idx3 + 2]);
+          sNorm.push(normArr[idx3], normArr[idx3 + 1], normArr[idx3 + 2]);
+        }
+      }
+      for (let i = 0; i < count; i++) {
+        const b = i * 4;
+        const n = (i + 1) * 4;
+        sIdx.push(b + 0, b + 1, n + 0, b + 1, n + 1, n + 0);
+        sIdx.push(b + 1, b + 2, n + 1, b + 2, n + 2, n + 1);
+        sIdx.push(b + 2, b + 3, n + 2, b + 3, n + 3, n + 2);
+        if (addUnderside) sIdx.push(b + 3, b + 0, n + 3, b + 0, n + 0, n + 3);
+      }
+
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.Float32BufferAttribute(sPos, 3));
+      sg.setAttribute('normal', new THREE.Float32BufferAttribute(sNorm, 3));
+      sg.setIndex(sIdx);
+      const m = new THREE.Mesh(sg, mat);
+      m.castShadow = true;
+      m.receiveShadow = true;
+      if (registerOccl) registerOccluder(m);
+      grp.add(m);
+    }
+    fullGeo.dispose();
+    return grp;
   }
 
-  function buildLedRibbonWall(halfStraight, radius, height, mat, segCurve = 64) {
+  function buildLedRibbonWall(halfStraight, radius, height, mat, segCurve = 64, sectors = 12) {
     const pts = createStadiumRingPoints(halfStraight, radius, 24, segCurve);
     const N = pts.length;
-    const positions = [];
-    const uvs = [];
-    const indices = [];
-
     let totalArc = 0;
     const arcAt = [0];
     for (let i = 1; i <= N; i++) {
-      const p = pts[i % N];
-      const prev = pts[i - 1];
+      const p = pts[i % N], prev = pts[i - 1];
       totalArc += Math.hypot(p.x - prev.x, p.z - prev.z);
       arcAt.push(totalArc);
     }
 
     const tileWidthMeters = height * 16;
     const repeatCount = Math.max(1, Math.round(totalArc / tileWidthMeters));
+    const grp = new THREE.Group();
+    const segsPerSector = Math.ceil(N / sectors);
 
-    for (let i = 0; i <= N; i++) {
-      const p = pts[i % N];
-      const u = ((totalArc - arcAt[i]) / totalArc) * repeatCount;
-      positions.push(p.x, 0.0, p.z);
-      uvs.push(u, 0);
-      positions.push(p.x, height, p.z);
-      uvs.push(u, 1);
+    for (let s = 0; s < sectors; s++) {
+      const iStart = s * segsPerSector;
+      if (iStart >= N) break;
+      const iEnd = Math.min(N, (s + 1) * segsPerSector);
+      const sPos = [], sUv = [], sIdx = [];
+      for (let i = iStart; i <= iEnd; i++) {
+        const p = pts[i % N];
+        const u = ((totalArc - arcAt[i]) / totalArc) * repeatCount;
+        sPos.push(p.x, 0.0, p.z); sUv.push(u, 0);
+        sPos.push(p.x, height, p.z); sUv.push(u, 1);
+      }
+      for (let i = 0; i < (iEnd - iStart); i++) {
+        const b = i * 2, n = (i + 1) * 2;
+        sIdx.push(b + 0, b + 1, n + 0, b + 1, n + 1, n + 0);
+      }
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute('position', new THREE.Float32BufferAttribute(sPos, 3));
+      sg.setAttribute('uv', new THREE.Float32BufferAttribute(sUv, 2));
+      sg.setIndex(sIdx);
+      sg.computeVertexNormals();
+      const mesh = new THREE.Mesh(sg, mat);
+      registerOccluder(mesh);
+      grp.add(mesh);
     }
-
-    for (let i = 0; i < N; i++) {
-      const b = i * 2;
-      const n = (i + 1) * 2;
-      indices.push(b + 0, b + 1, n + 0, b + 1, n + 1, n + 0);
-    }
-
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-    geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-    geo.setIndex(indices);
-    geo.computeVertexNormals();
-    return new THREE.Mesh(geo, mat);
+    return grp;
   }
 
   function buildOutdoorOlympicStadium() {
@@ -2226,8 +2353,7 @@
       const zMid = cfg.centerZ + cfg.innerR + (l + 0.5) * cfg.laneWidth;
       const decMat = createLaneNumberDecal(l + 1);
       const numFinish = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 0.85), decMat);
-      numFinish.rotation.x = -Math.PI / 2;
-      numFinish.rotation.z = -Math.PI / 2;
+      numFinish.rotation.x = -Math.PI / 2; numFinish.rotation.z = -Math.PI / 2;
       numFinish.position.set(finishX - 2.2, 0.052, zMid);
       group.add(numFinish);
     }
@@ -2239,19 +2365,20 @@
 
     const postMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.65, roughness: 0.28 });
     const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 3.2, 10), postMat);
-    postL.position.set(finishX, 1.6, cfg.centerZ + cfg.innerR - 0.6);
-    postL.castShadow = true;
+    postL.position.set(finishX, 1.6, cfg.centerZ + cfg.innerR - 0.6); postL.castShadow = true;
     const postR = postL.clone();
     postR.position.z = cfg.centerZ + cfg.innerR + chuteW + 0.6;
+    registerOccluder(postL);
+    registerOccluder(postR);
     group.add(postL, postR);
 
     const clockBody = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.05, 0.45), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.5 }));
     clockBody.position.set(finishX + 2.5, 0.85, cfg.centerZ + cfg.innerR - 2.6);
-    clockBody.rotation.y = -0.35;
-    clockBody.castShadow = true;
+    clockBody.rotation.y = -0.35; clockBody.castShadow = true;
     const clockFace = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.72), new THREE.MeshBasicMaterial({ color: 0xf59e0b }));
     clockFace.position.set(0, 0, 0.24);
     clockBody.add(clockFace);
+    registerOccluder(clockBody);
     group.add(clockBody);
 
     // Striped Infield Turf + Concrete Apron
@@ -2294,10 +2421,12 @@
     hjMat.position.set(22, 0.36, 18); hjMat.castShadow = true; hjMat.receiveShadow = true;
     const hjTopPad = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.14, 3.8), new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.65 }));
     hjTopPad.position.set(22, 0.79, 18); hjTopPad.castShadow = true;
+    registerOccluder(hjMat); registerOccluder(hjTopPad);
     group.add(hjMat, hjTopPad);
     for (const hjSide of [-2.3, 2.3]) {
       const hjStd = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.6, 0.14), postMat);
       hjStd.position.set(18.7, 1.3, 18 + hjSide); hjStd.castShadow = true;
+      registerOccluder(hjStd);
       group.add(hjStd);
     }
     const hjBar = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 4.6, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
@@ -2309,10 +2438,12 @@
     pvRunway.position.set(-2.0, 0.022, -18); pvRunway.receiveShadow = true;
     const pvMat = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.86, 5.2), new THREE.MeshStandardMaterial({ color: 0xe11d48, roughness: 0.74 }));
     pvMat.position.set(19.5, 0.43, -18); pvMat.castShadow = true; pvMat.receiveShadow = true;
+    registerOccluder(pvMat);
     group.add(pvRunway, pvMat);
     for (const pvSide of [-2.5, 2.5]) {
       const pvStd = new THREE.Mesh(new THREE.BoxGeometry(0.16, 5.4, 0.16), postMat);
       pvStd.position.set(16.2, 2.7, -18 + pvSide); pvStd.castShadow = true;
+      registerOccluder(pvStd);
       group.add(pvStd);
     }
 
@@ -2342,6 +2473,7 @@
       const cz = cageCenterZ + Math.sin(ang) * cageRadius;
       const cPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 6.2, 8), postMat);
       cPole.position.set(cx, 3.1, cz); cPole.castShadow = true;
+      registerOccluder(cPole);
       group.add(cPole);
       if (ci < 6) {
         const nextAng = -Math.PI * 0.65 + ((ci + 1) / 6) * Math.PI * 1.3;
@@ -2351,6 +2483,7 @@
         const panel = new THREE.Mesh(new THREE.PlaneGeometry(panelW, 5.6), cageMat);
         panel.position.set((cx + nx) * 0.5, 2.9, (cz + nz) * 0.5);
         panel.lookAt(cageCenterX, 2.9, cageCenterZ);
+        registerOccluder(panel);
         group.add(panel);
       }
     }
@@ -2359,16 +2492,16 @@
     const rWallInner = rTrackOuter + 7.8;
     group.add(buildContinuousRingBand(hs, rTrackOuter, rWallInner, -0.02, 0.015, apronMat, 56));
 
-    // Scrolling Perimeter LED Ribbon Wall
+    // Scrolling Perimeter LED Ribbon Wall (segmented so blocking segments hide cleanly)
     ledRibbonTex = createLedRibbonTexture();
     const ledWallMat = new THREE.MeshStandardMaterial({
       map: ledRibbonTex, emissiveMap: ledRibbonTex, emissive: new THREE.Color(0xffffff),
       emissiveIntensity: 0.72, roughness: 0.32
     });
-    group.add(buildContinuousRingBand(hs, rWallInner, rWallInner + 0.55, 0.0, 1.25, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }), 64));
-    group.add(buildLedRibbonWall(hs, rWallInner - 0.04, 1.22, ledWallMat, 64));
+    group.add(buildContinuousRingBand(hs, rWallInner, rWallInner + 0.55, 0.0, 1.25, new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.6 }), 64, false, 12, true));
+    group.add(buildLedRibbonWall(hs, rWallInner - 0.04, 1.22, ledWallMat, 64, 12));
 
-    // 13 Tiered Seating Risers + Uniform Empty Seats + Animated Human Spectators!
+    // 13 Tiered Seating Risers + Uniform Empty Seats + Animated Human Spectators
     const concreteMat = new THREE.MeshStandardMaterial({ color: 0x6b7685, roughness: 0.85 });
     const riserMat = new THREE.MeshStandardMaterial({ color: 0x202d40, roughness: 0.80 });
     const numTiers = 13;
@@ -2381,9 +2514,8 @@
       const rInTier = rWallInner + 0.55 + t * tierDepth;
       const rOutTier = rInTier + tierDepth;
       const yTop = 1.25 + (t + 1) * tierHeight;
-      group.add(buildContinuousRingBand(hs, rInTier, rOutTier, 0.0, yTop, t % 2 === 0 ? concreteMat : riserMat, 56));
+      group.add(buildContinuousRingBand(hs, rInTier, rOutTier, 0.0, yTop, t % 2 === 0 ? concreteMat : riserMat, 56, false, t >= 8 ? 12 : 1, t >= 8));
 
-      // Place stadium seats & animated human spectators evenly along the oval tiers
       const straightCount = t < 6 ? 20 : 14;
       const curveCount = t < 6 ? 34 : 24;
       const ringPts = createStadiumRingPoints(hs, rInTier + tierDepth * 0.52, straightCount, curveCount);
@@ -2391,23 +2523,15 @@
         const p = ringPts[i];
         const ry = Math.atan2(-p.nx, -p.nz);
         const seed = Math.abs(Math.sin(t * 91.7 + i * 37.3) * 43758.5453) % 1;
-
-        // Higher occupancy along lower & middle tiers facing the track straight
         const fillChance = t <= 6 ? 0.58 : t <= 10 ? 0.42 : 0.28;
         if (seed < fillChance && crowdSpecs.length < 520) {
-          crowdSpecs.push({
-            x: p.x + (seed - 0.25) * 0.25,
-            y: yTop,
-            z: p.z + ((seed * 17) % 1 - 0.5) * 0.16,
-            ry
-          });
+          crowdSpecs.push({ x: p.x + (seed - 0.25) * 0.25, y: yTop, z: p.z + ((seed * 17) % 1 - 0.5) * 0.16, ry });
         } else {
           emptySeatSpecs.push({ x: p.x, y: yTop + 0.09, z: p.z, ry });
         }
       }
     }
 
-    // Muted, uniform dark-slate molded seats so they clearly read as empty seats rather than colorful squares
     if (emptySeatSpecs.length > 0) {
       const seatGeo = new THREE.BoxGeometry(0.48, 0.18, 0.36);
       const seatMat = new THREE.MeshStandardMaterial({ color: 0x263549, roughness: 0.72, metalness: 0.06 });
@@ -2424,16 +2548,15 @@
       group.add(instSeats);
     }
 
-    // Build Articulated Animated Human Spectators
     outdoorCrowdSys = buildHumanCrowdSystem(group, crowdSpecs);
 
-    // Outer Facade, Support Columns, Radial Trusses & Cantilevered Roof Canopy
+    // Outer Facade, Roof Columns, Radial Trusses & Segmented Roof Canopy (occluder-enabled!)
     const rBowlOuter = rWallInner + 0.55 + numTiers * tierDepth;
     const bowlTopY = 1.25 + numTiers * tierHeight;
     const roofY = bowlTopY + 5.6;
 
     const facadeMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.72, metalness: 0.18 });
-    group.add(buildContinuousRingBand(hs, rBowlOuter, rBowlOuter + 1.4, 0.0, bowlTopY + 1.2, facadeMat, 56));
+    group.add(buildContinuousRingBand(hs, rBowlOuter, rBowlOuter + 1.4, 0.0, bowlTopY + 1.2, facadeMat, 56, false, 16, true));
 
     const rRoofInner = rWallInner + 3.2;
     const rRoofMid = rBowlOuter - 4.5;
@@ -2442,8 +2565,8 @@
       color: 0xdbeafe, roughness: 0.25, metalness: 0.15, transparent: true, opacity: 0.62, side: THREE.DoubleSide
     });
     const roofMetalMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.38, metalness: 0.45 });
-    group.add(buildContinuousRingBand(hs, rRoofInner, rRoofMid, roofY, roofY + 0.38, roofGlassMat, 64, true));
-    group.add(buildContinuousRingBand(hs, rRoofMid, rRoofOuter, roofY + 0.05, roofY + 0.65, roofMetalMat, 64, true));
+    group.add(buildContinuousRingBand(hs, rRoofInner, rRoofMid, roofY, roofY + 0.38, roofGlassMat, 64, true, 16, true));
+    group.add(buildContinuousRingBand(hs, rRoofMid, rRoofOuter, roofY + 0.05, roofY + 0.65, roofMetalMat, 64, true, 16, true));
 
     const colRingPts = createStadiumRingPoints(hs, rBowlOuter + 1.8, 8, 14);
     const trussMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.65, roughness: 0.32 });
@@ -2453,6 +2576,7 @@
       col.position.set(p.x, (roofY + 0.6) * 0.5, p.z);
       col.rotation.y = Math.atan2(p.nx, p.nz);
       col.castShadow = true;
+      registerOccluder(col);
       group.add(col);
 
       const ribLen = rRoofOuter - rRoofInner;
@@ -2461,6 +2585,7 @@
       rib.position.set(p.x - p.nx * (rBowlOuter + 1.8 - midR), roofY - 0.15, p.z - p.nz * (rBowlOuter + 1.8 - midR));
       rib.rotation.y = Math.atan2(p.nx, p.nz);
       rib.castShadow = true;
+      registerOccluder(rib);
       group.add(rib);
     });
 
@@ -2470,6 +2595,7 @@
       if (idx % 2 !== 0) return;
       const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 4.2, 6), trussMat);
       pole.position.set(p.x, roofY + 2.4, p.z);
+      registerOccluder(pole);
       group.add(pole);
 
       const fGeo = new THREE.PlaneGeometry(2.4, 1.4, 8, 4);
@@ -2478,6 +2604,7 @@
       const flag = new THREE.Mesh(fGeo, fMat);
       flag.position.set(p.x, roofY + 3.6, p.z);
       flag.rotation.y = Math.atan2(p.nx, p.nz) + 0.4;
+      registerOccluder(flag);
       group.add(flag);
       stadiumFlags.push({ mesh: flag, baseY: flag.rotation.y, phase: idx * 0.65 });
     });
@@ -2488,6 +2615,7 @@
     const pressGlass = new THREE.Mesh(new THREE.PlaneGeometry(32.5, 2.3), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.45, roughness: 0.15 }));
     pressGlass.position.set(0, 0.1, 2.22);
     pressBox.add(pressGlass);
+    registerOccluder(pressBox);
     group.add(pressBox);
 
     const jumboGroup = new THREE.Group();
@@ -2499,6 +2627,7 @@
     const jumboScreen = new THREE.Mesh(new THREE.PlaneGeometry(18.2, 9.0), new THREE.MeshBasicMaterial({ map: jumboTex }));
     jumboScreen.position.z = 0.72;
     jumboGroup.add(jumboFrame, jumboScreen);
+    registerOccluder(jumboGroup);
     group.add(jumboGroup);
 
     const cauldronX = hs + rBowlOuter + 4.5, cauldronZ = -22;
@@ -2508,6 +2637,7 @@
     cauldronBowl.position.set(cauldronX, 16.0, cauldronZ);
     cauldronFlameMesh = new THREE.Mesh(new THREE.ConeGeometry(1.9, 4.6, 14), new THREE.MeshBasicMaterial({ color: 0xff7b00 }));
     cauldronFlameMesh.position.set(cauldronX, 18.8, cauldronZ);
+    registerOccluder(cauldronBase); registerOccluder(cauldronBowl);
     group.add(cauldronBase, cauldronBowl, cauldronFlameMesh);
 
     const mastMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.65, roughness: 0.35 });
@@ -2518,6 +2648,7 @@
       pole.position.set(tx, 24, tz); pole.castShadow = true;
       const head = new THREE.Mesh(new THREE.BoxGeometry(6.8, 3.2, 1.1), lampMat);
       head.position.set(tx, 48, tz); head.lookAt(0, 0, 0);
+      registerOccluder(pole); registerOccluder(head);
       group.add(pole, head);
 
       const beamGeo = new THREE.ConeGeometry(28, 128, 20, 1, true);
@@ -2555,6 +2686,7 @@
         if (yTop > 0.06) {
           const panel = new THREE.Mesh(new THREE.BoxGeometry(0.55, yTop, 0.55), woodTrimMat);
           panel.position.set(cfg.centerX + dir * halfS + rOut * Math.cos(theta), yTop / 2, cfg.centerZ + rOut * Math.sin(theta));
+          registerOccluder(panel);
           group.add(panel);
         }
       }
@@ -2612,33 +2744,38 @@
     const skylightMat = new THREE.MeshBasicMaterial({ color: 0x8ca6c2, side: THREE.DoubleSide });
 
     const indoorCrowdSpecs = [];
+    const sideWallSegs = 6;
+    const wallSegW = arenaLength / sideWallSegs;
     for (const side of [-1, 1]) {
-      const sideWall = new THREE.Mesh(new THREE.BoxGeometry(arenaLength, 15.5, 0.9), wallMat);
-      sideWall.position.set(cfg.centerX, 7.75, cfg.centerZ + side * arenaRadius);
-      group.add(sideWall);
+      for (let ws = 0; ws < sideWallSegs; ws++) {
+        const wx = cfg.centerX - arenaLength / 2 + (ws + 0.5) * wallSegW;
+        const sideWall = new THREE.Mesh(new THREE.BoxGeometry(wallSegW, 15.5, 0.9), wallMat);
+        sideWall.position.set(wx, 7.75, cfg.centerZ + side * arenaRadius);
+        registerOccluder(sideWall);
+        group.add(sideWall);
+      }
 
       for (let tier = 0; tier < 6; tier++) {
         const zOff = cfg.centerZ + side * (rOut + 4.2 + tier * 1.9);
         const yOff = 0.85 + tier * 1.05;
         const benchTopY = yOff + 0.525;
-        const bench = new THREE.Mesh(
-          new THREE.BoxGeometry(96, 1.05, 1.85),
-          new THREE.MeshStandardMaterial({ color: tier % 2 === 0 ? 0x263244 : 0x1e293b, roughness: 0.85 })
-        );
-        bench.position.set(cfg.centerX, yOff, zOff);
-        bench.receiveShadow = true;
-        group.add(bench);
+        const benchSegs = 3;
+        const benchSegW = 96 / benchSegs;
+        for (let bs = 0; bs < benchSegs; bs++) {
+          const bench = new THREE.Mesh(
+            new THREE.BoxGeometry(benchSegW, 1.05, 1.85),
+            new THREE.MeshStandardMaterial({ color: tier % 2 === 0 ? 0x263244 : 0x1e293b, roughness: 0.85 })
+          );
+          bench.position.set(cfg.centerX - 48 + (bs + 0.5) * benchSegW, yOff, zOff);
+          bench.receiveShadow = true;
+          if (tier >= 3) registerOccluder(bench);
+          group.add(bench);
+        }
 
-        // Populate animated human spectators along the indoor grandstands
         for (let x = cfg.centerX - 42; x <= cfg.centerX + 42; x += 6.2) {
           const jitter = Math.sin(tier * 13.7 + x * 0.43);
           if (jitter > -0.35 && indoorCrowdSpecs.length < 180) {
-            indoorCrowdSpecs.push({
-              x: x + jitter * 0.9,
-              y: benchTopY,
-              z: zOff - side * 0.25,
-              ry: side > 0 ? Math.PI : 0
-            });
+            indoorCrowdSpecs.push({ x: x + jitter * 0.9, y: benchTopY, z: zOff - side * 0.25, ry: side > 0 ? Math.PI : 0 });
           }
         }
       }
@@ -2646,23 +2783,37 @@
 
     indoorCrowdSys = buildHumanCrowdSystem(group, indoorCrowdSpecs);
 
+    const endWallSegs = 3;
+    const endSegW = (arenaRadius * 2) / endWallSegs;
     for (const endDir of [-1, 1]) {
-      const endWall = new THREE.Mesh(new THREE.BoxGeometry(0.9, 26, arenaRadius * 2), wallMat);
-      endWall.position.set(cfg.centerX + endDir * (arenaLength / 2), 13.0, cfg.centerZ);
-      group.add(endWall);
+      for (let es = 0; es < endWallSegs; es++) {
+        const wz = cfg.centerZ - arenaRadius + (es + 0.5) * endSegW;
+        const endWall = new THREE.Mesh(new THREE.BoxGeometry(0.9, 26, endSegW), wallMat);
+        endWall.position.set(cfg.centerX + endDir * (arenaLength / 2), 13.0, wz);
+        registerOccluder(endWall);
+        group.add(endWall);
+      }
     }
 
-    const roofShell = new THREE.Mesh(new THREE.CylinderGeometry(arenaRadius, arenaRadius, arenaLength, 28, 1, true, 0, Math.PI), roofPanelMat);
-    roofShell.rotation.z = Math.PI / 2;
-    roofShell.position.set(cfg.centerX, 15.5, cfg.centerZ);
-    roofShell.scale.set(1, 0.36, 1);
-    group.add(roofShell);
+    // Segmented vaulted roof shell so camera orbiting outside only hides blocking roof bay
+    const roofBays = 6;
+    const bayLen = arenaLength / roofBays;
+    for (let rb = 0; rb < roofBays; rb++) {
+      const rx = cfg.centerX - arenaLength / 2 + (rb + 0.5) * bayLen;
+      const roofBay = new THREE.Mesh(new THREE.CylinderGeometry(arenaRadius, arenaRadius, bayLen, 28, 1, true, 0, Math.PI), roofPanelMat);
+      roofBay.rotation.z = Math.PI / 2;
+      roofBay.position.set(rx, 15.5, cfg.centerZ);
+      roofBay.scale.set(1, 0.36, 1);
+      registerOccluder(roofBay);
+      group.add(roofBay);
+    }
 
     for (let i = -4; i <= 4; i++) {
       const arch = new THREE.Mesh(new THREE.TorusGeometry(arenaRadius - 0.5, 0.34, 8, 28, Math.PI), archMat);
       arch.rotation.y = Math.PI / 2;
       arch.position.set(cfg.centerX + i * 13.5, 15.5, cfg.centerZ);
       arch.scale.set(1, 0.36, 1);
+      registerOccluder(arch);
       group.add(arch);
     }
 
@@ -2670,6 +2821,7 @@
       const strip = new THREE.Mesh(new THREE.PlaneGeometry(arenaLength - 14, 1.35), skylightMat);
       strip.rotation.x = Math.PI / 2;
       strip.position.set(cfg.centerX, 27.6 - Math.abs(zStrip) * 0.14, cfg.centerZ + zStrip);
+      registerOccluder(strip);
       group.add(strip);
     }
 
@@ -2702,6 +2854,8 @@
         ? new THREE.Mesh(new THREE.DodecahedronGeometry(h * 0.42, 1), leafMat)
         : new THREE.Mesh(new THREE.ConeGeometry(h * 0.24, h * 0.92, 9), cypressMat);
       canopy.position.set(tx, i % 2 === 0 ? h * 0.68 : h * 0.64, tz); canopy.castShadow = true;
+      registerOccluder(trunk);
+      registerOccluder(canopy);
       parkGroup.add(trunk, canopy);
     });
     scene.add(parkGroup);
@@ -2741,9 +2895,6 @@
     });
     if (rainPoints) rainPoints.visible = w.rain && !activeEvent.isIndoor;
 
-    document.querySelectorAll('#home-conditions .cond-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.dataset.weather === w.id);
-    });
     const wLabel = document.getElementById('weather-label');
     if (wLabel) wLabel.textContent = w.name;
     renderWeatherGrid();
@@ -2798,20 +2949,37 @@
     targetGroup.add(arrow);
   }
 
+  // Authentic Olympic starting-block geometry aligned precisely with 2-bone IK coordinates
   function createStartingBlockMesh() {
     const g = new THREE.Group();
     const railMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.78, roughness: 0.25 });
     const padMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.85 });
+    const gripMat = new THREE.MeshStandardMaterial({ color: 0x991b1b, roughness: 0.9 });
     const sensorMat = new THREE.MeshStandardMaterial({ color: 0xf05423, roughness: 0.4 });
 
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.032, 0.095), railMat);
-    rail.position.set(-0.46, 0.018, 0); rail.castShadow = true;
-    const frontPedal = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.13, 0.12), padMat);
-    frontPedal.position.set(-0.34, 0.085, -0.105); frontPedal.rotation.z = -0.62;
-    const rearPedal = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.14, 0.12), padMat);
-    rearPedal.position.set(-0.62, 0.092, 0.105); rearPedal.rotation.z = -0.78;
-    const sensor = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.065, 0.14), sensorMat);
-    sensor.position.set(-0.88, 0.036, 0);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.034, 0.095), railMat);
+    rail.position.set(-0.50, 0.017, 0); rail.castShadow = true;
+
+    // Front pedal (left leg, x = -0.44, z = -0.105)
+    const frontPedal = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.15, 0.125), padMat);
+    frontPedal.position.set(-0.44, 0.088, -0.105);
+    frontPedal.rotation.z = -0.62;
+    frontPedal.castShadow = true;
+    const frontPad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.115), gripMat);
+    frontPad.position.set(0, 0.075, 0);
+    frontPedal.add(frontPad);
+
+    // Rear pedal (right leg, x = -0.78, z = +0.105)
+    const rearPedal = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.16, 0.125), padMat);
+    rearPedal.position.set(-0.78, 0.094, 0.105);
+    rearPedal.rotation.z = -0.74;
+    rearPedal.castShadow = true;
+    const rearPad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.02, 0.115), gripMat);
+    rearPad.position.set(0, 0.08, 0);
+    rearPedal.add(rearPad);
+
+    const sensor = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.068, 0.145), sensorMat);
+    sensor.position.set(-0.96, 0.036, 0);
     g.add(rail, frontPedal, rearPedal, sensor);
     return g;
   }
@@ -2828,6 +2996,8 @@
     scene = new THREE.Scene();
     scene.fog = new THREE.FogExp2(0xc8d4e0, 0.00072);
     orbitTarget = new THREE.Vector3(0, 2, 20);
+    occlRaycaster = new THREE.Raycaster();
+    occlGhostMat = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
 
     camera = new THREE.PerspectiveCamera(48, Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight), 0.2, 1300);
     try {
@@ -3001,42 +3171,23 @@
     };
   }
 
-  // Computes an individual runner's unique singlet colorway & pattern index so even teammates look diverse
   function getAthleteKitConfig(athlete) {
     const baseKit = getNationalKitStyle(athlete.country, athlete.color);
     const patternIdx = (athlete.id * 7 + athlete.country.charCodeAt(0) * 3) % 10;
     const variantIdx = athlete.id % 4;
-
-    // 4 distinct colorway rotations per nation: home, alternate swap, dark/accent, bright/white trim
-    let c1 = baseKit.base;
-    let c2 = baseKit.sidePanel;
-    let c3 = baseKit.accent || baseKit.trim;
-    let shorts = baseKit.shorts;
-    let shortsStripe = baseKit.shortsStripe;
+    let c1 = baseKit.base, c2 = baseKit.sidePanel, c3 = baseKit.accent || baseKit.trim;
+    let shorts = baseKit.shorts, shortsStripe = baseKit.shortsStripe;
 
     if (variantIdx === 1) {
-      c1 = baseKit.sidePanel;
-      c2 = baseKit.base;
-      c3 = baseKit.trim;
-      shortsStripe = baseKit.base;
+      c1 = baseKit.sidePanel; c2 = baseKit.base; c3 = baseKit.trim; shortsStripe = baseKit.base;
     } else if (variantIdx === 2) {
-      c1 = baseKit.accent || baseKit.base;
-      c2 = baseKit.base;
-      c3 = baseKit.sidePanel;
-      shorts = baseKit.base;
-      shortsStripe = baseKit.sidePanel;
+      c1 = baseKit.accent || baseKit.base; c2 = baseKit.base; c3 = baseKit.sidePanel; shorts = baseKit.base; shortsStripe = baseKit.sidePanel;
     } else if (variantIdx === 3) {
-      c1 = baseKit.base;
-      c2 = baseKit.trim;
-      c3 = baseKit.sidePanel;
-      shorts = '#111827';
-      shortsStripe = baseKit.sidePanel;
+      c1 = baseKit.base; c2 = baseKit.trim; c3 = baseKit.sidePanel; shorts = '#111827'; shortsStripe = baseKit.sidePanel;
     }
-
     return { base: c1, sidePanel: c2, accent: c3, trim: baseKit.trim, shorts, shortsStripe, text: baseKit.text, patternIdx };
   }
 
-  // 10 diverse running singlet graphic layouts visible on BOTH front (x=64) and back (x=192)
   function createNationalJerseyTexture(athlete, skinHex) {
     const kit = getAthleteKitConfig(athlete);
     const { base, sidePanel, accent, trim, patternIdx } = kit;
@@ -3044,183 +3195,92 @@
     c.width = 256; c.height = 256;
     const ctx = c.getContext('2d');
 
-    // Base fill
     ctx.fillStyle = base;
     ctx.fillRect(0, 0, 256, 256);
 
     if (patternIdx === 0) {
-      // 0: Classic vertical side panels with double piping
       ctx.fillStyle = sidePanel;
-      ctx.fillRect(0, 0, 18, 256);
-      ctx.fillRect(238, 0, 18, 256);
-      ctx.fillRect(110, 0, 36, 256);
+      ctx.fillRect(0, 0, 18, 256); ctx.fillRect(238, 0, 18, 256); ctx.fillRect(110, 0, 36, 256);
       ctx.fillStyle = trim;
-      ctx.fillRect(18, 0, 5, 256);
-      ctx.fillRect(233, 0, 5, 256);
-      ctx.fillRect(105, 0, 5, 256);
-      ctx.fillRect(146, 0, 5, 256);
+      ctx.fillRect(18, 0, 5, 256); ctx.fillRect(233, 0, 5, 256); ctx.fillRect(105, 0, 5, 256); ctx.fillRect(146, 0, 5, 256);
     } else if (patternIdx === 1) {
-      // 1: Bold athletic V-chevron front & back
       for (const cx of [64, 192]) {
         ctx.fillStyle = sidePanel;
-        ctx.beginPath();
-        ctx.moveTo(cx - 56, 48);
-        ctx.lineTo(cx, 128);
-        ctx.lineTo(cx + 56, 48);
-        ctx.lineTo(cx + 56, 86);
-        ctx.lineTo(cx, 168);
-        ctx.lineTo(cx - 56, 86);
-        ctx.closePath();
-        ctx.fill();
-
+        ctx.beginPath(); ctx.moveTo(cx - 56, 48); ctx.lineTo(cx, 128); ctx.lineTo(cx + 56, 48); ctx.lineTo(cx + 56, 86); ctx.lineTo(cx, 168); ctx.lineTo(cx - 56, 86); ctx.closePath(); ctx.fill();
         ctx.fillStyle = accent;
-        ctx.beginPath();
-        ctx.moveTo(cx - 56, 86);
-        ctx.lineTo(cx, 168);
-        ctx.lineTo(cx + 56, 86);
-        ctx.lineTo(cx + 56, 102);
-        ctx.lineTo(cx, 186);
-        ctx.lineTo(cx - 56, 102);
-        ctx.closePath();
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx - 56, 86); ctx.lineTo(cx, 168); ctx.lineTo(cx + 56, 86); ctx.lineTo(cx + 56, 102); ctx.lineTo(cx, 186); ctx.lineTo(cx - 56, 102); ctx.closePath(); ctx.fill();
       }
     } else if (patternIdx === 2) {
-      // 2: Sweeping diagonal national sash
       ctx.fillStyle = sidePanel;
-      ctx.beginPath();
-      ctx.moveTo(0, 196); ctx.lineTo(128, 36); ctx.lineTo(128, 92); ctx.lineTo(0, 248); ctx.closePath();
-      ctx.fill();
-      ctx.beginPath();
-      ctx.moveTo(128, 196); ctx.lineTo(256, 36); ctx.lineTo(256, 92); ctx.lineTo(128, 248); ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.moveTo(0, 196); ctx.lineTo(128, 36); ctx.lineTo(128, 92); ctx.lineTo(0, 248); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(128, 196); ctx.lineTo(256, 36); ctx.lineTo(256, 92); ctx.lineTo(128, 248); ctx.closePath(); ctx.fill();
+      ctx.strokeStyle = accent; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.moveTo(0, 196); ctx.lineTo(128, 36); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(128, 196); ctx.lineTo(256, 36); ctx.stroke();
     } else if (patternIdx === 3) {
-      // 3: Olympic horizontal chest hoops
-      ctx.fillStyle = sidePanel;
-      ctx.fillRect(0, 62, 256, 40);
-      ctx.fillStyle = accent;
-      ctx.fillRect(0, 102, 256, 14);
-      ctx.fillStyle = trim;
-      ctx.fillRect(0, 56, 256, 6);
-      ctx.fillRect(0, 116, 256, 6);
-      ctx.fillStyle = sidePanel;
-      ctx.fillRect(0, 198, 256, 18);
+      ctx.fillStyle = sidePanel; ctx.fillRect(0, 62, 256, 40); ctx.fillRect(0, 198, 256, 18);
+      ctx.fillStyle = accent; ctx.fillRect(0, 102, 256, 14);
+      ctx.fillStyle = trim; ctx.fillRect(0, 56, 256, 6); ctx.fillRect(0, 116, 256, 6);
     } else if (patternIdx === 4) {
-      // 4: Vertical fade gradient + speed micro-stripe texture
       const grad = ctx.createLinearGradient(0, 0, 0, 256);
-      grad.addColorStop(0.0, base);
-      grad.addColorStop(0.55, base);
-      grad.addColorStop(0.88, sidePanel);
-      grad.addColorStop(1.0, accent);
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 256, 256);
+      grad.addColorStop(0.0, base); grad.addColorStop(0.55, base); grad.addColorStop(0.88, sidePanel); grad.addColorStop(1.0, accent);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, 256, 256);
       ctx.fillStyle = 'rgba(255,255,255,0.16)';
-      for (let gx = 8; gx < 256; gx += 16) {
-        ctx.fillRect(gx, 140, 3, 116);
-      }
+      for (let gx = 8; gx < 256; gx += 16) ctx.fillRect(gx, 140, 3, 116);
     } else if (patternIdx === 5) {
-      // 5: Contrasting color-block shoulder yoke + lower hem band
-      ctx.fillStyle = sidePanel;
-      ctx.fillRect(0, 0, 256, 86);
-      ctx.fillStyle = accent;
-      ctx.fillRect(0, 86, 256, 10);
-      ctx.fillRect(0, 224, 256, 32);
-      ctx.fillStyle = trim;
-      ctx.fillRect(0, 96, 256, 4);
+      ctx.fillStyle = sidePanel; ctx.fillRect(0, 0, 256, 86);
+      ctx.fillStyle = accent; ctx.fillRect(0, 86, 256, 10); ctx.fillRect(0, 224, 256, 32);
+      ctx.fillStyle = trim; ctx.fillRect(0, 96, 256, 4);
     } else if (patternIdx === 6) {
-      // 6: Track racing pinstripes
       ctx.fillStyle = sidePanel;
-      for (let x = 6; x < 256; x += 14) {
-        ctx.fillRect(x, 0, 4, 256);
-      }
-      ctx.fillStyle = accent;
-      ctx.fillRect(54, 0, 20, 256);
-      ctx.fillRect(182, 0, 20, 256);
+      for (let x = 6; x < 256; x += 14) ctx.fillRect(x, 0, 4, 256);
+      ctx.fillStyle = accent; ctx.fillRect(54, 0, 20, 256); ctx.fillRect(182, 0, 20, 256);
     } else if (patternIdx === 7) {
-      // 7: Bold asymmetric split half-and-half
-      ctx.fillStyle = sidePanel;
-      ctx.fillRect(64, 0, 64, 256);
-      ctx.fillRect(192, 0, 64, 256);
-      ctx.fillStyle = accent;
-      ctx.fillRect(61, 0, 6, 256);
-      ctx.fillRect(189, 0, 6, 256);
-      ctx.fillStyle = trim;
-      ctx.fillRect(125, 0, 6, 256);
-      ctx.fillRect(0, 0, 3, 256);
-      ctx.fillRect(253, 0, 3, 256);
+      ctx.fillStyle = sidePanel; ctx.fillRect(64, 0, 64, 256); ctx.fillRect(192, 0, 64, 256);
+      ctx.fillStyle = accent; ctx.fillRect(61, 0, 6, 256); ctx.fillRect(189, 0, 6, 256);
+      ctx.fillStyle = trim; ctx.fillRect(125, 0, 6, 256); ctx.fillRect(0, 0, 3, 256); ctx.fillRect(253, 0, 3, 256);
     } else if (patternIdx === 8) {
-      // 8: Rising dynamic speed rays from waist
       for (const cx of [64, 192]) {
         ctx.fillStyle = sidePanel;
-        ctx.beginPath();
-        ctx.moveTo(cx - 58, 256); ctx.lineTo(cx - 10, 60); ctx.lineTo(cx + 12, 60); ctx.lineTo(cx - 22, 256);
-        ctx.closePath(); ctx.fill();
-
+        ctx.beginPath(); ctx.moveTo(cx - 58, 256); ctx.lineTo(cx - 10, 60); ctx.lineTo(cx + 12, 60); ctx.lineTo(cx - 22, 256); ctx.closePath(); ctx.fill();
         ctx.fillStyle = accent;
-        ctx.beginPath();
-        ctx.moveTo(cx + 18, 256); ctx.lineTo(cx + 50, 74); ctx.lineTo(cx + 62, 74); ctx.lineTo(cx + 42, 256);
-        ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx + 18, 256); ctx.lineTo(cx + 50, 74); ctx.lineTo(cx + 62, 74); ctx.lineTo(cx + 42, 256); ctx.closePath(); ctx.fill();
       }
     } else {
-      // 9: Center racing stripe flanked by double trims
       for (const cx of [64, 192]) {
-        ctx.fillStyle = sidePanel;
-        ctx.fillRect(cx - 20, 0, 40, 256);
-        ctx.fillStyle = accent;
-        ctx.fillRect(cx - 28, 0, 5, 256);
-        ctx.fillRect(cx + 23, 0, 5, 256);
-        ctx.fillStyle = trim;
-        ctx.fillRect(cx - 36, 0, 3, 256);
-        ctx.fillRect(cx + 33, 0, 3, 256);
+        ctx.fillStyle = sidePanel; ctx.fillRect(cx - 20, 0, 40, 256);
+        ctx.fillStyle = accent; ctx.fillRect(cx - 28, 0, 5, 256); ctx.fillRect(cx + 23, 0, 5, 256);
+        ctx.fillStyle = trim; ctx.fillRect(cx - 36, 0, 3, 256); ctx.fillRect(cx + 33, 0, 3, 256);
       }
     }
 
-    // Contrasting singlet collar & neck trim (front & back)
-    ctx.strokeStyle = trim;
-    ctx.lineWidth = 6;
+    ctx.strokeStyle = trim; ctx.lineWidth = 6;
     ctx.beginPath(); ctx.arc(64, 4, 24, 0, Math.PI); ctx.stroke();
     ctx.beginPath(); ctx.arc(192, 4, 24, 0, Math.PI); ctx.stroke();
 
-    // Subtle fabric hem seam
-    ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    ctx.fillRect(0, 248, 256, 8);
+    ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.fillRect(0, 248, 256, 8);
 
-    // Armhole skin cutouts at left (-Z: x=128) and right (+Z: x=0/256)
     ctx.fillStyle = skinHex;
     ctx.beginPath(); ctx.arc(0, 18, 22, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(256, 18, 22, 0, Math.PI * 2); ctx.fill();
     ctx.beginPath(); ctx.arc(128, 18, 22, 0, Math.PI * 2); ctx.fill();
-    // Armhole trim rings
-    ctx.strokeStyle = trim;
-    ctx.lineWidth = 3;
+    ctx.strokeStyle = trim; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(0, 18, 22, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(256, 18, 22, 0, Math.PI * 2); ctx.stroke();
     ctx.beginPath(); ctx.arc(128, 18, 22, 0, Math.PI * 2); ctx.stroke();
 
-    // Crisp Front (x=64) & Back (x=192) country code (with outline for guaranteed readability on any stripe) & race bib
     const bibText = String(100 + athlete.id);
     for (const cx of [64, 192]) {
       ctx.font = '900 22px Inter, Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = 'rgba(9, 13, 22, 0.85)';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(9, 13, 22, 0.85)';
       ctx.strokeText(athlete.country, cx, 78, 56);
       ctx.fillStyle = '#f8fafc';
       ctx.fillText(athlete.country, cx, 78, 56);
 
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(cx - 22, 110, 44, 30);
-      ctx.strokeStyle = '#0f172a';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(cx - 22, 110, 44, 30);
-
-      ctx.fillStyle = '#0f172a';
-      ctx.font = '800 17px "JetBrains Mono", monospace';
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(cx - 22, 110, 44, 30);
+      ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2; ctx.strokeRect(cx - 22, 110, 44, 30);
+      ctx.fillStyle = '#0f172a'; ctx.font = '800 17px "JetBrains Mono", monospace';
       ctx.fillText(bibText, cx, 126, 38);
     }
 
@@ -3231,12 +3291,9 @@
 
   function createSculptedLimbGeo(length, rTop, rMid, rBot) {
     const pts = [
-      new THREE.Vector2(0.001, 0),
-      new THREE.Vector2(rTop * 0.94, 0),
-      new THREE.Vector2(rTop, -length * 0.14),
-      new THREE.Vector2(rMid, -length * 0.44),
-      new THREE.Vector2(rBot * 1.08, -length * 0.82),
-      new THREE.Vector2(rBot, -length),
+      new THREE.Vector2(0.001, 0), new THREE.Vector2(rTop * 0.94, 0),
+      new THREE.Vector2(rTop, -length * 0.14), new THREE.Vector2(rMid, -length * 0.44),
+      new THREE.Vector2(rBot * 1.08, -length * 0.82), new THREE.Vector2(rBot, -length),
       new THREE.Vector2(0.001, -length)
     ];
     const geo = new THREE.LatheGeometry(pts, 14);
@@ -3254,8 +3311,14 @@
     const boxW = Math.min(352, textW + 28);
     const boxH = 38;
     const maxTextW = boxW - 18;
-    ctx.fillStyle = prefix ? 'rgba(240, 84, 35, 0.88)' : 'rgba(0, 0, 0, 0.58)';
-    ctx.fillRect((c.width - boxW) / 2, (c.height - boxH) / 2, boxW, boxH);
+    ctx.fillStyle = prefix ? 'rgba(240, 84, 35, 0.90)' : 'rgba(0, 0, 0, 0.58)';
+    ctx.beginPath();
+    const rx = (c.width - boxW) / 2, ry = (c.height - boxH) / 2, rad = 12;
+    ctx.moveTo(rx + rad, ry); ctx.lineTo(rx + boxW - rad, ry); ctx.quadraticCurveTo(rx + boxW, ry, rx + boxW, ry + rad);
+    ctx.lineTo(rx + boxW, ry + boxH - rad); ctx.quadraticCurveTo(rx + boxW, ry + boxH, rx + boxW - rad, ry + boxH);
+    ctx.lineTo(rx + rad, ry + boxH); ctx.quadraticCurveTo(rx, ry + boxH, rx, ry + boxH - rad);
+    ctx.lineTo(rx, ry + rad); ctx.quadraticCurveTo(rx, ry, rx + rad, ry); ctx.closePath(); ctx.fill();
+
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillStyle = '#0f172a'; ctx.fillText(label, c.width / 2 + 2, c.height / 2 + 2, maxTextW);
     ctx.fillStyle = '#ffffff'; ctx.fillText(label, c.width / 2, c.height / 2, maxTextW);
@@ -3490,6 +3553,21 @@
     }
   }
 
+  // Exact analytical 2-bone leg IK in runner sagittal plane (+X forward, +Y up)
+  function solveLegIK2D(hipX, hipY, footX, footY, L1, L2) {
+    const dx = footX - hipX;
+    const dy = footY - hipY;
+    const minD = Math.abs(L1 - L2) + 0.025;
+    const maxD = L1 + L2 - 0.01;
+    const d = Math.max(minD, Math.min(maxD, Math.hypot(dx, dy)));
+    const baseAngle = Math.atan2(dx, -dy);
+    const cosA = Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d)));
+    const cosB = Math.max(-1, Math.min(1, (L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2)));
+    const thighWorld = baseAngle + Math.acos(cosA);
+    const kneeLocal = -(Math.PI - Math.acos(cosB));
+    return { thighWorld, kneeLocal };
+  }
+
   // ============================================================================
   // 7. RACE SIMULATION & PHYSICS
   // ============================================================================
@@ -3684,8 +3762,8 @@
       u.headGroup.rotation.y = 0.64;
       u.leftLeg.rotation.z = 0.42; u.leftKnee.rotation.z = -0.68;
       u.rightLeg.rotation.z = -0.28; u.rightKnee.rotation.z = -0.52;
-      u.leftArm.rotation.set(-0.08, 0, 0.52); u.leftElbow.rotation.z = 0.95;
-      u.rightArm.rotation.set(0.08, 0, -0.42); u.rightElbow.rotation.z = 0.85;
+      u.leftArm.rotation.set(0.09, 0, 0.52); u.leftElbow.rotation.z = 0.95;
+      u.rightArm.rotation.set(-0.09, 0, -0.42); u.rightElbow.rotation.z = 0.85;
     } else {
       r.receiverPhase += Math.max(r.receiverSpeed, 6.8) * 1.54 * dt;
       const s = Math.sin(r.receiverPhase);
@@ -3695,17 +3773,18 @@
       u.headGroup.rotation.y = reaching ? 0.26 : 0;
       u.leftLeg.rotation.z = s; u.leftKnee.rotation.z = -Math.max(0.08, 0.64 - s * 0.64);
       u.rightLeg.rotation.z = -s; u.rightKnee.rotation.z = -Math.max(0.08, 0.64 + s * 0.64);
-      u.leftArm.rotation.set(-0.1, 0, -s); u.leftElbow.rotation.z = 1.24;
+      u.leftArm.rotation.set(0.10, 0, -s); u.leftElbow.rotation.z = 1.24;
       if (reaching) {
-        u.rightArm.rotation.set(0.1, 0, -1.2); u.rightElbow.rotation.z = 0.25;
+        u.rightArm.rotation.set(-0.10, 0, -1.2); u.rightElbow.rotation.z = 0.25;
       } else {
-        u.rightArm.rotation.set(0.1, 0, s); u.rightElbow.rotation.z = 1.24;
+        u.rightArm.rotation.set(-0.10, 0, s); u.rightElbow.rotation.z = 1.24;
       }
     }
   }
 
   function setupRaceScene() {
     clearDynamicObjects();
+    clearOccluderHitStates();
     clearTimeout(startMarksTimer);
     clearTimeout(startGunTimer);
     clearTimeout(falseStartTimer);
@@ -3874,16 +3953,18 @@
     if (!cutsceneGroup) return;
     const tf = getTrackTransform(activeEvent, r.lane, 0);
     const fwdX = Math.cos(tf.heading), fwdZ = -Math.sin(tf.heading);
-    const geo = new THREE.SphereGeometry(0.036, 6, 6);
+    const sideX = Math.sin(tf.heading), sideZ = Math.cos(tf.heading);
+    const geo = new THREE.SphereGeometry(0.042, 6, 6);
     const mat = new THREE.MeshBasicMaterial({ color: 0xe2e8f0, transparent: true, opacity: 0.72 });
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 10; i++) {
       const p = new THREE.Mesh(geo, mat);
-      p.position.set(tf.x - fwdX * 0.35, tf.y + 0.08, tf.z - fwdZ * 0.35);
+      const lat = (Math.random() - 0.5) * 0.36;
+      p.position.set(tf.x - fwdX * (0.42 + Math.random() * 0.36) + sideX * lat, tf.y + 0.08 + Math.random() * 0.08, tf.z - fwdZ * (0.42 + Math.random() * 0.36) + sideZ * lat);
       cutsceneGroup.add(p);
       blockBurstParticles.push({
         mesh: p,
-        vel: new THREE.Vector3(-fwdX * (2 + Math.random() * 2), 1.2 + Math.random() * 1.4, -fwdZ * (2 + Math.random() * 2)),
-        life: 0, maxLife: 0.42
+        vel: new THREE.Vector3(-fwdX * (2.2 + Math.random() * 2.4) + sideX * (Math.random() - 0.5) * 1.4, 0.9 + Math.random() * 1.5, -fwdZ * (2.2 + Math.random() * 2.4) + sideZ * (Math.random() - 0.5) * 1.4),
+        life: 0, maxLife: 0.45
       });
     }
   }
@@ -4038,8 +4119,8 @@
       pu.body.position.y = 0.98 - shock * 0.06;
       pu.body.rotation.z = 0.08 * shock;
       pu.headGroup.rotation.y = 0.35 * shock;
-      pu.leftArm.rotation.set(-0.1, 0, -0.35 * shock); pu.leftElbow.rotation.z = 1.2 * shock;
-      pu.rightArm.rotation.set(0.1, 0, -0.35 * shock); pu.rightElbow.rotation.z = 1.2 * shock;
+      pu.leftArm.rotation.set(0.10, 0, -0.35 * shock); pu.leftElbow.rotation.z = 1.2 * shock;
+      pu.rightArm.rotation.set(-0.10, 0, -0.35 * shock); pu.rightElbow.rotation.z = 1.2 * shock;
     } else {
       const walkS = Math.sin((t - 0.90) * 5.2);
       pu.body.position.y = 0.94 + Math.abs(walkS) * 0.025;
@@ -4048,8 +4129,8 @@
       pu.headGroup.rotation.y = 0;
       pu.leftLeg.rotation.z = walkS * 0.42; pu.leftKnee.rotation.z = -Math.max(0.1, 0.32 - walkS * 0.28);
       pu.rightLeg.rotation.z = -walkS * 0.42; pu.rightKnee.rotation.z = -Math.max(0.1, 0.32 + walkS * 0.28);
-      pu.leftArm.rotation.set(-0.08, 0, 0.25); pu.leftElbow.rotation.z = 0.45;
-      pu.rightArm.rotation.set(0.08, 0, 0.25); pu.rightElbow.rotation.z = 0.45;
+      pu.leftArm.rotation.set(0.08, 0, 0.25); pu.leftElbow.rotation.z = 0.45;
+      pu.rightArm.rotation.set(-0.08, 0, 0.25); pu.rightElbow.rotation.z = 0.45;
     }
 
     [
@@ -4064,16 +4145,16 @@
         const stride = Math.sin(t * 16);
         u.leftLeg.rotation.z = stride * 0.65; u.leftKnee.rotation.z = -Math.max(0.1, 0.5 - stride * 0.45);
         u.rightLeg.rotation.z = -stride * 0.65; u.rightKnee.rotation.z = -Math.max(0.1, 0.5 + stride * 0.45);
-        u.leftArm.rotation.set(-0.08, 0, isLeftSide ? 1.25 : 0.85); u.leftElbow.rotation.z = 0.3;
-        u.rightArm.rotation.set(0.08, 0, isLeftSide ? 0.85 : 1.25); u.rightElbow.rotation.z = 0.3;
+        u.leftArm.rotation.set(0.08, 0, isLeftSide ? 1.25 : 0.85); u.leftElbow.rotation.z = 0.3;
+        u.rightArm.rotation.set(-0.08, 0, isLeftSide ? 0.85 : 1.25); u.rightElbow.rotation.z = 0.3;
       } else {
         mesh.position.copy(grab.clone().addScaledVector(cs.escortExitVec, escortP));
         mesh.rotation.y = cs.heading - escortP * 1.35;
         const walkS = Math.sin((t - 0.90) * 5.2 + (isLeftSide ? 0 : Math.PI));
         u.leftLeg.rotation.z = walkS * 0.45; u.leftKnee.rotation.z = -Math.max(0.1, 0.32 - walkS * 0.28);
         u.rightLeg.rotation.z = -walkS * 0.45; u.rightKnee.rotation.z = -Math.max(0.1, 0.32 + walkS * 0.28);
-        u.leftArm.rotation.set(-0.08, 0, 0.65); u.leftElbow.rotation.z = 0.45;
-        u.rightArm.rotation.set(0.08, 0, 0.65); u.rightElbow.rotation.z = 0.45;
+        u.leftArm.rotation.set(0.08, 0, 0.65); u.leftElbow.rotation.z = 0.45;
+        u.rightArm.rotation.set(-0.08, 0, 0.65); u.rightElbow.rotation.z = 0.45;
       }
     });
   }
@@ -4281,7 +4362,6 @@
 
     if (crowdShockTimer > 0) crowdShockTimer = Math.max(0, crowdShockTimer - dt);
 
-    // Compute dynamic crowd excitement level tied to the race phase
     let targetExcitement = 0.44;
     if (raceState === 'MARKS') targetExcitement = 0.25;
     else if (raceState === 'SET') targetExcitement = 0.08;
@@ -4325,7 +4405,7 @@
         frame.forEach((snap, idx) => {
           const r = runners[idx];
           if (!r) return;
-          r.dist = snap.dist; r.speed = snap.speed; r.stridePhase = snap.stridePhase; r.jumpY = snap.jumpY; r.dipLean = snap.dipLean;
+          r.dist = snap.dist; r.speed = snap.speed; r.stridePhase = snap.stridePhase; r.jumpY = snap.jumpY; r.dipLean = snap.dipLean; r.timeSinceStart = 1.0;
           const reach = r.dist + Math.sin(r.dipLean || 0) * 0.55;
           if (reach > maxReach) {
             maxReach = reach;
@@ -4527,6 +4607,8 @@
     return diff;
   }
 
+  // UPGRADED MULTI-PHASE OLYMPIC SPRINT BIOMECHANICS
+  // 1) IDLE standing looseness  2) 2-Bone IK pedal-locked MARKS & SET wedge  3) 45° Explosive Block Clearance  4) Low-heel Acceleration Drive Rise  5) High-knee Top Velocity + Lactic Strain
   function updateRunner3D(r, dt) {
     const tf = getTrackTransform(activeEvent, r.lane, r.dist);
     r.mesh.position.set(tf.x, tf.y + r.jumpY, tf.z);
@@ -4544,97 +4626,225 @@
     const ath = getActiveLegAthlete(r);
     const style = ath.runningStyle || { strideFreq: 1.0, uprightBias: 0.0 };
 
-    if (raceState === 'IDLE' || raceState === 'MARKS' || raceState === 'SET') {
+    // ------------------------------------------------------------------------
+    // PHASE 1: IDLE -> MARKS (knee near track, hands behind line) -> SET (high hips wedge, loaded shoulders)
+    // ------------------------------------------------------------------------
+    const inBlockHold = (raceState === 'IDLE' || raceState === 'MARKS' || raceState === 'SET');
+    const awaitingGunReaction = (raceState === 'RUNNING' && r.reactionTime === null);
+
+    if (inBlockHold || awaitingGunReaction) {
       const fwdX = Math.cos(r.smoothHeading), fwdZ = -Math.sin(r.smoothHeading);
-      const marksBlend = raceState === 'IDLE' ? 0 : (raceState === 'MARKS' ? smootherStep01(statePhaseTime / 0.42) : 1.0);
-      const setBlend = raceState === 'SET' ? smootherStep01(statePhaseTime / 0.32) : 0.0;
-      const idleBreathe = Math.sin(statePhaseTime * 2.6 + r.lane) * 0.012;
+      const marksBlend = raceState === 'IDLE' ? 0 : (raceState === 'MARKS' ? smootherStep01(statePhaseTime / 0.45) : 1.0);
+      const setBlend = (raceState === 'SET' || awaitingGunReaction) ? (awaitingGunReaction ? 1.0 : smootherStep01(statePhaseTime / 0.34)) : 0.0;
+      const idleBreathe = Math.sin(statePhaseTime * 2.8 + r.lane) * 0.012;
+      const setTremor = (raceState === 'SET' || awaitingGunReaction) ? Math.sin(statePhaseTime * 26.0 + r.lane * 2.1) * 0.006 : 0;
 
-      let backOffset = -0.86 + marksBlend * 0.28;
-      let hipY = (0.98 + idleBreathe) * (1 - marksBlend) + 0.40 * marksBlend;
-      let torsoPitch = (-0.08 + idleBreathe) * (1 - marksBlend) + (-1.22) * marksBlend;
-      let lLegZ = 0.05 * (1 - marksBlend) + 0.96 * marksBlend;
-      let lKneeZ = -0.08 * (1 - marksBlend) + (-1.62) * marksBlend;
-      let rLegZ = -0.05 * (1 - marksBlend) + 0.32 * marksBlend;
-      let rKneeZ = -0.08 * (1 - marksBlend) + (-1.52) * marksBlend;
-      let lArmZ = 0.10 * (1 - marksBlend) + 1.24 * marksBlend;
-      let lElbowZ = 0.24 * (1 - marksBlend) + 0.06 * marksBlend;
-      let headPitchZ = 0.04 * (1 - marksBlend) + 0.36 * marksBlend;
+      // Interpolate body anchor & spine angle from IDLE -> MARKS -> SET wedge
+      const idleHipX = -1.04, idleHipY = 0.94 + idleBreathe, idlePitch = -0.05;
+      const markHipX = -0.64, markHipY = 0.43,                 markPitch = -1.16;
+      const setHipX  = -0.58, setHipY  = 0.71 + setTremor,     setPitch  = -1.70;
 
-      if (setBlend > 0) {
-        backOffset += setBlend * 0.10;
-        hipY += setBlend * 0.16;
-        torsoPitch += setBlend * (-0.16);
-        lLegZ += setBlend * (-0.16);
-        lKneeZ += setBlend * 0.62;
-        rLegZ += setBlend * (-0.10);
-        rKneeZ += setBlend * 0.66;
-        lArmZ += setBlend * 0.16;
-        headPitchZ += setBlend * 0.16;
-      }
+      const hipX = idleHipX * (1 - marksBlend) + (markHipX * (1 - setBlend) + setHipX * setBlend) * marksBlend;
+      const hipY = idleHipY * (1 - marksBlend) + (markHipY * (1 - setBlend) + setHipY * setBlend) * marksBlend;
+      const torsoPitch = idlePitch * (1 - marksBlend) + (markPitch * (1 - setBlend) + setPitch * setBlend) * marksBlend;
 
-      r.mesh.position.x = tf.x + fwdX * backOffset;
-      r.mesh.position.z = tf.z + fwdZ * backOffset;
+      // Actual hip-joint and shoulder-joint world coordinates inside sagittal plane (+X forward, +Y up)
+      const hipJointWX = hipX + 0.04 * Math.sin(torsoPitch);
+      const hipJointWY = hipY - 0.04 * Math.cos(torsoPitch);
+      const shoulderWX = hipX - 0.49 * Math.sin(torsoPitch);
+      const shoulderWY = hipY + 0.49 * Math.cos(torsoPitch);
+
+      // Feet targets: flat standing behind blocks in IDLE -> locked onto front (-0.44) & rear (-0.78) pedals in MARKS/SET
+      const lFootX = (-1.00) * (1 - marksBlend) + (-0.44) * marksBlend;
+      const lFootY = (0.072) * (1 - marksBlend) + (0.168) * marksBlend;
+      const rFootX = (-1.08) * (1 - marksBlend) + (-0.78) * marksBlend;
+      const rFootY = (0.072) * (1 - marksBlend) + (0.178) * marksBlend;
+
+      const lIK = solveLegIK2D(hipJointWX, hipJointWY, lFootX, lFootY, 0.44, 0.41);
+      const rIK = solveLegIK2D(hipJointWX, hipJointWY, rFootX, rFootY, 0.44, 0.41);
+
+      const lHipLocal = lIK.thighWorld - torsoPitch;
+      const rHipLocal = rIK.thighWorld - torsoPitch;
+
+      // Align feet soles flat on track in IDLE, pressed flush against angled block pedals in MARKS/SET
+      const lFootWorld = 0.0 * (1 - marksBlend) + (-0.58) * marksBlend;
+      const rFootWorld = 0.0 * (1 - marksBlend) + (-0.72) * marksBlend;
+      const lAnkleLocal = lFootWorld - (torsoPitch + lHipLocal + lIK.kneeLocal);
+      const rAnkleLocal = rFootWorld - (torsoPitch + rHipLocal + rIK.kneeLocal);
+
+      // Vertical locked arms supporting weight on fingertips right behind the starting line (x = -0.05)
+      const handTargetX = -0.05;
+      const handTargetY = 0.04;
+      const armWorldAngle = Math.atan2(handTargetX - shoulderWX, -(handTargetY - shoulderWY));
+      const supportArmLocal = armWorldAngle - torsoPitch;
+      const idleArmL = 0.08 + Math.sin(statePhaseTime * 2.2 + r.lane) * 0.05;
+      const idleArmR = -0.08 - Math.sin(statePhaseTime * 2.2 + r.lane) * 0.05;
+
+      const lArmZ = idleArmL * (1 - marksBlend) + supportArmLocal * marksBlend;
+      const rArmZ = idleArmR * (1 - marksBlend) + supportArmLocal * marksBlend;
+      const armElbow = 0.22 * (1 - marksBlend) + 0.06 * marksBlend;
+      const armSplay = 0.11 * (1 - marksBlend) + 0.04 * marksBlend;
+
+      // Natural head alignment looking slightly down the lane in MARKS/SET
+      const targetHeadWorldPitch = 0.04 * (1 - marksBlend) + (-0.55 * (1 - setBlend) + (-0.72) * setBlend) * marksBlend;
+      const headPitchLocal = targetHeadWorldPitch - torsoPitch;
+
+      r.mesh.position.x = tf.x + fwdX * hipX;
+      r.mesh.position.z = tf.z + fwdZ * hipX;
+
       u.body.position.y = hipY;
       u.body.rotation.z = torsoPitch;
       u.chest.rotation.set(0, 0, 0);
-      u.headGroup.rotation.set(0, 0, headPitchZ);
-      u.leftLeg.rotation.z = lLegZ; u.leftKnee.rotation.z = lKneeZ;
-      u.rightLeg.rotation.z = rLegZ; u.rightKnee.rotation.z = rKneeZ;
-      u.leftArm.rotation.set(-0.08, 0, lArmZ); u.leftElbow.rotation.z = lElbowZ;
-      u.rightArm.rotation.set(0.08, 0, lArmZ); u.rightElbow.rotation.z = lElbowZ;
+      u.headGroup.rotation.set(0, 0, Math.min(0.95, Math.max(-0.2, headPitchLocal)));
+
+      u.leftLeg.rotation.z = lHipLocal;   u.leftKnee.rotation.z = lIK.kneeLocal;   u.leftAnkle.rotation.z = lAnkleLocal;
+      u.rightLeg.rotation.z = rHipLocal;  u.rightKnee.rotation.z = rIK.kneeLocal;  u.rightAnkle.rotation.z = rAnkleLocal;
+
+      // Positive X tilts LEFT arm outward (-Z); negative X tilts RIGHT arm outward (+Z)
+      u.leftArm.rotation.set(armSplay, 0, lArmZ);   u.leftElbow.rotation.z = armElbow;
+      u.rightArm.rotation.set(-armSplay, 0, rArmZ); u.rightElbow.rotation.z = armElbow;
+
+      r._setSnapshot = { hipX, hipY, torsoPitch, lHipLocal, lKnee: lIK.kneeLocal, lAnkle: lAnkleLocal, rHipLocal, rKnee: rIK.kneeLocal, rAnkle: rAnkleLocal, lArmZ, rArmZ, armElbow, headPitchLocal };
       return;
     }
 
+    // ------------------------------------------------------------------------
+    // PHASE 2: EXPLOSIVE 45° BLOCK CLEARANCE & TRIPLE-EXTENSION FIRST STEP (0.00s -> 0.42s)
+    // ------------------------------------------------------------------------
+    const pushDur = 0.42;
+    const pushT = r.reactionTime !== null ? Math.min(1, r.timeSinceStart / pushDur) : 1.0;
+
+    if (pushT < 1.0) {
+      const snap = r._setSnapshot || {
+        hipX: -0.58, hipY: 0.71, torsoPitch: -1.70,
+        lHipLocal: 2.75, lKnee: -1.72, lAnkle: -0.05,
+        rHipLocal: 2.15, rKnee: -1.35, rAnkle: -0.10,
+        lArmZ: 1.72, rArmZ: 1.72, armElbow: 0.06, headPitchLocal: 0.92
+      };
+
+      const ext = smootherStep01(pushT);
+      const liftArc = Math.sin(pushT * Math.PI);
+      const fwdX = Math.cos(r.smoothHeading), fwdZ = -Math.sin(r.smoothHeading);
+
+      // Project center of mass explosively forward out of the pedals along a clean ~42° drive line
+      const hipX = snap.hipX * (1 - ext);
+      r.mesh.position.x = tf.x + fwdX * hipX;
+      r.mesh.position.z = tf.z + fwdZ * hipX;
+
+      const torsoPitch = snap.torsoPitch * (1 - ext) + (-0.74) * ext;
+      u.body.position.y = snap.hipY * (1 - ext) + 0.86 * ext + liftArc * 0.05;
+      u.body.rotation.z = torsoPitch;
+      u.chest.rotation.set(0, -0.12 * ext, 0.03 * ext);
+      u.headGroup.rotation.set(0, 0, snap.headPitchLocal * (1 - ext) + 0.46 * ext);
+
+      // Front (left) leg drives straight back into explosive triple extension (hip, knee, ankle straight diagonal line!)
+      u.leftLeg.rotation.z   = snap.lHipLocal * (1 - ext) + (-0.76) * ext;
+      u.leftKnee.rotation.z  = snap.lKnee * (1 - ext) + (-0.08) * ext;
+      u.leftAnkle.rotation.z = snap.lAnkle * (1 - ext) + (-0.42) * ext;
+
+      // Rear (right) leg pulls swiftly forward with classic low-heel recovery skimming the track into piston knee drive
+      const lowSweepFold = Math.sin(pushT * Math.PI) * 0.56;
+      u.rightLeg.rotation.z   = snap.rHipLocal * (1 - ext) + 1.08 * ext;
+      u.rightKnee.rotation.z  = snap.rKnee * (1 - ext) + (-0.88) * ext - lowSweepFold;
+      u.rightAnkle.rotation.z = snap.rAnkle * (1 - ext) + 0.24 * ext;
+
+      // Aggressive opposing cheek-to-hip arm split (left drives forward-high, right rips back past hip)
+      u.leftArm.rotation.set(0.11, 0, snap.lArmZ * (1 - ext) + 1.24 * ext);
+      u.leftElbow.rotation.z = snap.armElbow * (1 - ext) + 1.56 * ext;
+
+      u.rightArm.rotation.set(-0.11, 0, snap.rArmZ * (1 - ext) + (-1.12) * ext);
+      u.rightElbow.rotation.z = snap.armElbow * (1 - ext) + 0.88 * ext;
+
+      // Exactly aligns with sin(PI/2) = +1 so transition into cyclic stride has zero jump!
+      r.stridePhase = Math.PI * 0.5;
+      return;
+    }
+
+    // ------------------------------------------------------------------------
+    // PHASE 3 & 4: ACCELERATION DRIVE RISE (0–32m) -> MAX VELOCITY & LACTIC TIE-UP
+    // ------------------------------------------------------------------------
     const spd = r.speed;
-    const driveBlend = Math.pow(Math.max(0, 1 - r.dist / 32.0), 1.35);
+    const driveBlend = Math.pow(Math.max(0, 1 - r.dist / 32.0), 1.28);
+    // Low-drive starts with deeper horizontal push & slightly slower turnover, rising smoothly into elastic top-end whip
+    const cadenceBase = 1.44 + (1 - driveBlend) * 0.16;
     const effectiveCadenceSpeed = Math.max(spd, 7.6 + driveBlend * 2.2);
-    r.stridePhase += effectiveCadenceSpeed * 1.52 * style.strideFreq * dt;
+    r.stridePhase += effectiveCadenceSpeed * cadenceBase * style.strideFreq * dt;
 
     const s = Math.sin(r.stridePhase);
     const c = Math.cos(r.stridePhase);
-    const amp = Math.min(1.12, Math.max(0.88, spd / 8.8));
-    const dipExtra = r.dipLean > 0 ? -r.dipLean * 0.58 : 0;
+    const amp = Math.min(1.16, Math.max(0.86, spd / 8.7));
 
-    const torsoPitch = -0.14 - driveBlend * 0.60 + style.uprightBias * 0.45 + dipExtra;
-    u.body.position.y = 0.99 - driveBlend * 0.12 + Math.abs(c) * 0.028 * amp;
+    // Subtle late-race fatigue & lactic acid tie-up biomechanics
+    const lacticStress = Math.max(0, Math.min(1, (r.lactic - 12.2) / 4.2));
+    const fatigueStress = Math.max(0, Math.min(1, (r.fatigue - 76) / 24));
+    const tieUp = Math.max(lacticStress, fatigueStress);
+
+    const dipExtra = r.dipLean > 0 ? -r.dipLean * 0.60 : 0;
+    const torsoPitch = -0.14 - driveBlend * 0.60 + style.uprightBias * 0.45 + tieUp * 0.065 + dipExtra;
+
+    // Realistic vertical flight bounce: lower aggressive piston projection early, elastic higher flight at max velocity
+    const bounceAmp = 0.026 + (1 - driveBlend) * 0.032;
+    u.body.position.y = 0.99 - driveBlend * 0.125 + Math.abs(c) * bounceAmp * amp;
     u.body.rotation.z = torsoPitch;
-    u.chest.rotation.y = -s * 0.115;
-    u.headGroup.rotation.set(0, 0, -torsoPitch * 0.78);
 
+    // Contralateral rib-cage twist opposing leg swing + subtle lateral pelvic sway
+    u.chest.rotation.set(s * 0.035 + tieUp * Math.sin(r.stridePhase * 0.5) * 0.04, -s * (0.125 + driveBlend * 0.04), 0.04 * (1 - driveBlend));
+    u.headGroup.rotation.set(tieUp * Math.sin(r.stridePhase * 0.5) * 0.035, tieUp * Math.sin(r.stridePhase * 0.5) * 0.055, -torsoPitch * 0.78 - tieUp * 0.14);
+
+    // Hurdle clearance form
     if (r.jumpY > 0.12) {
-      u.body.rotation.z = -0.44;
-      u.chest.rotation.y = 0;
-      u.leftLeg.rotation.z = 1.32; u.leftKnee.rotation.z = -0.18;
-      u.rightLeg.rotation.z = -0.55; u.rightKnee.rotation.z = -1.42;
-      u.leftArm.rotation.set(-0.10, 0, -0.65); u.leftElbow.rotation.z = 1.15;
-      u.rightArm.rotation.set(0.10, 0, 1.25); u.rightElbow.rotation.z = 0.45;
+      u.body.rotation.z = -0.46;
+      u.chest.rotation.set(0, 0.10, 0);
+      u.headGroup.rotation.set(0, 0, 0.34);
+      u.leftLeg.rotation.z = 1.38; u.leftKnee.rotation.z = -0.14; u.leftAnkle.rotation.z = 0.24;
+      u.rightLeg.rotation.z = -0.52; u.rightKnee.rotation.z = -1.48; u.rightAnkle.rotation.z = -0.22;
+      u.leftArm.rotation.set(0.11, 0, -0.72); u.leftElbow.rotation.z = 1.15;
+      u.rightArm.rotation.set(-0.11, 0, 1.32); u.rightElbow.rotation.z = 0.42;
       return;
     }
 
+    // Dynamic Drive-to-Top-Speed Leg Kinematics (backside push early -> front-side high-knee whip late)
     const evalLegAngles = (phase) => {
-      const sp = Math.sin(phase), cp = Math.cos(phase);
-      const hip = (sp >= 0 ? sp * 1.04 : sp * 0.72) * amp;
-      const knee = -Math.min(1.94, 0.14 + Math.max(0, cp) * 1.48 * amp + Math.max(0, sp) * 0.72 * amp + Math.max(0, -sp) * 0.14);
-      const ankle = sp > 0 ? (0.22 * sp) : (-0.34 * Math.max(0, -sp) * Math.max(0, -cp));
+      const sp = Math.sin(phase);
+      const cp = Math.cos(phase);
+      const liftGain = (1.06 + (1 - driveBlend) * 0.10 - tieUp * 0.08);
+      const pushGain = (0.70 + driveBlend * 0.18);
+      const hip = (sp >= 0 ? sp * liftGain : sp * pushGain) * amp;
+
+      // Low-heel recovery during drive (less extreme tuck back, aggressive straight push-off)
+      // High-heel cycle at max velocity (deep heel fold to glute + fast cocked shin downward whip)
+      const swingFold = Math.max(0, cp) * (1.12 + (1 - driveBlend) * 0.44) * amp;
+      const frontCock = Math.max(0, sp) * (0.48 + (1 - driveBlend) * 0.28) * amp;
+      const stanceFlex = Math.max(0, -sp) * (0.10 + driveBlend * 0.06);
+      const knee = -Math.min(1.96, 0.08 + swingFold + frontCock + stanceFlex);
+
+      // Dorsiflexed toes-up during front swing; active toe-off plantarflexion during rear extension
+      const ankle = sp > 0
+        ? (0.24 + (1 - driveBlend) * 0.08) * sp
+        : -(0.34 + driveBlend * 0.10) * Math.max(0, -sp) * Math.max(0, -cp);
       return { hip, knee, ankle };
     };
+
     const rAngles = evalLegAngles(r.stridePhase);
     const lAngles = evalLegAngles(r.stridePhase + Math.PI);
-    u.leftLeg.rotation.z = lAngles.hip; u.leftKnee.rotation.z = lAngles.knee; u.leftAnkle.rotation.z = lAngles.ankle;
-    u.rightLeg.rotation.z = rAngles.hip; u.rightKnee.rotation.z = rAngles.knee; u.rightAnkle.rotation.z = rAngles.ankle;
+    u.leftLeg.rotation.z = lAngles.hip;   u.leftKnee.rotation.z = lAngles.knee;   u.leftAnkle.rotation.z = lAngles.ankle;
+    u.rightLeg.rotation.z = rAngles.hip;  u.rightKnee.rotation.z = rAngles.knee;  u.rightAnkle.rotation.z = rAngles.ankle;
 
-    const armGain = 1.04 + driveBlend * 0.12;
+    // Cheek-to-hip sprint arm action with outward shoulder splay (+X left, -X right) so elbows never clip torso
+    const armGain = 1.06 + driveBlend * 0.20;
     const lArmSwing = s * amp * armGain;
     const rArmSwing = -s * amp * armGain;
-    if (r.dipLean > 0.25) {
-      u.leftArm.rotation.set(-0.08, 0, -0.95); u.leftElbow.rotation.z = 0.25;
-      u.rightArm.rotation.set(0.08, 0, -0.95); u.rightElbow.rotation.z = 0.25;
+    const armSplayOut = 0.10 + tieUp * 0.05;
+
+    if (r.dipLean > 0.22) {
+      u.leftArm.rotation.set(0.11, 0, -1.04); u.leftElbow.rotation.z = 0.26;
+      u.rightArm.rotation.set(-0.11, 0, -1.04); u.rightElbow.rotation.z = 0.26;
     } else {
-      u.leftArm.rotation.set(-0.12, 0, lArmSwing);
-      u.leftElbow.rotation.z = lArmSwing >= 0 ? (1.18 + lArmSwing * 0.36) : (1.18 + lArmSwing * 0.22);
-      u.rightArm.rotation.set(0.12, 0, rArmSwing);
-      u.rightElbow.rotation.z = rArmSwing >= 0 ? (1.18 + rArmSwing * 0.36) : (1.18 + rArmSwing * 0.22);
+      u.leftArm.rotation.set(armSplayOut, 0, lArmSwing);
+      u.leftElbow.rotation.z = (lArmSwing >= 0 ? (1.26 + lArmSwing * 0.34) : (1.14 + lArmSwing * 0.26)) - tieUp * 0.14;
+
+      u.rightArm.rotation.set(-armSplayOut, 0, rArmSwing);
+      u.rightElbow.rotation.z = (rArmSwing >= 0 ? (1.26 + rArmSwing * 0.34) : (1.14 + rArmSwing * 0.26)) - tieUp * 0.14;
     }
   }
 
@@ -4656,19 +4866,20 @@
       const t = performance.now() * 0.00014;
       if (activeEvent.isIndoor) {
         const cx = INDOOR_TRACK.centerX, cz = INDOOR_TRACK.centerZ;
-        const targetCamPos = new THREE.Vector3(cx + 34 + Math.sin(t) * 4.5, 12.4 + Math.cos(t * 0.8) * 0.8, cz + 26 + Math.cos(t) * 3.0);
-        const targetLookPos = new THREE.Vector3(cx - 8, 1.8, cz - 2);
+        const targetCamPos = new THREE.Vector3(cx + 34 + Math.sin(t) * 4.5, 12.2 + Math.cos(t * 0.8) * 0.8, cz + 25 + Math.cos(t) * 3.0);
+        const targetLookPos = new THREE.Vector3(cx - 12, 1.8, cz - 3);
         if (snapHome || !cameraSmoothLook) { camera.position.copy(targetCamPos); cameraSmoothLook = targetLookPos.clone(); }
         else { camera.position.lerp(targetCamPos, 0.06); cameraSmoothLook.lerp(targetLookPos, 0.06); }
         camera.lookAt(cameraSmoothLook);
       } else {
-        const targetCamPos = new THREE.Vector3(38 + Math.sin(t) * 9.0, 15.0 + Math.cos(t * 0.7) * 1.1, 41 + Math.cos(t) * 4.5);
-        const targetLookPos = new THREE.Vector3(-4, 2.2, -3);
+        // Framed so the sunlit finish straight, infield arenas, cauldron & Jumbotron shine cleanly to the right of the left Home card
+        const targetCamPos = new THREE.Vector3(41 + Math.sin(t) * 8.0, 14.6 + Math.cos(t * 0.7) * 1.0, 41 + Math.cos(t) * 4.0);
+        const targetLookPos = new THREE.Vector3(-12, 2.2, -6);
         if (snapHome || !cameraSmoothLook) { camera.position.copy(targetCamPos); cameraSmoothLook = targetLookPos.clone(); }
         else { camera.position.lerp(targetCamPos, 0.06); cameraSmoothLook.lerp(targetLookPos, 0.06); }
         camera.lookAt(cameraSmoothLook);
       }
-      if (Math.abs(camera.fov - 50) > 0.1) { camera.fov = 50; camera.updateProjectionMatrix(); }
+      if (Math.abs(camera.fov - 49) > 0.1) { camera.fov = 49; camera.updateProjectionMatrix(); }
       return;
     }
 
@@ -4679,16 +4890,8 @@
       const finTf = getTrackTransform(activeEvent, midLane, activeEvent.distance);
       const fwdX = Math.cos(finTf.heading), fwdZ = -Math.sin(finTf.heading);
       const sideX = Math.sin(finTf.heading), sideZ = Math.cos(finTf.heading);
-      camera.position.set(
-        finTf.x + fwdX * 0.06 - sideX * 11.2,
-        finTf.y + 2.65,
-        finTf.z + fwdZ * 0.06 - sideZ * 11.2
-      );
-      camera.lookAt(
-        finTf.x - fwdX * 0.12,
-        finTf.y + 1.05,
-        finTf.z - fwdZ * 0.12
-      );
+      camera.position.set(finTf.x + fwdX * 0.06 - sideX * 11.2, finTf.y + 2.65, finTf.z + fwdZ * 0.06 - sideZ * 11.2);
+      camera.lookAt(finTf.x - fwdX * 0.12, finTf.y + 1.05, finTf.z - fwdZ * 0.12);
       if (Math.abs(camera.fov - 34) > 0.1) { camera.fov = 34; camera.updateProjectionMatrix(); }
       return;
     }
@@ -4874,7 +5077,7 @@
       onlineState.connected = true;
       playMode = 'ONLINE';
       document.getElementById('online-conn-badge').textContent = 'Connected';
-      document.getElementById('online-conn-badge').className = 'text-[11px] font-bold px-2.5 py-1 rounded-[2px] bg-emerald-500/25 text-emerald-300 border border-emerald-400/50';
+      document.getElementById('online-conn-badge').className = 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/25 text-emerald-300 border border-emerald-400/50';
       document.getElementById('online-status-text').textContent = `Connected in room ${onlineState.roomCode}. Press Start Race when ready.`;
       startPingLoop();
       sendOnlineReliable({
@@ -4993,22 +5196,22 @@
 
     if (activeEvent.isIndoor) {
       venueTag.textContent = activeEvent.maxBankDeg > 0 ? 'Indoor 200m' : 'Indoor 60m';
-      venueTag.className = 'text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-sky-500/20 text-sky-200 border border-sky-400/30';
+      venueTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-200 border border-sky-400/30';
       venueDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 shrink-0';
     } else {
       venueTag.textContent = 'Outdoor 400m';
-      venueTag.className = 'text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-rose-500/20 text-rose-200 border border-rose-400/30';
+      venueTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-200 border border-rose-400/30';
       venueDot.className = 'w-2.5 h-2.5 rounded-full bg-[#f05423] shrink-0';
     }
 
     if (playMode === 'ONLINE' && onlineState.connected) {
       modeTag.textContent = `Room ${onlineState.roomCode}`;
-      modeTag.className = 'text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-emerald-500/25 text-emerald-200 border border-emerald-400/40';
+      modeTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-200 border border-emerald-400/40';
       document.getElementById('p2-telemetry-hud').classList.remove('hidden');
       document.getElementById('p2-telem-title').textContent = onlineState.remoteName || 'Opponent';
     } else {
       modeTag.textContent = 'Solo';
-      modeTag.className = 'text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] bg-amber-500/20 text-amber-300 border border-amber-400/35';
+      modeTag.className = 'text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/35';
       document.getElementById('p2-telemetry-hud').classList.add('hidden');
     }
 
@@ -5181,8 +5384,9 @@
     const tier = COMPETITION_LEVELS.find(c => c.level === activeCompLevel) || COMPETITION_LEVELS[4];
     const startAth = activeEvent.isRelay ? relayLineup[0] : selectedAthlete;
 
-    document.getElementById('home-venue-status').textContent = activeEvent.isIndoor ? 'Indoor Arena • 200m Banked' : 'Olympic Stadium';
-    document.getElementById('home-active-summary').textContent = `${activeEvent.name} • ${startAth.name} (${startAth.country}) • ${tier.diff}`;
+    document.getElementById('home-venue-status').textContent = activeEvent.isIndoor ? 'Indoor Arena • 200m' : 'Olympic Stadium';
+    document.getElementById('home-diff-pill').textContent = tier.diff;
+    document.getElementById('home-active-summary').textContent = `${activeEvent.name} • ${startAth.name} (${startAth.country})`;
     document.getElementById('home-play-sub').textContent = `${activeEvent.name} • ${activeEvent.isIndoor ? 'Indoor' : 'Outdoor 400m'}`;
     document.getElementById('home-athletes-sub').textContent = `${rosterState.unlockedIds.length} / ${ATHLETES.length} unlocked`;
 
@@ -5194,6 +5398,9 @@
     document.getElementById('modal-credits-val').textContent = `${rosterState.credits}`;
     document.getElementById('unlocked-roster-pill').textContent = `${rosterState.unlockedIds.length} / ${ATHLETES.length}`;
     document.getElementById('gacha-pool-count').textContent = `${rosterState.unlockedIds.length} / ${ATHLETES.length}`;
+
+    const progBar = document.getElementById('gacha-progress-bar');
+    if (progBar) progBar.style.width = `${Math.max(4, (rosterState.unlockedIds.length / ATHLETES.length) * 100).toFixed(1)}%`;
 
     const summary = document.getElementById('footer-selected-summary');
     if (summary) {
@@ -5216,6 +5423,16 @@
       athletes: ['Roster', 'Athletes'],
       settings: ['Preferences', 'Settings']
     };
+    const widths = {
+      events:   'max-w-[980px]',
+      online:   'max-w-[740px]',
+      athletes: 'max-w-[1020px]',
+      settings: 'max-w-[760px]'
+    };
+
+    const dlg = document.getElementById('setup-dialog');
+    dlg.classList.remove('max-w-[1000px]', 'max-w-[980px]', 'max-w-[740px]', 'max-w-[1020px]', 'max-w-[760px]');
+    dlg.classList.add(widths[section] || 'max-w-[980px]');
 
     Object.keys(panels).forEach(k => panels[k].classList.toggle('hidden', k !== section));
     const [kicker, title] = titles[section] || titles.events;
@@ -5248,6 +5465,7 @@
 
   function enterInGameUI() {
     gameMode = playMode;
+    clearOccluderHitStates();
     if (runnersGroup) runnersGroup.visible = true;
     if (blocksGroup) blocksGroup.visible = true;
     if (exchangeMarkersGroup) exchangeMarkersGroup.visible = true;
@@ -5269,6 +5487,7 @@
     clearTimeout(falseStartTimer);
     clearTimeout(falseStartBarTimer);
     cleanupFalseStartOverlay();
+    clearOccluderHitStates();
 
     setupRaceScene();
     gameMode = 'HOME';
@@ -5298,9 +5517,9 @@
       const badge = ev.isIndoor ? 'IN' : 'OUT';
       return `
         <div role="button" tabindex="0" data-ev-id="${ev.id}" class="event-card ${active ? 'is-active' : ''}">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
             <span class="text-xs font-extrabold leading-tight">${ev.name}</span>
-            <span class="text-[9px] font-mono-num font-bold px-1.5 py-0.5 rounded-[2px] shrink-0 ${ev.isIndoor ? 'bg-sky-500/25 text-sky-200' : 'bg-rose-500/25 text-rose-200'}">${badge}</span>
+            <span class="text-[9px] font-mono-num font-bold px-2 py-0.5 rounded-full shrink-0 ${ev.isIndoor ? 'bg-sky-500/25 text-sky-200' : 'bg-rose-500/25 text-rose-200'}">${badge}</span>
           </div>
           <div class="text-[10px] font-mono-num text-slate-400">${ev.subLabel || `${ev.distance}m • ${ev.lanes}L`}</div>
         </div>
@@ -5336,8 +5555,8 @@
     document.getElementById('comp-level-desc').textContent = tier.desc;
     document.querySelectorAll('#comp-seg-strip .comp-seg-btn').forEach(btn => {
       const isActive = Number(btn.dataset.lvl) === activeCompLevel;
-      btn.className = `comp-seg-btn py-2.5 px-1 text-center flex flex-col items-center justify-center ${
-        isActive ? 'bg-[#f05423] text-white font-black' : 'bg-slate-900 text-slate-300 hover:bg-slate-800'
+      btn.className = `comp-seg-btn py-2 px-1 text-center flex flex-col items-center justify-center ${
+        isActive ? 'bg-[#f05423] text-white font-black' : 'bg-transparent text-slate-300 hover:bg-white/10'
       }`;
     });
   }
@@ -5350,7 +5569,7 @@
     const legDists = getRelayLegDistances(activeEvent);
     document.getElementById('relay-panel-title').textContent = `Relay Order (${legCount} legs)`;
     document.getElementById('relay-slots').innerHTML = relayLineup.slice(0, legCount).map((ath, idx) => `
-      <div class="rounded-[3px] bg-slate-950/85 border border-white/12 px-2.5 py-2 text-xs">
+      <div class="rounded-xl bg-slate-950/85 border border-white/12 px-3 py-2 text-xs">
         <div class="text-[9px] font-mono-num text-amber-300 font-bold">Leg ${idx + 1} (${legDists[idx]}m)</div>
         <div class="font-bold text-white leading-snug mt-0.5">${ath.name}</div>
       </div>
@@ -5374,7 +5593,7 @@
     slots.innerHTML = relayLineup.slice(0, legCount).map((ath, idx) => {
       const sel = idx === activeRelaySlotIdx;
       return `
-        <button type="button" data-leg-idx="${idx}" class="px-2.5 py-1.5 rounded-[3px] text-[11px] font-bold border transition ${
+        <button type="button" data-leg-idx="${idx}" class="px-3 py-1.5 rounded-full text-[11px] font-bold border cursor-pointer transition ${
           sel ? 'bg-[#f05423] border-[#f05423] text-white' : 'bg-slate-950/80 border-white/15 text-slate-300 hover:border-white/35'
         }">
           L${idx + 1}: ${ath.name.split(' ').pop()}
@@ -5494,17 +5713,17 @@
     document.getElementById('gacha-results-grid').innerHTML = pulls.map((p, idx) => {
       const kit = getAthleteKitConfig(p.athlete);
       return `
-        <div style="animation-delay:${idx * 55}ms" class="scout-card-anim bg-slate-950/90 border border-amber-400/40 rounded-[4px] px-3 py-2.5 flex items-center justify-between gap-2">
+        <div style="animation-delay:${idx * 55}ms" class="scout-card-anim bg-slate-950/90 border border-amber-400/40 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
           <div class="min-w-0 flex items-center gap-2.5">
             <span style="width:14px;height:14px;border-radius:999px;flex-shrink:0;border:1px solid rgba(255,255,255,0.45);background:linear-gradient(135deg, ${kit.base} 38%, ${kit.sidePanel} 38% 72%, ${kit.accent} 72%);"></span>
             <div class="min-w-0">
-              <span class="text-[9px] font-mono-num font-bold uppercase px-1.5 py-0.5 rounded-[2px] ${p.isNew ? 'bg-emerald-400 text-slate-950' : 'bg-white/10 text-amber-300'}">
+              <span class="text-[9px] font-mono-num font-bold uppercase px-2 py-0.5 rounded-full ${p.isNew ? 'bg-emerald-400 text-slate-950' : 'bg-white/10 text-amber-300'}">
                 ${p.isNew ? 'NEW' : '+80 CREDITS'}
               </span>
               <div class="text-xs font-bold text-white leading-snug mt-1">${p.athlete.name} (${p.athlete.country})</div>
             </div>
           </div>
-          <button type="button" data-equip-id="${p.athlete.id}" class="tool-btn px-3 py-1 text-[11px] font-bold text-white shrink-0">Use</button>
+          <button type="button" data-equip-id="${p.athlete.id}" class="tool-btn rounded-xl px-3 py-1 text-[11px] font-bold text-white shrink-0">Use</button>
         </div>
       `;
     }).join('');
@@ -5525,8 +5744,15 @@
   function renderWeatherGrid() {
     const grid = document.getElementById('weather-grid');
     if (!grid) return;
+    const weatherIcons = {
+      DAY: `<svg class="w-4 h-4 mx-auto mb-1 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41m12.73-12.73-1.41 1.41"/></svg>`,
+      SUNSET: `<svg class="w-4 h-4 mx-auto mb-1 text-orange-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10V2"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="M16 18a4 4 0 0 0-8 0"/></svg>`,
+      NIGHT: `<svg class="w-4 h-4 mx-auto mb-1 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+      STORM: `<svg class="w-4 h-4 mx-auto mb-1 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M16 14v6"/><path d="M8 14v6"/><path d="M12 16v6"/></svg>`
+    };
     grid.innerHTML = WEATHER_PRESETS.map(w => `
       <button type="button" data-wid="${w.id}" class="option-card text-center ${w.id === activeWeatherId ? 'is-active' : ''}">
+        ${weatherIcons[w.id] || ''}
         <div class="text-xs font-bold">${w.name}</div>
       </button>
     `).join('');
@@ -5598,10 +5824,6 @@
     document.getElementById('btn-home-online').addEventListener('click', () => openHomeSubmenu('online'));
     document.getElementById('btn-home-athletes').addEventListener('click', () => openHomeSubmenu('athletes'));
     document.getElementById('btn-home-settings').addEventListener('click', () => openHomeSubmenu('settings'));
-
-    document.querySelectorAll('#home-conditions .cond-btn').forEach(btn => {
-      btn.addEventListener('click', () => applyStadiumWeather(btn.dataset.weather));
-    });
 
     document.getElementById('close-setup').addEventListener('click', () => {
       document.getElementById('setup-modal').classList.add('hidden');
@@ -5776,17 +5998,14 @@
       f.mesh.rotation.y = f.baseY + Math.sin(now * 0.0045 + f.phase) * 0.18;
     }
 
-    // Animate only the active stadium's human spectators for smooth 60fps performance
     const isCrowdShock = crowdShockTimer > 0;
     const tSec = now * 0.001;
-    if (activeEvent.isIndoor) {
-      updateCrowdSystem(indoorCrowdSys, tSec, crowdExcitement, isCrowdShock);
-    } else {
-      updateCrowdSystem(outdoorCrowdSys, tSec, crowdExcitement, isCrowdShock);
-    }
+    if (activeEvent.isIndoor) updateCrowdSystem(indoorCrowdSys, tSec, crowdExcitement, isCrowdShock);
+    else updateCrowdSystem(outdoorCrowdSys, tSec, crowdExcitement, isCrowdShock);
 
     updateSimulation(dt);
     focusCameraOnPlayer(false);
+    updateCameraOcclusion(dt);
     updateHudLive();
 
     if (renderer && scene && camera) renderer.render(scene, camera);

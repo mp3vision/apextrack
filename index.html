@@ -91,6 +91,12 @@
       border-color: #fef08a;
     }
 
+    .nameplate.is-remote {
+      background: rgba(14, 165, 233, 0.92);
+      color: #f8fafc;
+      border-color: #bae6fd;
+    }
+
     .nameplate.is-ghost {
       background: rgba(56, 189, 248, 0.28);
       color: #bae6fd;
@@ -562,6 +568,143 @@
   <!-- Toast Container -->
   <div id="toast-root" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
 
+  <!-- OPTIONAL FIREBASE CLOUD SYNC MODULE (leaderboards + cross-device 4-letter rooms; graceful offline fallback) -->
+  <script type="module">
+    const CloudSync = {
+      available: false,
+      app: null,
+      auth: null,
+      db: null,
+      user: null,
+      appId: 'apex-track-3d',
+      unsubRoom: null,
+      unsubLB: null,
+      onLBUpdate: null,
+      _fs: null,
+      async init() {
+        try {
+          if (typeof window.__firebase_config === 'undefined' || !window.__firebase_config) return false;
+          const cfg = typeof window.__firebase_config === 'string'
+            ? JSON.parse(window.__firebase_config)
+            : window.__firebase_config;
+          if (!cfg || !cfg.apiKey) return false;
+          this.appId = typeof window.__app_id !== 'undefined' ? String(window.__app_id) : 'apex-track-3d';
+          const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js')
+          ]);
+          this._fs = fsMod;
+          this.app = initializeApp(cfg);
+          this.auth = authMod.getAuth(this.app);
+          this.db = fsMod.getFirestore(this.app);
+          if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
+            await authMod.signInWithCustomToken(this.auth, window.__initial_auth_token);
+          } else {
+            await authMod.signInAnonymously(this.auth);
+          }
+          this.user = this.auth.currentUser;
+          this.available = true;
+          this.subscribeLeaderboards();
+          return true;
+        } catch (e) {
+          this.available = false;
+          return false;
+        }
+      },
+      lbCol() { return this._fs.collection(this.db, 'artifacts', this.appId, 'public', 'data', 'leaderboards'); },
+      roomRef(code) { return this._fs.doc(this.db, 'artifacts', this.appId, 'public', 'data', 'rooms', String(code).toUpperCase()); },
+      subscribeLeaderboards() {
+        if (!this.available || !this._fs) return;
+        try {
+          if (this.unsubLB) this.unsubLB();
+          this.unsubLB = this._fs.onSnapshot(this.lbCol(), (snap) => {
+            const rows = [];
+            snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+            if (typeof this.onLBUpdate === 'function') this.onLBUpdate(rows);
+          }, () => {});
+        } catch (e) {}
+      },
+      async submitScore(entry) {
+        if (!this.available || !this._fs || !entry || !entry.eventId) return false;
+        try {
+          const docId = `${entry.eventId}__${entry.uid}`;
+          const ref = this._fs.doc(this.db, 'artifacts', this.appId, 'public', 'data', 'leaderboards', docId);
+          const snap = await this._fs.getDoc(ref);
+          if (!snap.exists() || entry.time < Number(snap.data().time)) {
+            await this._fs.setDoc(ref, { ...entry, updatedAt: Date.now() });
+            return true;
+          }
+          if (snap.exists() && (snap.data().name !== entry.name || snap.data().country !== entry.country)) {
+            await this._fs.setDoc(ref, { ...snap.data(), name: entry.name, country: entry.country, updatedAt: Date.now() });
+          }
+          return false;
+        } catch (e) { return false; }
+      },
+      async renameUserScores(uid, name, country) {
+        if (!this.available || !this._fs) return;
+        try {
+          const snap = await this._fs.getDocs(this.lbCol());
+          const ops = [];
+          snap.forEach(d => {
+            const data = d.data();
+            if (data.uid === uid) ops.push(this._fs.updateDoc(d.ref, { name, country }));
+          });
+          if (ops.length) await Promise.allSettled(ops);
+        } catch (e) {}
+      },
+      async createRoom(room) {
+        if (!this.available || !this._fs) return false;
+        try {
+          await this._fs.setDoc(this.roomRef(room.code), { ...room, updatedAt: Date.now() });
+          return true;
+        } catch (e) { return false; }
+      },
+      async getRoom(code) {
+        if (!this.available || !this._fs) return null;
+        try {
+          const snap = await this._fs.getDoc(this.roomRef(code));
+          return snap.exists() ? snap.data() : null;
+        } catch (e) { return null; }
+      },
+      async updateRoom(code, patch) {
+        if (!this.available || !this._fs) return false;
+        try {
+          await this._fs.updateDoc(this.roomRef(code), { ...patch, updatedAt: Date.now() });
+          return true;
+        } catch (e) { return false; }
+      },
+      async updatePlayer(code, pid, data) {
+        if (!this.available || !this._fs) return false;
+        try {
+          await this._fs.updateDoc(this.roomRef(code), { [`players.${pid}`]: data, updatedAt: Date.now() });
+          return true;
+        } catch (e) { return false; }
+      },
+      async removePlayer(code, pid) {
+        if (!this.available || !this._fs) return false;
+        try {
+          await this._fs.updateDoc(this.roomRef(code), { [`players.${pid}`]: this._fs.deleteField(), updatedAt: Date.now() });
+          return true;
+        } catch (e) { return false; }
+      },
+      subscribeRoom(code, cb) {
+        this.leaveRoomSub();
+        if (!this.available || !this._fs) return;
+        try {
+          this.unsubRoom = this._fs.onSnapshot(this.roomRef(code), (snap) => {
+            if (snap.exists() && typeof cb === 'function') cb(snap.data());
+          }, () => {});
+        } catch (e) {}
+      },
+      leaveRoomSub() {
+        try { if (this.unsubRoom) this.unsubRoom(); } catch (e) {}
+        this.unsubRoom = null;
+      }
+    };
+    window.CloudSync = CloudSync;
+  </script>
+
   <script>
   (() => {
     'use strict';
@@ -572,6 +715,7 @@
     const SAVE_KEY = 'apex_track_stadium_v6_save';
     const LB_KEY = 'apex_track_stadium_v7_lb';
     const CHANNEL_NAME = 'apex_track_stadium_v6_sync';
+    const TAB_ID = 't_' + Math.random().toString(36).slice(2, 9);
 
     // Exact 400.00m World Athletics oval with 110m straights
     const LANE_COUNT = 8;
@@ -594,6 +738,7 @@
 
     // Rank scoring from 1st (29) down to 8th (1)
     const RANK_SCORES = [29, 22, 16, 11, 7, 4, 2, 1];
+    const QUICK_CHATS = ['Good luck!', 'Nice dip!', 'Close finish!', 'Rematch?', 'Fast start!', 'GG!'];
 
     const ICONS = {
       events: `<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
@@ -1019,7 +1164,7 @@
     const getEffectiveAthleteStats = (id) => getAthleteById(id);
 
     // =========================================================================
-    // 2. HELPERS, SVG PORTRAITS, PROFILE STATE & LEADERBOARD SYNC
+    // 2. HELPERS, SVG PORTRAITS, PROFILE STATE, CLOUD LEADERBOARDS & MP
     // =========================================================================
     let svgUid = 0;
     function mod(n, m) { return ((n % m) + m) % m; }
@@ -1217,44 +1362,133 @@
       athleteFilter: { q: '', rarity: 'all', ownedOnly: false },
       leaderboards: {},
       room: null,
+      chat: [],
+      remoteStates: {},
       cup: null,
       replayActive: false
     };
 
+    const isCloudReady = () => !!(window.CloudSync && window.CloudSync.available);
     let syncChannel = null;
+    const pingResolvers = {};
+    let mpLastSent = 0;
+
+    function sendBC(msg) {
+      if (!syncChannel) return;
+      try { syncChannel.postMessage({ ...msg, from: TAB_ID }); } catch (e) {}
+    }
+
+    function upsertLBEntry(entry) {
+      if (!entry || !entry.eventId || !entry.uid) return false;
+      const list = state.leaderboards[entry.eventId] || [];
+      const idx = list.findIndex(r => r.uid === entry.uid);
+      let changed = false;
+      if (idx === -1) {
+        list.push(entry);
+        changed = true;
+      } else if (entry.time < Number(list[idx].time)) {
+        list[idx] = entry;
+        changed = true;
+      } else if (list[idx].name !== entry.name || list[idx].country !== entry.country) {
+        list[idx] = { ...list[idx], name: entry.name, country: entry.country };
+        changed = true;
+      }
+      if (changed) {
+        list.sort((a, b) => a.time - b.time);
+        state.leaderboards[entry.eventId] = list.slice(0, 50);
+        saveLeaderboards();
+      }
+      return changed;
+    }
+
     try {
       if (typeof BroadcastChannel !== 'undefined') {
         syncChannel = new BroadcastChannel(CHANNEL_NAME);
         syncChannel.onmessage = (ev) => {
           const d = ev.data;
-          if (!d) return;
-          if (d.type === 'lb_entry' && d.eventId && d.entry) {
-            const list = state.leaderboards[d.eventId] || [];
-            if (!list.some(r => r.uid === d.entry.uid && r.time === d.entry.time)) {
-              list.push(d.entry);
-              list.sort((a, b) => a.time - b.time);
-              state.leaderboards[d.eventId] = list.slice(0, 25);
-              saveLeaderboards();
-            }
-          } else if (d.type === 'room_join' && state.room && d.code === state.room.code && state.room.hostUid === state.profile.uid) {
-            if (!state.room.players.some(p => p.uid === d.player.uid) && state.room.players.length < 8) {
-              state.room.players.push(d.player);
-              broadcastRoomState();
+          if (!d || d.from === TAB_ID) return;
+          if (d.type === 'lb_entry' && d.entry) {
+            upsertLBEntry(d.entry);
+            if (state.screen === 'sub' && state.activeTab === 'leaderboard') renderActiveTab();
+          } else if (d.type === 'room_ping' && state.room && d.code === state.room.code) {
+            sendBC({ type: 'room_ack', code: d.code, room: state.room });
+          } else if (d.type === 'room_ack' && pingResolvers[d.code]) {
+            pingResolvers[d.code](d.room);
+          } else if (d.type === 'room_join' && state.room && d.code === state.room.code && state.room.hostId === TAB_ID) {
+            const plist = Object.values(state.room.players || {});
+            if (plist.length < 8 && state.room.status === 'lobby') {
+              state.room.players[d.player.pid] = d.player;
+              sendBC({ type: 'room_sync', room: state.room });
               if (state.screen === 'sub' && state.activeTab === 'multiplayer') renderActiveTab();
             }
-          } else if (d.type === 'room_state' && state.room && d.room && d.room.code === state.room.code) {
+          } else if (d.type === 'room_sync' && state.room && d.room && d.room.code === state.room.code) {
             state.room = d.room;
+            state.chat = Array.isArray(d.room.chat) ? d.room.chat : [];
+            if (state.screen === 'sub' && state.activeTab === 'multiplayer') renderActiveTab();
+          } else if (d.type === 'room_leave' && state.room && d.code === state.room.code) {
+            delete state.room.players[d.pid];
+            delete state.remoteStates[d.pid];
+            if (state.room.hostId === d.pid) {
+              const left = Object.values(state.room.players || {});
+              if (left.length) { state.room.hostId = left[0].pid; left[0].isHost = true; }
+            }
+            if (state.screen === 'sub' && state.activeTab === 'multiplayer') renderActiveTab();
+          } else if (d.type === 'room_chat' && state.room && d.code === state.room.code) {
+            state.chat = [...state.chat.slice(-18), d.msg];
+            state.room.chat = state.chat;
             if (state.screen === 'sub' && state.activeTab === 'multiplayer') renderActiveTab();
           } else if (d.type === 'room_start' && state.room && d.code === state.room.code) {
-            RaceEngine.start(d.eventId, 'online');
+            state.room = d.room;
+            RaceEngine.start(d.room.eventId, 'online', d.room);
+          } else if (d.type === 'race_tick' && state.room && d.code === state.room.code) {
+            state.remoteStates[d.pid] = d.data;
+            if (state.room.players && state.room.players[d.pid]) state.room.players[d.pid] = d.data;
           }
         };
       }
     } catch (e) {}
 
-    function broadcastRoomState() {
-      if (!syncChannel || !state.room) return;
-      try { syncChannel.postMessage({ type: 'room_state', room: state.room }); } catch (e) {}
+    function onCloudRoomUpdate(data) {
+      if (!data || !state.room || data.code !== state.room.code) return;
+      const prevStatus = state.room.status;
+      state.room = data;
+      state.chat = Array.isArray(data.chat) ? data.chat : [];
+      Object.entries(data.players || {}).forEach(([pid, p]) => {
+        if (pid !== TAB_ID) state.remoteStates[pid] = p;
+      });
+      if (prevStatus === 'lobby' && data.status === 'racing' && !RaceEngine.active) {
+        RaceEngine.start(data.eventId, 'online', data);
+        return;
+      }
+      if (state.screen === 'sub' && state.activeTab === 'multiplayer') renderActiveTab();
+    }
+
+    function pushMPTelemetry(playerRunner, force = false) {
+      if (!state.room || !playerRunner) return;
+      const now = performance.now();
+      if (!force && now - mpLastSent < 95) return;
+      mpLastSent = now;
+      const cur = (state.room.players && state.room.players[TAB_ID]) || {};
+      const payload = {
+        ...cur,
+        pid: TAB_ID,
+        uid: state.profile.uid,
+        name: state.profile.name,
+        country: state.profile.country,
+        athleteId: state.profile.equippedAthleteId,
+        equipped: { ...state.profile.equipped },
+        dist: playerRunner.dist,
+        speed: playerRunner.speed,
+        jumpH: playerRunner.jumpH,
+        dipAnim: playerRunner.dipAnim,
+        reactionTime: playerRunner.reactionTime,
+        finished: playerRunner.finished,
+        finishTime: playerRunner.finished ? playerRunner.finishTime : null,
+        lastSeen: Date.now()
+      };
+      if (state.room.players) state.room.players[TAB_ID] = payload;
+      if (isCloudReady()) window.CloudSync.updatePlayer(state.room.code, TAB_ID, payload);
+      else sendBC({ type: 'race_tick', code: state.room.code, pid: TAB_ID, data: payload });
     }
 
     function loadProfile() {
@@ -1298,63 +1532,58 @@
       try { localStorage.setItem(LB_KEY, JSON.stringify(state.leaderboards)); } catch (e) {}
     }
 
-    function seedLeaderboards() {
+    // Load REAL player records only (filter out any legacy bot entries)
+    function loadLeaderboards() {
       try {
         const raw = localStorage.getItem(LB_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && parsed['100m'] && parsed['100m'].length) {
-            state.leaderboards = parsed;
-            return;
+          if (parsed && typeof parsed === 'object') {
+            const clean = {};
+            Object.keys(parsed).forEach(evId => {
+              const rows = Array.isArray(parsed[evId]) ? parsed[evId] : [];
+              clean[evId] = rows.filter(r => r && r.uid && !String(r.uid).startsWith('bot_'));
+            });
+            state.leaderboards = clean;
           }
         }
-      } catch (e) {}
-
-      const rng = mulberry32(99104);
-      const lb = {};
-      EVENTS.forEach(ev => {
-        const targetSpec = ev.cat === 'Relay' ? 'Sprint' : ev.cat;
-        const specMatch = ATHLETES.filter(a => a.specialty === targetSpec || (targetSpec === 'Middle' && a.specialty === 'Distance'));
-        const pool = specMatch.length >= 6 ? specMatch : ATHLETES;
-        const ranked = [...pool].sort((a, b) => b.ovr - a.ovr);
-        const rows = [];
-        for (let i = 0; i < 6; i++) {
-          const a = ranked[i % ranked.length];
-          rows.push({
-            uid: `bot_${a.id}`,
-            name: a.name,
-            country: a.country,
-            athleteId: a.id,
-            time: Number((ev.wr * (1.005 + i * 0.02 + rng() * 0.012)).toFixed(2)),
-            rt: Number((0.125 + rng() * 0.075).toFixed(3)),
-            ts: Date.now() - Math.floor(rng() * 86400000 * 14)
+      } catch (e) {
+        state.leaderboards = {};
+      }
+      // Ensure user's own local PRs appear in their local leaderboard
+      Object.entries(state.profile.prs || {}).forEach(([evId, t]) => {
+        if (EVENTS.some(e => e.id === evId) && isFinite(t) && t > 0) {
+          upsertLBEntry({
+            eventId: evId,
+            uid: state.profile.uid,
+            name: state.profile.name,
+            country: state.profile.country,
+            athleteId: state.profile.equippedAthleteId,
+            time: Number(t),
+            rt: null,
+            diff: getDiffById(state.profile.settings.diffId).name,
+            ts: Date.now()
           });
         }
-        rows.sort((x, y) => x.time - y.time);
-        lb[ev.id] = rows;
       });
-      state.leaderboards = lb;
-      saveLeaderboards();
     }
 
-    function submitLeaderboardEntry(eventId, time, reactionTime) {
+    function submitLeaderboardEntry(eventId, time, reactionTime, wind = 0) {
       const entry = {
+        eventId,
         uid: state.profile.uid,
         name: state.profile.name,
         country: state.profile.country,
         athleteId: state.profile.equippedAthleteId,
         time,
         rt: reactionTime > 0 ? Number(reactionTime.toFixed(3)) : null,
+        wind: Number(wind.toFixed(1)),
+        diff: getDiffById(state.profile.settings.diffId).name,
         ts: Date.now()
       };
-      const list = state.leaderboards[eventId] || [];
-      list.push(entry);
-      list.sort((a, b) => a.time - b.time);
-      state.leaderboards[eventId] = list.slice(0, 25);
-      saveLeaderboards();
-      if (syncChannel) {
-        try { syncChannel.postMessage({ type: 'lb_entry', eventId, entry }); } catch (e) {}
-      }
+      upsertLBEntry(entry);
+      if (isCloudReady()) window.CloudSync.submitScore(entry);
+      else sendBC({ type: 'lb_entry', entry });
     }
 
     function playRewardClaim(title, coins = 0, gems = 0, onDone = null) {
@@ -3307,9 +3536,9 @@
         this.nameplateNodes = [];
       },
 
-      registerNameplate(mesh, text, isPlayer = false, isGhost = false) {
+      registerNameplate(mesh, text, isPlayer = false, isGhost = false, isRemote = false) {
         const el = document.createElement('div');
-        el.className = `nameplate ${isPlayer ? 'is-player' : isGhost ? 'is-ghost' : ''}`;
+        el.className = `nameplate ${isPlayer ? 'is-player' : isGhost ? 'is-ghost' : isRemote ? 'is-remote' : ''}`;
         el.textContent = text;
         document.getElementById('nameplate-layer').appendChild(el);
         this.nameplateNodes.push({ mesh, el });
@@ -3603,7 +3832,7 @@
     };
 
     // =========================================================================
-    // 6. RACE ENGINE (True 1:1 Speed, Balanced Stamina/Lactic, Hurdles, Relays, RT)
+    // 6. RACE ENGINE (True 1:1 Speed, Balanced Stamina/Lactic, Hurdles, Relays, RT, Cloud MP)
     // =========================================================================
     const RaceEngine = {
       active: false,
@@ -3634,9 +3863,10 @@
       replayCam: 'photo',
       lastResult: null,
 
-      start(eventId, mode = 'solo') {
+      start(eventId, mode = 'solo', roomObj = null) {
         Sound.unlock();
         closeModal();
+        const activeRoom = mode === 'online' ? (roomObj || state.room) : null;
         this.event = getEventById(eventId);
         this.diff = getDiffById(state.profile.settings.diffId);
         this.mode = mode;
@@ -3650,7 +3880,7 @@
         this.raceClock = 0;
         this.displayClock = 0;
         this.finishWait = 0;
-        this.wind = Number((-0.8 + Math.random() * 2.4).toFixed(1));
+        this.wind = activeRoom && isFinite(activeRoom.wind) ? Number(activeRoom.wind) : Number((-0.8 + Math.random() * 2.4).toFixed(1));
         this.hurdlePositions = getHurdlePositions(this.event);
         this.relayZones = getRelayZones(this.event);
         this.telemetry = [];
@@ -3672,7 +3902,6 @@
         document.getElementById('hud-wind-val').textContent = `W ${this.wind >= 0 ? '+' : ''}${this.wind.toFixed(1)}`;
         document.getElementById('hud-rt-val').textContent = 'RT --';
         document.getElementById('hud-tel-name').textContent = state.profile.name.toUpperCase();
-        document.getElementById('hud-runner-sub').textContent = `${state.profile.name} • Lane 4 • ${getAthleteById(state.profile.equippedAthleteId).name}`;
 
         const stageBadge = document.getElementById('hud-stage-badge');
         if (this.relayZones.length) {
@@ -3703,7 +3932,6 @@
         const targetSpec = this.event.cat === 'Relay' ? 'Sprint' : this.event.cat;
         const specPool = ATHLETES.filter(a => (a.specialty === targetSpec || (targetSpec === 'Middle' && a.specialty === 'Distance')) && !usedIds.has(a.id));
         const fallbackPool = ATHLETES.filter(a => !usedIds.has(a.id));
-        const roomOthers = (mode === 'online' && state.room) ? state.room.players.filter(pl => pl.uid !== state.profile.uid) : [];
 
         const pJ = SHOP_ITEMS.jersey.find(x => x.id === state.profile.equipped.jersey) || SHOP_ITEMS.jersey[0];
         const pS = SHOP_ITEMS.shorts.find(x => x.id === state.profile.equipped.shorts) || SHOP_ITEMS.shorts[0];
@@ -3711,9 +3939,27 @@
         const pAc = SHOP_ITEMS.accessory.find(x => x.id === state.profile.equipped.accessory) || SHOP_ITEMS.accessory[0];
         const isRelay = this.relayZones.length > 0;
 
+        // Deterministic lane assignments for Online Multiplayer rooms
+        const humanByLane = {};
+        let playerLane = 3;
+        if (activeRoom && activeRoom.players) {
+          const humans = Object.values(activeRoom.players).sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0));
+          humans.forEach((hp, idx) => {
+            const ln = Math.max(0, Math.min(LANE_COUNT - 1, hp.slot !== undefined ? hp.slot : idx));
+            humanByLane[ln] = hp;
+            if (hp.pid === TAB_ID) playerLane = ln;
+          });
+        }
+        const allowBots = !activeRoom || activeRoom.botFill !== false;
+
         this.participants = [];
         for (let lane = 0; lane < LANE_COUNT; lane++) {
-          const isPlayer = lane === 3;
+          const rp = humanByLane[lane];
+          if (activeRoom && !rp && !allowBots) continue;
+
+          const isPlayer = activeRoom ? (!!rp && rp.pid === TAB_ID) : (lane === 3);
+          const isRemote = activeRoom ? (!!rp && rp.pid !== TAB_ID) : false;
+
           let ath, name, country, cfg;
           if (isPlayer) {
             ath = getEffectiveAthleteStats(state.profile.equippedAthleteId);
@@ -3724,14 +3970,23 @@
               shortsColor: pS.color, spikesColor: pSp.color, acc: pAc.type, accColor: pAc.color,
               bib: ath.bib, surname: ath.surname, country
             };
-          } else if (roomOthers.length) {
-            const rp = roomOthers.shift();
+          } else if (isRemote) {
             ath = getEffectiveAthleteStats(rp.athleteId);
-            name = rp.name;
-            country = rp.country;
+            name = rp.name || ath.name;
+            country = rp.country || ath.country;
+            const eq = rp.equipped || {};
+            const rJ = SHOP_ITEMS.jersey.find(x => x.id === eq.jersey);
+            const rS = SHOP_ITEMS.shorts.find(x => x.id === eq.shorts);
+            const rSp = SHOP_ITEMS.spikes.find(x => x.id === eq.spikes);
+            const rAc = SHOP_ITEMS.accessory.find(x => x.id === eq.accessory);
             cfg = {
-              skin: ath.skin, hair: ath.hair, primary: ath.kitPrimary, stripe: ath.kitStripe,
-              shortsColor: ath.kitShorts, spikesColor: '#f8fafc', acc: ath.acc,
+              skin: ath.skin, hair: ath.hair,
+              primary: rJ ? rJ.primary : ath.kitPrimary,
+              stripe: rJ ? rJ.stripe : ath.kitStripe,
+              shortsColor: rS ? rS.color : ath.kitShorts,
+              spikesColor: rSp ? rSp.color : '#f8fafc',
+              acc: rAc ? rAc.type : ath.acc,
+              accColor: rAc ? rAc.color : '#ef4444',
               bib: ath.bib, surname: ath.surname, country
             };
           } else {
@@ -3756,14 +4011,15 @@
           mesh.position.set(tr.x, 0, tr.z);
           mesh.rotation.y = tr.rotY;
           StadiumEngine.runnerGroup.add(mesh);
-          StadiumEngine.registerNameplate(mesh, isPlayer ? name : ath.surname, isPlayer, false);
+          StadiumEngine.registerNameplate(mesh, isPlayer ? name : isRemote ? name : ath.surname, isPlayer, false, isRemote);
 
           const aiRT = Number((0.125 + (1 - ath.stats.accel / 99) * 0.055 + Math.random() * 0.045).toFixed(3));
           const rn = {
-            isPlayer, lane, athleteId: ath.id, name, country, ath, mesh,
+            isPlayer, isRemote, remotePid: isRemote ? rp.pid : null,
+            lane, athleteId: ath.id, name, country, ath, mesh,
             dist: 0, prevX: tr.x, speed: 0, phase: Math.random() * 6,
             cadence: 0, tapTimes: [], lactic: 0, stamina: 100,
-            reactionTime: isPlayer ? null : aiRT,
+            reactionTime: (isPlayer || isRemote) ? null : aiRT,
             finished: false, finishTime: 0,
             dipped: false, dipQuality: '', dipBonus: 0, dipAnim: 0,
             jumpH: 0, jumpTimer: -1, clearedHurdles: new Set(),
@@ -3776,11 +4032,13 @@
           if (isPlayer) this.playerParticipant = rn;
         }
 
+        document.getElementById('hud-runner-sub').textContent = `${state.profile.name} • Lane ${playerLane + 1} • ${getAthleteById(state.profile.equippedAthleteId).name}`;
+
         const pr = state.profile.prs[this.event.id];
         this.ghostMesh = null;
-        if (state.profile.settings.showGhost && pr && pr > 0) {
+        if (state.profile.settings.showGhost && pr && pr > 0 && mode !== 'online') {
           this.ghostMesh = StadiumEngine.createRunnerMesh({}, true, false);
-          const gTr = getRunnerTrackTransform(0, this.event.dist, 3);
+          const gTr = getRunnerTrackTransform(0, this.event.dist, playerLane);
           this.ghostMesh.position.set(gTr.x, 0, gTr.z);
           this.ghostMesh.rotation.y = gTr.rotY;
           StadiumEngine.runnerGroup.add(this.ghostMesh);
@@ -3849,7 +4107,7 @@
       },
 
       togglePause() {
-        if (!this.active) return;
+        if (!this.active || this.mode === 'online') return;
         this.paused = !this.paused;
         if (this.paused) {
           showModal(`
@@ -3911,7 +4169,6 @@
         }
       },
 
-      // Context-aware Space / center button handler: Jump (Hurdles) | Pass Baton (Relay) | Finish Dip
       pressAction() {
         if (!this.active || this.paused || this.phase !== 'running') return;
         const p = this.playerParticipant;
@@ -4033,7 +4290,26 @@
           const ath = rn.ath;
           rn.prevX = rn.mesh.position.x;
 
-          // Weighted athlete capability so bad athletes NEVER suddenly outperform legends
+          // Remote human player driven by live cloud/tab updates
+          if (rn.isRemote && state.remoteStates[rn.remotePid]) {
+            const rs = state.remoteStates[rn.remotePid];
+            rn.dist += (Number(rs.dist || 0) - rn.dist) * Math.min(1, dt * 10);
+            rn.speed = Number(rs.speed || 0);
+            rn.jumpH = Number(rs.jumpH || 0);
+            rn.dipAnim = Number(rs.dipAnim || 0);
+            rn.reactionTime = rs.reactionTime !== undefined ? rs.reactionTime : rn.reactionTime;
+            if (rs.finished && !rn.finished) {
+              rn.finished = true;
+              rn.finishTime = Number(rs.finishTime || this.displayClock);
+            }
+            rn.phase += rn.speed * dt * 1.38;
+            const trR = getRunnerTrackTransform(rn.dist, this.event.dist, rn.lane);
+            rn.mesh.position.set(trR.x, 0, trR.z);
+            rn.mesh.rotation.y = trR.rotY;
+            StadiumEngine.animateRunnerPose(rn.mesh, rn.speed, rn.phase, rn.jumpH, rn.dipAnim);
+            continue;
+          }
+
           const effSpeedStat = isLong ? (ath.stats.speed * 0.6 + ath.stats.stamina * 0.4) : ath.stats.speed;
           const athFactor = 0.85 + ((effSpeedStat - 62) / 37) * 0.195;
           const kickBonus = rn.dist >= this.event.dist * 0.82 ? ((ath.stats.kick - 62) / 37) * 0.045 : 0;
@@ -4045,7 +4321,6 @@
             if (rn.boostTimer <= 0) rn.boostMult = 1;
           }
 
-          // Jump parabolic arc physics (0.56s leap peaking at 1.18m over 0.96m hurdles)
           if (rn.jumpTimer >= 0) {
             rn.jumpTimer += dt;
             const dur = 0.56;
@@ -4060,11 +4335,10 @@
             rn.jumpH = 0;
           }
 
-          // Athlete-specific stamina & lactic acid physiological impact (balanced!)
-          const stamNorm = (ath.stats.stamina - 62) / 37; // 0..1
-          const lacNorm = (ath.stats.lactic - 62) / 37;   // 0..1
-          const maxStamPen = 0.16 - stamNorm * 0.06;      // 16% worst -> 10% best
-          const maxLacPen = 0.14 - lacNorm * 0.05;        // 14% worst -> 9% best
+          const stamNorm = (ath.stats.stamina - 62) / 37;
+          const lacNorm = (ath.stats.lactic - 62) / 37;
+          const maxStamPen = 0.16 - stamNorm * 0.06;
+          const maxLacPen = 0.14 - lacNorm * 0.05;
           const stamPen = rn.stamina < 50 ? ((50 - rn.stamina) / 50) * maxStamPen : 0;
           const lacPen = rn.lactic > 35 ? ((rn.lactic - 35) / 65) * maxLacPen : 0;
           const physMult = Math.max(0.76, (1 - stamPen) * (1 - lacPen));
@@ -4083,13 +4357,11 @@
             }
           } else {
             if (this.raceClock >= rn.reactionTime) {
-              // AI manages pacing slightly smarter in longer races & higher difficulties
               const aiFactor = this.diff.aiMult * rn.aiJitter;
               const aiPace = (isLong && rn.lactic > 72) ? 0.88 : 1.0;
               rn.cadence = (3.8 + aiFactor * 1.35) * aiPace;
               targetSpeed = refSpeed * athFactor * aiFactor * physMult * rn.boostMult * (1 + kickBonus * 0.8 + windBoost);
 
-              // AI Hurdle jumping
               if (this.hurdlePositions.length && rn.jumpTimer < 0) {
                 for (let hi = 0; hi < this.hurdlePositions.length; hi++) {
                   const hd = this.hurdlePositions[hi];
@@ -4100,7 +4372,6 @@
                 }
               }
 
-              // AI Relay baton handoff
               if (this.relayZones.length && rn.legIndex < this.relayZones.length) {
                 const rz = this.relayZones[rn.legIndex];
                 if (rn.dist >= rz.center) {
@@ -4110,7 +4381,6 @@
                 }
               }
 
-              // AI Finish Dip
               if (rn.aiDipPlanned && !rn.dipped && this.event.dist - rn.dist <= 2.4) {
                 rn.dipped = true;
                 rn.dipAnim = 1.0;
@@ -4124,7 +4394,6 @@
           rn.phase += rn.speed * dt * 1.38;
           rn.dipAnim = Math.max(0, rn.dipAnim - dt * 1.15);
 
-          // Update athlete-specific stamina drain & lactic buildup/recovery
           if (!rn.finished && (rn.isPlayer ? rn.reactionTime !== null : this.raceClock >= rn.reactionTime)) {
             const eventDurScale = Math.max(0.28, Math.min(1.0, 26 / Math.max(10, this.event.wr)));
             const lacBuildRate = (1.15 - lacNorm * 0.45) * 4.4 * this.diff.lacticMult * (this.event.dist <= 200 ? 0.5 : 1.0);
@@ -4138,7 +4407,6 @@
             rn.stamina = Math.max(0, Math.min(100, rn.stamina - drain * dt));
           }
 
-          // Hurdle clear / clip checks
           if (!rn.finished && this.hurdlePositions.length) {
             for (let hi = 0; hi < this.hurdlePositions.length; hi++) {
               if (rn.clearedHurdles.has(hi)) continue;
@@ -4170,7 +4438,6 @@
             }
           }
 
-          // Relay forced auto-handoff if player runs past end of exchange zone
           if (!rn.finished && rn.isPlayer && this.relayZones.length && rn.legIndex < this.relayZones.length) {
             const z = this.relayZones[rn.legIndex];
             if (rn.dist > z.center + z.half) {
@@ -4195,14 +4462,17 @@
             if (rn.isPlayer) {
               Sound.fanfare();
               StadiumEngine.triggerConfetti();
+              if (this.mode === 'online') pushMPTelemetry(rn, true);
             }
           }
         }
 
+        if (this.mode === 'online' && p) pushMPTelemetry(p, false);
+
         if (this.ghostMesh) {
           const pr = state.profile.prs[this.event.id];
           const gFrac = Math.min(1.04, this.displayClock / pr);
-          const gTr = getRunnerTrackTransform(gFrac * this.event.dist, this.event.dist, 3);
+          const gTr = getRunnerTrackTransform(gFrac * this.event.dist, this.event.dist, p.lane);
           this.ghostMesh.position.set(gTr.x, 0, gTr.z);
           this.ghostMesh.rotation.y = gTr.rotY;
           StadiumEngine.animateRunnerPose(this.ghostMesh, refSpeed, this.raceClock * 11, 0, 0);
@@ -4253,7 +4523,7 @@
 
         document.getElementById('hud-race-clock').textContent = p.finished ? formatTime(p.finishTime) : formatTime(this.displayClock);
         document.getElementById('hud-dist-now').textContent = `${Math.min(this.event.dist, p.dist).toFixed(1)}m`;
-        document.getElementById('hud-place-pill').textContent = `${place}/8`;
+        document.getElementById('hud-place-pill').textContent = `${place}/${this.participants.length}`;
         document.getElementById('hud-cadence-val').textContent = `${p.cadence.toFixed(1)} /s`;
         document.getElementById('hud-cadence-bar').style.width = `${Math.min(100, (p.cadence / 7.0) * 100)}%`;
         document.getElementById('hud-lactic-val').textContent = `${Math.round(p.lactic)}%`;
@@ -4289,7 +4559,7 @@
 
         if (this.mode !== 'practice') {
           if (isPR) state.profile.prs[this.event.id] = Number(p.finishTime.toFixed(2));
-          submitLeaderboardEntry(this.event.id, Number(p.finishTime.toFixed(2)), p.reactionTime || 0);
+          submitLeaderboardEntry(this.event.id, Number(p.finishTime.toFixed(2)), p.reactionTime || 0, this.wind);
           coinsEarned = diffScore * rankScore * 2;
           state.profile.coins += coinsEarned;
           state.profile.stats.races++;
@@ -4358,9 +4628,11 @@
         const suffix = res.place === 1 ? 'st' : res.place === 2 ? 'nd' : res.place === 3 ? 'rd' : 'th';
         const badge = `${res.place}${suffix} Place`;
 
-        const cupBtn = (this.mode === 'cup' && state.cup && state.cup.round < state.cup.events.length)
-          ? `<button id="res-cup-next" class="btn-sport flex-1 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-xs uppercase tracking-wider">Next Race</button>`
-          : `<button id="res-again" class="btn-sport flex-1 py-2.5 rounded-xl bg-[#dc2626] text-white font-bold text-xs uppercase tracking-wider">Race Again</button>`;
+        const mainBtn = (this.mode === 'online' && state.room)
+          ? `<button id="res-back-room" class="btn-sport flex-1 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-xs uppercase tracking-wider">Back to Room</button>`
+          : (this.mode === 'cup' && state.cup && state.cup.round < state.cup.events.length)
+            ? `<button id="res-cup-next" class="btn-sport flex-1 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-xs uppercase tracking-wider">Next Race</button>`
+            : `<button id="res-again" class="btn-sport flex-1 py-2.5 rounded-xl bg-[#dc2626] text-white font-bold text-xs uppercase tracking-wider">Race Again</button>`;
 
         showModal(`
           <div class="space-y-3.5">
@@ -4387,7 +4659,7 @@
 
             <div class="space-y-1 max-h-52 overflow-y-auto custom-scroll pr-1">
               ${res.sorted.map((rn, idx) => `
-                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${rn.isPlayer ? 'bg-amber-400/15 border border-amber-300/40' : 'bg-slate-900/65 border border-white/5'} text-xs">
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${rn.isPlayer ? 'bg-amber-400/15 border border-amber-300/40' : rn.isRemote ? 'bg-sky-500/15 border border-sky-400/35' : 'bg-slate-900/65 border border-white/5'} text-xs">
                   <div class="flex items-center gap-2 min-w-0">
                     <span class="w-4 font-bold tabular text-slate-400">${idx + 1}</span>
                     ${buildAthleteAvatarSVG(getAthleteById(rn.athleteId), 'w-7 h-7')}
@@ -4411,7 +4683,7 @@
             </div>
 
             <div class="flex flex-wrap gap-2">
-              ${cupBtn}
+              ${mainBtn}
               <button id="res-replay" class="btn-primary-pro py-2.5 px-4 rounded-xl font-bold text-xs uppercase tracking-wider" ${this.replayFrames.length ? '' : 'disabled'}>Finish Replay</button>
               <button id="res-share" class="btn-ghost-pro py-2.5 px-3.5 rounded-xl font-semibold text-xs">Share</button>
               <button id="res-home" class="btn-ghost-pro py-2.5 px-3.5 rounded-xl font-semibold text-xs">Home</button>
@@ -4421,6 +4693,18 @@
 
         document.getElementById('res-again')?.addEventListener('click', () => { closeModal(); this.start(res.ev.id, this.mode); });
         document.getElementById('res-cup-next')?.addEventListener('click', () => { closeModal(); this.start(state.cup.events[state.cup.round], 'cup'); });
+        document.getElementById('res-back-room')?.addEventListener('click', async () => {
+          closeModal();
+          if (state.room) {
+            state.room.status = 'lobby';
+            if (isCloudReady() && state.room.hostId === TAB_ID) {
+              await window.CloudSync.updateRoom(state.room.code, { status: 'lobby' });
+            } else {
+              sendBC({ type: 'room_sync', room: state.room });
+            }
+          }
+          openSubTab('multiplayer');
+        });
         document.getElementById('res-replay')?.addEventListener('click', () => { closeModal(); this.openReplay(); });
         document.getElementById('res-share')?.addEventListener('click', () => {
           copyText(`Apex Track • ${res.ev.name} • ${formatTime(res.time)} (RT ${formatRT(res.rt)}) #${res.place}`, 'Result copied!');
@@ -4719,19 +5003,16 @@
       return entries[entries.length - 1][0];
     }
 
-    // Exact pack rolling strictly matching user's exact percentages & duplicate payouts (20/40/80/160/320 Coins)
     function rollGachaOne(banner) {
       let pool;
       let rarity;
 
       if (banner.poolSpecs && banner.offSpecChance > 0) {
         if (Math.random() * 100 < banner.offSpecChance) {
-          // 10% Non-specialty slice (standard rarity distribution among off-spec runners)
           rarity = pickRarityWeighted({ common: 50, rare: 25, epic: 15, legendary: 7.5, mythic: 2.5 });
           pool = ATHLETES.filter(a => a.rarity === rarity && !banner.poolSpecs.includes(a.specialty));
           if (!pool.length) pool = ATHLETES.filter(a => !banner.poolSpecs.includes(a.specialty));
         } else {
-          // 90% Specialty slice with exact 40 / 25 / 15 / 7.5 / 2.5 proportions
           rarity = pickRarityWeighted(banner.rates);
           pool = ATHLETES.filter(a => a.rarity === rarity && banner.poolSpecs.includes(a.specialty));
           if (!pool.length) pool = ATHLETES.filter(a => banner.poolSpecs.includes(a.specialty));
@@ -4743,7 +5024,7 @@
 
       const ath = pool[Math.floor(Math.random() * pool.length)] || ATHLETES[0];
       const dup = !!state.profile.unlockedAthletes[ath.id];
-      const dupCoins = RARITY_META[ath.rarity].dupCoins; // 20 / 40 / 80 / 160 / 320 Coins ONLY
+      const dupCoins = RARITY_META[ath.rarity].dupCoins;
       if (dup) {
         state.profile.coins += dupCoins;
       } else {
@@ -4877,25 +5158,27 @@
       });
     }
 
+    // Strict 4-letter codes ONLY (A-Z, NO numbers!)
     function makeRoomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
       let out = '';
       for (let i = 0; i < 4; i++) out += chars[Math.floor(Math.random() * chars.length)];
       return out;
     }
 
     function renderMultiplayerTab(host) {
-      host.innerHTML = `
-        <div class="surface rounded-2xl p-4 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 class="font-display font-bold text-3xl leading-none text-white uppercase tracking-wide">Online Rooms</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Host or join up to 8 players using a 4-letter code.</p>
+      const cloud = isCloudReady();
+      if (!state.room) {
+        host.innerHTML = `
+          <div class="surface rounded-2xl p-4 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-display font-bold text-3xl leading-none text-white uppercase tracking-wide">Online Rooms</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Host or join up to 8 players using a strict 4-letter code (A–Z only, no numbers).</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full ${cloud ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25' : 'bg-sky-500/15 text-sky-300 border-sky-400/25'} text-[10px] font-bold border">${cloud ? 'Cloud Live' : 'Local Tab Sync'}</span>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-[10px] font-bold border border-emerald-400/25">${syncChannel ? 'Connected' : 'Local Mode'}</span>
-          </div>
 
-          ${!state.room ? `
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div class="rounded-xl p-4 bg-slate-900/75 border border-white/10 space-y-3">
                 <div class="font-display font-bold text-2xl text-white uppercase">Host a Room</div>
@@ -4906,104 +5189,260 @@
               </div>
               <div class="rounded-xl p-4 bg-slate-900/75 border border-white/10 space-y-3">
                 <div class="font-display font-bold text-2xl text-white uppercase">Join a Room</div>
-                <input id="mp-join-code" maxlength="4" placeholder="Enter 4-char code (e.g. K7M2)" class="w-full uppercase bg-slate-950 border border-white/15 rounded-lg px-3 py-2 text-sm tracking-widest font-bold text-white outline-none" />
+                <input id="mp-join-code" maxlength="4" placeholder="Enter 4-letter code (e.g. ABCD)" class="w-full uppercase bg-slate-950 border border-white/15 rounded-lg px-3 py-2 text-sm tracking-[0.2em] font-bold text-white outline-none" />
                 <button id="mp-join-btn" class="btn-ghost-pro w-full py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider">Join Room</button>
+                <div id="mp-err" class="hidden text-xs font-semibold text-rose-200 bg-rose-900/60 border border-rose-400/40 rounded-lg px-3 py-2"></div>
               </div>
             </div>
-          ` : `
-            <div class="rounded-xl p-4 bg-slate-900/80 border border-white/15 space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Room Code • ${getEventById(state.room.eventId).name}</div>
-                  <div class="font-display font-extrabold text-5xl tracking-[0.16em] text-[#facc15] leading-none mt-0.5">${state.room.code}</div>
-                </div>
-                <button id="mp-copy-code" class="btn-ghost-pro px-3 py-2 rounded-lg text-xs font-semibold">Copy Code</button>
+          </div>
+        `;
+        const inp = document.getElementById('mp-join-code');
+        inp.addEventListener('input', () => { inp.value = inp.value.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4); });
+
+        document.getElementById('mp-host-btn').onclick = async () => {
+          const evId = document.getElementById('mp-ev-sel').value;
+          const code = makeRoomCode();
+          const me = {
+            pid: TAB_ID, uid: state.profile.uid, name: state.profile.name, country: state.profile.country,
+            athleteId: state.profile.equippedAthleteId, equipped: { ...state.profile.equipped },
+            isHost: true, ready: true, slot: 0, dist: 0, speed: 0, jumpH: 0, dipAnim: 0,
+            reactionTime: null, finished: false, finishTime: null, lastSeen: Date.now()
+          };
+          const room = {
+            code, hostId: TAB_ID, eventId: evId, status: 'lobby', botFill: true,
+            wind: Number((-0.8 + Math.random() * 2.4).toFixed(1)), createdAt: Date.now(),
+            players: { [TAB_ID]: me }, chat: []
+          };
+          state.room = room;
+          state.chat = [];
+          state.remoteStates = {};
+          state.profile.stats.mpJoined++;
+          saveProfile();
+          if (isCloudReady()) {
+            await window.CloudSync.createRoom(room);
+            window.CloudSync.subscribeRoom(code, onCloudRoomUpdate);
+          } else {
+            sendBC({ type: 'room_sync', room });
+          }
+          renderMultiplayerTab(host);
+        };
+
+        document.getElementById('mp-join-btn').onclick = async () => {
+          const code = inp.value.toUpperCase().replace(/[^A-Z]/g, '');
+          const errEl = document.getElementById('mp-err');
+          const showErr = (m) => { errEl.textContent = m; errEl.classList.remove('hidden'); };
+          if (code.length !== 4) { showErr('Enter a valid 4-letter code (A–Z only, no numbers).'); return; }
+          errEl.classList.add('hidden');
+
+          let found = null;
+          if (isCloudReady()) {
+            found = await window.CloudSync.getRoom(code);
+            if (!found) { showErr(`Room ${code} was not found.`); return; }
+          } else {
+            found = await new Promise((resolve) => {
+              const timer = setTimeout(() => { delete pingResolvers[code]; resolve(null); }, 700);
+              pingResolvers[code] = (r) => { clearTimeout(timer); delete pingResolvers[code]; resolve(r); };
+              sendBC({ type: 'room_ping', code });
+            });
+            if (!found) { showErr(`No open room ${code} found. (Open another browser tab to test locally.)`); return; }
+          }
+
+          if (found.status === 'racing') { showErr(`Room ${code} is already racing.`); return; }
+          const plist = Object.values(found.players || {});
+          if (plist.length >= 8) { showErr(`Room ${code} is full (8/8).`); return; }
+          const usedSlots = new Set(plist.map(p => p.slot));
+          let slot = 0; while (usedSlots.has(slot) && slot < 8) slot++;
+          const me = {
+            pid: TAB_ID, uid: state.profile.uid, name: state.profile.name, country: state.profile.country,
+            athleteId: state.profile.equippedAthleteId, equipped: { ...state.profile.equipped },
+            isHost: false, ready: false, slot, dist: 0, speed: 0, jumpH: 0, dipAnim: 0,
+            reactionTime: null, finished: false, finishTime: null, lastSeen: Date.now()
+          };
+          found.players[TAB_ID] = me;
+          state.room = found;
+          state.chat = Array.isArray(found.chat) ? found.chat : [];
+          state.remoteStates = {};
+          state.profile.stats.mpJoined++;
+          saveProfile();
+
+          if (isCloudReady()) {
+            await window.CloudSync.updatePlayer(code, TAB_ID, me);
+            window.CloudSync.subscribeRoom(code, onCloudRoomUpdate);
+          } else {
+            sendBC({ type: 'room_join', code, player: me });
+          }
+          showToast(`Joined room ${code}`, 'ok');
+          renderMultiplayerTab(host);
+        };
+        return;
+      }
+
+      const rm = state.room;
+      const isHost = rm.hostId === TAB_ID;
+      const playersArr = Object.values(rm.players || {}).sort((a, b) => (a.slot ?? 0) - (b.slot ?? 0));
+      const me = rm.players[TAB_ID];
+      const byLane = {};
+      playersArr.forEach(p => { byLane[p.slot ?? 0] = p; });
+
+      host.innerHTML = `
+        <div class="surface rounded-2xl p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Room Code • ${getEventById(rm.eventId).name}</div>
+              <div class="font-display font-extrabold text-5xl tracking-[0.16em] text-[#facc15] leading-none mt-0.5">${rm.code}</div>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${isHost ? `<select id="mp-lobby-ev" class="bg-slate-950 border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">${EVENTS.map(e => `<option value="${e.id}" ${rm.eventId === e.id ? 'selected' : ''}>${e.name}</option>`).join('')}</select>` : ''}
+              <button id="mp-copy-code" class="btn-ghost-pro px-3 py-2 rounded-lg text-xs font-semibold">Copy Code</button>
+              <span class="px-2.5 py-1 rounded-full ${cloud ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/25' : 'bg-sky-500/15 text-sky-300 border-sky-400/25'} text-[10px] font-bold border">${cloud ? 'Cloud Live' : 'Local Sync'}</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <div class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${Array.from({ length: 8 }).map((_, idx) => {
+                const pl = byLane[idx];
+                if (!pl) return `<div class="rounded-xl p-2.5 bg-slate-950/60 border border-dashed border-white/10 text-[11px] text-slate-500 flex items-center justify-center">Lane ${idx + 1} • ${rm.botFill !== false ? 'Bot Fill' : 'Empty'}</div>`;
+                return `
+                  <div class="rounded-xl p-2 bg-slate-950/85 border ${pl.pid === TAB_ID ? 'border-amber-300/60' : 'border-white/15'} flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      ${buildAthleteAvatarSVG(getAthleteById(pl.athleteId), 'w-9 h-9')}
+                      <div class="min-w-0">
+                        <div class="text-xs font-bold text-white truncate">${escapeHtml(pl.name)}${pl.pid === rm.hostId ? ' <span class="text-[#facc15]">(Host)</span>' : ''}</div>
+                        <div class="text-[10px] text-slate-400">Lane ${idx + 1} • ${escapeHtml(pl.country)}</div>
+                      </div>
+                    </div>
+                    <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded shrink-0 ${pl.ready ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 text-slate-400'}">${pl.ready ? 'Ready' : 'Wait'}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="rounded-xl p-3 bg-slate-950/70 border border-white/10 flex flex-col gap-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Quick Chat</div>
+              <div class="flex-1 min-h-[100px] max-h-[150px] overflow-y-auto custom-scroll space-y-1 text-xs">
+                ${state.chat.map(c => `<div><b class="text-sky-300">${escapeHtml(c.name)}:</b> <span class="text-slate-200">${escapeHtml(c.text)}</span></div>`).join('') || '<div class="text-slate-500 text-[11px]">No messages yet.</div>'}
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
-                ${Array.from({ length: 8 }).map((_, idx) => {
-                  const pl = state.room.players[idx];
-                  if (!pl) return `<div class="rounded-xl p-2.5 bg-slate-950/60 border border-dashed border-white/10 text-[11px] text-slate-500 flex items-center justify-center">Lane ${idx + 1} • Bot Fill</div>`;
-                  return `<div class="rounded-xl p-2 bg-slate-950/85 border border-white/15 flex items-center gap-2">${buildAthleteAvatarSVG(getAthleteById(pl.athleteId), 'w-9 h-9')}<div class="min-w-0"><div class="text-xs font-bold text-white truncate">${escapeHtml(pl.name)}</div><div class="text-[10px] text-slate-400">Lane ${idx + 1} • ${pl.country}</div></div></div>`;
-                }).join('')}
-              </div>
-              <div class="flex gap-2">
-                <button id="mp-start" class="btn-sport flex-1 py-2.5 rounded-xl bg-[#dc2626] font-display font-bold text-2xl tracking-wide text-white uppercase">Start Race</button>
-                <button id="mp-leave" class="btn-ghost-pro px-5 py-2.5 rounded-xl text-xs font-semibold">Leave</button>
+              <div class="flex flex-wrap gap-1">
+                ${QUICK_CHATS.map(q => `<button data-mpchat="${escapeHtml(q)}" class="btn-ghost-pro px-2 py-1 rounded text-[10px] font-semibold">${q}</button>`).join('')}
               </div>
             </div>
-          `}
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${isHost ? `
+              <button id="mp-bot-toggle" class="btn-ghost-pro px-4 py-2.5 rounded-xl text-xs font-semibold">Bots: ${rm.botFill !== false ? 'ON' : 'OFF'}</button>
+              <button id="mp-start" class="btn-sport flex-1 py-2.5 rounded-xl bg-[#dc2626] font-display font-bold text-2xl tracking-wide text-white uppercase">Start Race (${playersArr.length}/8)</button>
+            ` : `
+              <button id="mp-ready-btn" class="btn-primary-pro px-5 py-2.5 rounded-xl text-xs font-bold uppercase">${me && me.ready ? 'Unready' : 'Ready Up'}</button>
+              <span class="self-center text-xs text-slate-400 flex-1">Waiting for host to start…</span>
+            `}
+            <button id="mp-leave" class="btn-ghost-pro px-5 py-2.5 rounded-xl text-xs font-semibold">Leave</button>
+          </div>
         </div>
       `;
-      document.getElementById('mp-host-btn')?.addEventListener('click', () => {
-        const evId = document.getElementById('mp-ev-sel').value;
-        state.room = {
-          code: makeRoomCode(),
-          eventId: evId,
-          hostUid: state.profile.uid,
-          players: [{ uid: state.profile.uid, name: state.profile.name, country: state.profile.country, athleteId: state.profile.equippedAthleteId }]
-        };
-        state.profile.stats.mpJoined++;
-        saveProfile();
-        broadcastRoomState();
+
+      document.getElementById('mp-copy-code').onclick = () => copyText(rm.code, `Copied code ${rm.code}`);
+      document.getElementById('mp-leave').onclick = async () => {
+        const code = rm.code;
+        if (isCloudReady()) {
+          const others = Object.values(rm.players || {}).filter(p => p.pid !== TAB_ID);
+          if (rm.hostId === TAB_ID && others.length) {
+            await window.CloudSync.updateRoom(code, { hostId: others[0].pid, [`players.${others[0].pid}.isHost`]: true });
+          }
+          await window.CloudSync.removePlayer(code, TAB_ID);
+          window.CloudSync.leaveRoomSub();
+        } else {
+          sendBC({ type: 'room_leave', code, pid: TAB_ID });
+        }
+        state.room = null;
+        state.chat = [];
+        state.remoteStates = {};
+        renderMultiplayerTab(host);
+      };
+
+      document.getElementById('mp-lobby-ev')?.addEventListener('change', async (e) => {
+        rm.eventId = e.target.value;
+        if (isCloudReady()) await window.CloudSync.updateRoom(rm.code, { eventId: rm.eventId });
+        else sendBC({ type: 'room_sync', room: rm });
         renderMultiplayerTab(host);
       });
-      document.getElementById('mp-join-btn')?.addEventListener('click', () => {
-        const code = document.getElementById('mp-join-code').value.trim().toUpperCase();
-        if (code.length !== 4) { showToast('Enter a 4-character room code', 'error'); return; }
-        state.room = {
-          code,
-          eventId: state.selectedEventId,
-          hostUid: '',
-          players: [{ uid: state.profile.uid, name: state.profile.name, country: state.profile.country, athleteId: state.profile.equippedAthleteId }]
-        };
-        state.profile.stats.mpJoined++;
-        saveProfile();
-        if (syncChannel) {
-          try { syncChannel.postMessage({ type: 'room_join', code, player: state.room.players[0] }); } catch (e) {}
-        }
-        showToast(`Joined room ${code}`, 'ok');
+
+      document.getElementById('mp-bot-toggle')?.addEventListener('click', async () => {
+        rm.botFill = rm.botFill === false;
+        if (isCloudReady()) await window.CloudSync.updateRoom(rm.code, { botFill: rm.botFill });
+        else sendBC({ type: 'room_sync', room: rm });
         renderMultiplayerTab(host);
       });
-      document.getElementById('mp-copy-code')?.addEventListener('click', () => copyText(state.room.code, `Copied code ${state.room.code}`));
-      document.getElementById('mp-leave')?.addEventListener('click', () => { state.room = null; renderMultiplayerTab(host); });
-      document.getElementById('mp-start')?.addEventListener('click', () => {
-        if (!state.room) return;
-        if (syncChannel) {
-          try { syncChannel.postMessage({ type: 'room_start', code: state.room.code, eventId: state.room.eventId }); } catch (e) {}
+
+      document.getElementById('mp-ready-btn')?.addEventListener('click', async () => {
+        if (!me) return;
+        me.ready = !me.ready;
+        if (isCloudReady()) await window.CloudSync.updatePlayer(rm.code, TAB_ID, me);
+        else sendBC({ type: 'room_sync', room: rm });
+        renderMultiplayerTab(host);
+      });
+
+      document.getElementById('mp-start')?.addEventListener('click', async () => {
+        rm.status = 'racing';
+        rm.wind = Number((-0.8 + Math.random() * 2.4).toFixed(1));
+        Object.values(rm.players || {}).forEach(p => {
+          p.dist = 0; p.speed = 0; p.jumpH = 0; p.dipAnim = 0;
+          p.reactionTime = null; p.finished = false; p.finishTime = null;
+        });
+        if (isCloudReady()) {
+          await window.CloudSync.updateRoom(rm.code, { status: 'racing', wind: rm.wind, players: rm.players });
+        } else {
+          sendBC({ type: 'room_start', code: rm.code, room: rm });
         }
-        RaceEngine.start(state.room.eventId, 'online');
+        RaceEngine.start(rm.eventId, 'online', rm);
+      });
+
+      host.querySelectorAll('[data-mpchat]').forEach(btn => btn.onclick = async () => {
+        const msg = { name: state.profile.name, text: btn.dataset.mpchat, ts: Date.now() };
+        state.chat = [...state.chat.slice(-18), msg];
+        rm.chat = state.chat;
+        if (isCloudReady()) await window.CloudSync.updateRoom(rm.code, { chat: state.chat });
+        else sendBC({ type: 'room_chat', code: rm.code, msg });
+        renderMultiplayerTab(host);
       });
     }
 
     function renderLeaderboardTab(host) {
       const ev = getEventById(state.lbEventId);
-      const rows = (state.leaderboards[ev.id] || []).slice(0, 15);
+      const rows = (state.leaderboards[ev.id] || []).slice(0, 50);
+      const cloud = isCloudReady();
       host.innerHTML = `
         <div class="surface rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h2 class="font-display font-bold text-3xl leading-none text-white uppercase tracking-wide">Best Times</h2>
-              <p class="text-xs text-slate-400 mt-0.5">Top recorded times with start reaction time (RT) for each event.</p>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-display font-bold text-3xl leading-none text-white uppercase tracking-wide">Best Times</h2>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${cloud ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/25' : 'bg-sky-500/15 text-sky-300 border border-sky-400/25'}">${cloud ? 'Cloud Synced' : 'Local Mode'}</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5">Real player records with start reaction time (RT) for each event.</p>
             </div>
             <select id="lb-ev-sel" class="bg-slate-900 border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white outline-none">
               ${EVENTS.map(e => `<option value="${e.id}" ${e.id === ev.id ? 'selected' : ''}>${e.name}</option>`).join('')}
             </select>
           </div>
           <div class="space-y-1.5">
-            ${rows.map((r, i) => `
+            ${rows.length ? rows.map((r, i) => `
               <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl ${r.uid === state.profile.uid ? 'bg-amber-400/15 border border-amber-300/40' : 'bg-slate-900/75 border border-white/10'} text-xs">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <span class="w-5 font-bold tabular ${i === 0 ? 'text-[#facc15]' : 'text-slate-400'}">#${i + 1}</span>
                   ${buildAthleteAvatarSVG(getAthleteById(r.athleteId), 'w-8 h-8')}
-                  <span class="font-bold text-white truncate">${escapeHtml(r.name)}</span>
-                  <span class="text-[10px] text-slate-400">${escapeHtml(r.country)}</span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-white truncate">${escapeHtml(r.name)} <span class="text-[10px] font-normal text-slate-400">${escapeHtml(r.country)}</span></div>
+                    <div class="text-[10px] text-slate-400 truncate">${escapeHtml(getAthleteById(r.athleteId).name)}${r.diff ? ` • ${escapeHtml(r.diff)}` : ''}</div>
+                  </div>
                 </div>
                 <div class="flex items-center gap-3 shrink-0 tabular">
                   <span class="px-2 py-0.5 rounded bg-sky-500/15 border border-sky-400/30 text-[10px] font-semibold text-sky-300">RT ${formatRT(r.rt)}</span>
                   <span class="font-display font-bold text-2xl text-[#facc15]">${formatTime(r.time)}</span>
                 </div>
               </div>
-            `).join('')}
+            `).join('') : `<div class="rounded-xl p-8 text-center text-xs text-slate-400 bg-slate-900/60 border border-white/10">No times recorded yet for ${ev.name}. Finish a race to set the first record!</div>`}
           </div>
         </div>
       `;
@@ -5177,6 +5616,12 @@
         const nm = document.getElementById('set-name').value.trim();
         if (nm) state.profile.name = nm;
         state.profile.country = document.getElementById('set-ctry').value;
+        // Keep local leaderboard names updated too
+        Object.values(state.leaderboards).forEach(arr => {
+          arr.forEach(r => { if (r.uid === state.profile.uid) { r.name = state.profile.name; r.country = state.profile.country; } });
+        });
+        saveLeaderboards();
+        if (isCloudReady()) window.CloudSync.renameUserScores(state.profile.uid, state.profile.name, state.profile.country);
         saveProfile(); refreshHeader(); showToast('Profile saved', 'ok');
       };
       document.getElementById('set-copy-id').onclick = () => copyText(state.profile.uid, 'User ID copied');
@@ -5337,10 +5782,21 @@
 
     window.onload = function () {
       loadProfile();
-      seedLeaderboards();
+      loadLeaderboards();
       StadiumEngine.init();
       bindGlobalEvents();
       goHome();
+      if (window.CloudSync) {
+        window.CloudSync.onLBUpdate = (rows) => {
+          rows.forEach(r => upsertLBEntry(r));
+          if (state.screen === 'sub' && state.activeTab === 'leaderboard') renderActiveTab();
+        };
+        window.CloudSync.init().then((ok) => {
+          if (ok && state.screen === 'sub' && (state.activeTab === 'leaderboard' || state.activeTab === 'multiplayer')) {
+            renderActiveTab();
+          }
+        });
+      }
       lastTime = performance.now();
       requestAnimationFrame(loop);
     };
